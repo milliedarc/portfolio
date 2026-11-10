@@ -12,21 +12,37 @@ if (!project.value) {
 }
 
 const { data: surround } = await useAsyncData(`${route.path}-surround`, () =>
-  queryCollectionItemSurroundings('projects', route.path, { fields: ['tagline'] })
-    .order('order', 'ASC')
+  queryCollectionItemSurroundings('projects', route.path, { fields: ['tagline'] }).order(
+    'order',
+    'ASC'
+  )
 )
 
 const surroundLinks = computed(() =>
-  (surround.value ?? []).map(item => item && { ...item, description: item.tagline as string | undefined })
+  (surround.value ?? []).map(
+    (item) => item && { ...item, description: item.tagline as string | undefined }
+  )
 )
 
 const links = computed(() => {
   const out: ButtonProps[] = []
   if (project.value?.demo) {
-    out.push({ label: 'Live demo', to: project.value.demo, target: '_blank', icon: 'i-lucide-external-link' })
+    out.push({
+      label: 'Live demo',
+      to: project.value.demo,
+      target: '_blank',
+      icon: 'i-lucide-external-link'
+    })
   }
   if (project.value?.repo) {
-    out.push({ label: 'Source on GitHub', to: project.value.repo, target: '_blank', icon: 'i-simple-icons-github', color: 'neutral', variant: 'subtle' })
+    out.push({
+      label: 'Source on GitHub',
+      to: project.value.repo,
+      target: '_blank',
+      icon: 'i-simple-icons-github',
+      color: 'neutral',
+      variant: 'subtle'
+    })
   }
   return out
 })
@@ -43,11 +59,7 @@ useSeoMeta({
 <template>
   <UContainer v-if="project">
     <UPage>
-      <UPageHeader
-        :title="project.title"
-        :description="project.tagline"
-        :links="links"
-      >
+      <UPageHeader :title="project.title" :description="project.tagline" :links="links">
         <template #headline>
           <UButton
             to="/#work"
@@ -58,31 +70,18 @@ useSeoMeta({
             class="-ms-2.5"
           />
           <span class="text-dimmed">·</span>
-          <span>{{ project.kind === 'personal' ? 'Personal project' : 'Built at work' }}</span>
+          <span>{{ projectKindMeta[project.kind].label }}</span>
         </template>
 
-        <ul
-          class="mt-6 flex flex-wrap gap-2"
-          aria-label="Tech stack"
-        >
-          <li
-            v-for="tech in project.stack"
-            :key="tech"
-          >
-            <UBadge
-              :label="tech"
-              color="neutral"
-              variant="outline"
-            />
+        <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
+          <li v-for="tech in project.stack" :key="tech">
+            <UBadge :label="tech" color="neutral" variant="outline" />
           </li>
         </ul>
       </UPageHeader>
 
       <UPageBody>
-        <section
-          aria-label="Screenshots"
-          class="pb-8"
-        >
+        <section aria-label="Screenshots" class="pb-8">
           <ScreenshotGallery :images="project.gallery" />
         </section>
 

@@ -1,15 +1,12 @@
 <script setup lang="ts">
-interface Shot {
-  src: string
-  alt: string
-  mobile?: boolean
-  caption?: string
-}
+import type { ProjectsCollectionItem } from '@nuxt/content'
+
+type Shot = ProjectsCollectionItem['gallery'][number]
 
 const props = defineProps<{ images: Shot[] }>()
 
-const desktop = computed(() => props.images.filter(i => !i.mobile))
-const mobile = computed(() => props.images.filter(i => i.mobile))
+const desktop = computed(() => props.images.filter((i) => !i.mobile))
+const mobile = computed(() => props.images.filter((i) => i.mobile))
 
 const open = ref(false)
 const active = ref<Shot>()
@@ -55,17 +52,16 @@ function enlarge(shot: Shot) {
       </button>
     </UCarousel>
 
-    <div
-      v-if="mobile.length"
-      class="flex flex-wrap justify-center gap-8"
-    >
+    <div v-if="mobile.length" class="flex flex-wrap justify-center gap-8">
       <figure
         v-for="shot in mobile"
         :key="shot.src"
         :class="mobile.length > 1 ? 'w-44 sm:w-48' : 'w-56 sm:w-60'"
       >
         <!-- simple phone frame -->
-        <div class="rounded-[2.25rem] border-[6px] border-neutral-800 bg-black p-1 shadow-2xl shadow-primary/10 ring-1 ring-neutral-700">
+        <div
+          class="rounded-[2.25rem] border-[6px] border-neutral-800 bg-black p-1 shadow-2xl ring-1 shadow-primary/10 ring-neutral-700"
+        >
           <button
             type="button"
             class="block w-full cursor-zoom-in overflow-hidden rounded-[1.75rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

@@ -12,15 +12,8 @@ const items: NavigationMenuItem[] = [
 </script>
 
 <template>
-  <UHeader
-    :title="site.name"
-    to="/"
-  >
-    <UNavigationMenu
-      :items="items"
-      variant="link"
-      :highlight="false"
-    />
+  <UHeader :title="site.name" to="/">
+    <UNavigationMenu :items="items" variant="link" :highlight="false" />
 
     <template #right>
       <UColorModeButton />
@@ -35,11 +28,7 @@ const items: NavigationMenuItem[] = [
     </template>
 
     <template #body>
-      <UNavigationMenu
-        :items="items"
-        orientation="vertical"
-        class="-mx-2.5"
-      />
+      <UNavigationMenu :items="items" orientation="vertical" class="-mx-2.5" />
     </template>
   </UHeader>
 </template>

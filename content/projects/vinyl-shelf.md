@@ -6,29 +6,19 @@ kind: personal
 stack: [Laravel, Inertia, Vue 3, TypeScript, Tailwind CSS, GSAP, Spotify API]
 cover: /images/projects/vinyl-shelf/01-shelf.png
 gallery:
-  - {
-      src: /images/projects/vinyl-shelf/01-shelf.png,
-      alt: "Record shelf with Back to Black by Amy Winehouse pulled forward, its blue artwork casting a matching glow",
-    }
-  - {
-      src: /images/projects/vinyl-shelf/02-pulled.png,
-      alt: "channel ORANGE by Frank Ocean pulled from the shelf, with an orange glow taken from its cover",
-    }
-  - {
-      src: /images/projects/vinyl-shelf/03-mobile.png,
-      alt: "Vinyl Shelf on a phone, with channel ORANGE selected above the shelf",
-      mobile: true,
-    }
+  - { src: /images/projects/vinyl-shelf/01-shelf.png, alt: "Record shelf with Back to Black by Amy Winehouse pulled forward, its blue artwork casting a matching glow" }
+  - { src: /images/projects/vinyl-shelf/02-pulled.png, alt: "channel ORANGE by Frank Ocean pulled from the shelf, with an orange glow taken from its cover" }
+  - { src: /images/projects/vinyl-shelf/03-mobile.png, alt: "Vinyl Shelf on a phone, with channel ORANGE selected above the shelf", mobile: true }
 repo: https://github.com/milliedarc/vinyl-shelf
 ---
 
 ## The problem
 
-Streaming apps show an album library as a grid of identical squares. I missed browsing a physical shelf: spotting a spine, pulling a record out and turning it over to read the tracklist.
+Streaming apps can be quite underwhelming for an audiophile. I missed browsing a physical shelf/book: spotting a spine, pulling a record out and turning it over to read the tracklist. I wanted to replicate this nostalgic feeling and mix it with modern tech!
 
 ## What I built
 
-Vinyl Shelf turns a Spotify album library into a virtual record shelf. It keeps in sync with your Spotify library in real time, and albums stand as spines whose colours come from their artwork. You can pull one out, slide the disc from its sleeve, flip it for the tracklist and start playback on any of your Spotify devices.
+Vinyl Shelf turns a Spotify album library into a virtual record shelf. You can keep it in sync with your Spotify library in real time, and albums stand as spines whose colours come from their artwork. You can pull one out, slide the disc from its sleeve, flip it for the tracklist and start playback on any of your Spotify devices.
 
 Shelf tools (search, jump to artist, filters, sort and shelf management) keep a big library easy to get around.
 

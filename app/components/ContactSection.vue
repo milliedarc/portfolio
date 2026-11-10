@@ -10,8 +10,24 @@ const { site } = useAppConfig()
       variant="subtle"
       :links="[
         { label: site.email, to: `mailto:${site.email}`, icon: 'i-lucide-mail', size: 'xl' },
-        { label: 'LinkedIn', to: site.linkedin, target: '_blank', icon: 'i-simple-icons-linkedin', size: 'xl', color: 'neutral', variant: 'outline' },
-        { label: 'GitHub', to: site.github, target: '_blank', icon: 'i-simple-icons-github', size: 'xl', color: 'neutral', variant: 'outline' }
+        {
+          label: 'LinkedIn',
+          to: site.linkedin,
+          target: '_blank',
+          icon: 'i-simple-icons-linkedin',
+          size: 'xl',
+          color: 'neutral',
+          variant: 'outline'
+        },
+        {
+          label: 'GitHub',
+          to: site.github,
+          target: '_blank',
+          icon: 'i-simple-icons-github',
+          size: 'xl',
+          color: 'neutral',
+          variant: 'outline'
+        }
       ]"
     />
   </UPageSection>

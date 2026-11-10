@@ -23,11 +23,7 @@ const rest = computed(() => projects.value?.slice(1) ?? [])
           featured
           class="md:col-span-2 lg:col-span-3"
         />
-        <ProjectCard
-          v-for="project in rest"
-          :key="project.path"
-          :project="project"
-        />
+        <ProjectCard v-for="project in rest" :key="project.path" :project="project" />
       </div>
     </UPageSection>
 

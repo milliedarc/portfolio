@@ -17,8 +17,24 @@ const { site } = useAppConfig()
       :description="site.intro"
       :links="[
         { label: 'See my work', to: '/#work', trailingIcon: 'i-lucide-arrow-down', size: 'xl' },
-        { label: 'GitHub', to: site.github, target: '_blank', icon: 'i-simple-icons-github', size: 'xl', color: 'neutral', variant: 'subtle' },
-        { label: 'LinkedIn', to: site.linkedin, target: '_blank', icon: 'i-simple-icons-linkedin', size: 'xl', color: 'neutral', variant: 'subtle' }
+        {
+          label: 'GitHub',
+          to: site.github,
+          target: '_blank',
+          icon: 'i-simple-icons-github',
+          size: 'xl',
+          color: 'neutral',
+          variant: 'subtle'
+        },
+        {
+          label: 'LinkedIn',
+          to: site.linkedin,
+          target: '_blank',
+          icon: 'i-simple-icons-linkedin',
+          size: 'xl',
+          color: 'neutral',
+          variant: 'subtle'
+        }
       ]"
       :ui="{ container: 'lg:items-center', wrapper: 'order-last lg:order-first' }"
     >
@@ -33,13 +49,14 @@ const { site } = useAppConfig()
           width="280"
           height="280"
           class="size-48 translate-x-[2.857%] sm:size-64 lg:size-72"
-        >
+        />
         <figcaption class="text-sm text-muted">
           Made with the avatar customiser I built for
           <NuxtLink
             to="/projects/word-guesser"
             class="text-primary underline-offset-4 hover:underline"
-          >Word Guesser</NuxtLink>
+            >Word Guesser</NuxtLink
+          >
         </figcaption>
       </figure>
     </UPageHero>

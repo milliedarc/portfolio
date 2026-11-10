@@ -12,12 +12,14 @@ export default defineContentConfig({
         kind: z.enum(['personal', 'professional']),
         stack: z.array(z.string()),
         cover: z.string(), // main screenshot path
-        gallery: z.array(z.object({
-          src: z.string(),
-          alt: z.string(),
-          mobile: z.boolean().optional(),
-          caption: z.string().optional() // shown under phone shots
-        })),
+        gallery: z.array(
+          z.object({
+            src: z.string(),
+            alt: z.string(),
+            mobile: z.boolean().optional(),
+            caption: z.string().optional() // shown under phone shots
+          })
+        ),
         repo: z.string().optional(), // only for personal/public repos
         demo: z.string().optional()
       })
