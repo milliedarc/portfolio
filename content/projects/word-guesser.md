@@ -6,10 +6,11 @@ kind: personal
 stack: [Laravel 13, Inertia v3, Vue 3, TypeScript, Tailwind CSS, Firebase, AI integration, Pest]
 cover: /images/projects/word-guesser/02-mid-game.png
 gallery:
-  - { src: /images/projects/word-guesser/01-start.png, alt: "Daily Word Game start screen: today's 5-letter challenge, a hard mode toggle and a Start Game button" }
+  - { src: /images/projects/word-guesser/01-start.png, alt: "Daily Word Game start screen with Jeanne's avatar in the header: today's 5-letter challenge, a hard mode toggle and a Start Game button" }
   - { src: /images/projects/word-guesser/02-mid-game.png, alt: "A game in progress: three guesses with green and yellow tiles and a colour-coded keyboard" }
   - { src: /images/projects/word-guesser/03-solved.png, alt: "You Won dialog: solved in 4 guesses, +6 Word Bucks earned and a difficulty rating" }
-  - { src: /images/projects/word-guesser/04-profile.png, alt: "A player's profile page with avatar, member-since date and shareable invite code" }
+  - { src: /images/projects/word-guesser/04-profile.png, alt: "Jeanne's profile page with her custom avatar (curly red hair, round glasses, blue hoodie), member-since date and invite code" }
+  - { src: /images/projects/word-guesser/06-avatar.png, alt: "The avatar customiser on the Hair/Hat tab, with each style previewed on Jeanne's own face" }
   - { src: /images/projects/word-guesser/05-mobile.png, alt: "Word Guesser on a phone, mid-game, with the grid and keyboard sized for touch", mobile: true }
 ---
 
