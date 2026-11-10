@@ -33,6 +33,8 @@ const rest = computed(() => projects.value?.slice(1) ?? [])
       </div>
     </UPageSection>
 
+    <AboutSection />
+
     <ExperienceSection />
 
     <SkillsSection />
