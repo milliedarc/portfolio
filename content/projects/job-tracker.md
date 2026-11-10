@@ -1,9 +1,9 @@
 ---
 title: Job Tracker
-tagline: Agency jobs from quote to completion, with budgets, hours and quote accuracy in one place.
+tagline: Agency jobs from quote to sign-off, with budgets, hours, amends and quote accuracy in one place.
 order: 3
 kind: professional
-stack: [Laravel, Inertia, Vue 3, TypeScript, Nuxt UI, Chart.js]
+stack: [Laravel 13, PHP 8.4, Inertia v3, Vue 3, TypeScript, Nuxt UI, Chart.js, MariaDB, Entra ID SSO]
 cover: /images/projects/job-tracker/01-dashboard.png
 gallery:
   - { src: /images/projects/job-tracker/01-dashboard.png, alt: "Dashboard overview with totals for budget, hours and jobs, and a clients sidebar" }
@@ -19,16 +19,17 @@ Job details lived across spreadsheets and inboxes, which made it hard to answer 
 
 ## What I built
 
-Job Tracker follows agency jobs from quote to completion: budgets, quoted vs actual hours, change requests, rounds of amends and how accurate quotes were. Dashboards summarise everything across all clients or for one client, and every change is kept in a full audit history.
+Job Tracker is a job and client management platform for digital agencies and production teams, giving visibility from quote to sign-off. It covers project lifecycles, budgets, quoted vs actual hours, automated change-request and amend workflows, variance analytics and a full audit trail.
 
-An "Action required" panel flags completed jobs that are still missing timesheet costs or hours, so the numbers stay trustworthy.
+Dashboards summarise everything across all clients or for one client, and an "Action required" panel flags completed jobs that are still missing timesheet costs or hours, so the numbers stay trustworthy.
 
 ## Technical highlights
 
-- **Nuxt UI dashboard.** A sidebar of clients and projects, tabbed dashboards and date-range filters, built from Nuxt UI components on top of Inertia.
-- **Chart.js analytics.** Budget, hours and quote-accuracy charts for any date range.
-- **Role-based access.** Admins, producers and leads each see and edit only what their role needs.
-- **Audit history.** Every change to a job is recorded, so it's always clear who changed what and when.
+- **Laravel 13 / PHP 8.4 with an Inertia v3 + Vue 3 front end.** Composition API and TypeScript throughout, with a Tailwind CSS and Nuxt UI interface.
+- **End-to-end typed routing with Laravel Wayfinder.** Routes and controller actions are generated as TypeScript, so a renamed route breaks the build instead of a page.
+- **Chart.js reporting.** Charts for amends, budget use and quote accuracy, filterable by date range.
+- **Enterprise SSO.** Sign-in through Microsoft Entra ID (OAuth 2.0) using Laravel Socialite.
+- **Role-based access and audit history.** Admins, producers and leads each see and edit only what their role needs, and every change to a job is recorded.
 
 ## What I'd do next
 

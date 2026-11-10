@@ -1,9 +1,9 @@
 ---
 title: Proofsite
-tagline: An email proofing platform with live previews, pinned comments and guest review links.
+tagline: A collaborative review platform for emails and designs, with versioning, annotations and guest review links.
 order: 4
 kind: professional
-stack: [Laravel, Inertia, Vue 3, TypeScript, Nuxt UI, Puppeteer]
+stack: [Laravel 13, PHP 8.4, Inertia, Vue 3, TypeScript, Tailwind CSS, MariaDB, PHPUnit, Mailgun]
 cover: /images/projects/proofsite/01-preview.png
 gallery:
   - { src: /images/projects/proofsite/01-preview.png, alt: "Previewing a demo email for the fictional Bluefjord Cruises inside Proofsite" }
@@ -13,18 +13,20 @@ gallery:
 
 ## The problem
 
-Getting sign-off on HTML emails meant sending screenshots and collecting feedback across long email threads. It was hard to tell which version people had seen, and external reviewers needed accounts just to leave a comment.
+Getting sign-off on HTML emails and designs meant sending screenshots and collecting feedback across long email threads. It was hard to tell which version people had seen, and external reviewers needed accounts just to leave a comment.
 
 ## What I built
 
-Proofsite is an email proofing platform. You upload HTML emails, preview them at different viewport sizes and in different email clients, leave pinned comments, and share with external reviewers through time-limited guest links that don't need an account.
+Proofsite is a collaborative client review platform covering file versioning, design annotation, project management and external stakeholder review through shareable links. You upload HTML emails, preview them at different viewport sizes and in different email clients, leave pinned comments, and share with reviewers through time-limited guest links that don't need an account.
 
 ## Technical highlights
 
-- **Versioned uploads.** Files move from draft to published, so reviewers always see a stable version while the team keeps working on the next one.
-- **Sandboxed iframe previews.** Uploaded HTML renders in a locked-down iframe at different viewport widths, so it can't affect the app around it.
-- **Signed visitor links.** Guest reviewers get time-limited, signed URLs: no account to create, and access ends on its own.
-- **Pinned comments.** Feedback is attached to the exact spot in the email it's about.
+- **Versioned storage.** Files move from draft to published, so reviewers always see a stable version while the team keeps working on the next one.
+- **Roles, permissions and policies.** Spatie role and permission management plus Laravel policies control who can see, edit and publish each project.
+- **Mailgun delivery and engagement tracking.** Review emails are sent through Mailgun, with delivery and engagement tracked back in the app.
+- **A responsive Vue 3 + Inertia SPA.** TypeScript composables, optimistic updates and deferred and merged data loading keep big projects quick to browse.
+- **Sandboxed previews and signed guest links.** Uploaded HTML renders in a locked-down iframe, and guests get time-limited signed URLs.
+- **Entra ID SSO, typed Wayfinder routing, PHPUnit tests and PDF export pipelines.**
 
 ## What I'd do next
 

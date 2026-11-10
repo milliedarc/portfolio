@@ -4,21 +4,40 @@ const { site } = useAppConfig()
 
 <template>
   <div class="relative isolate overflow-hidden">
-    <!-- soft violet glow, a nod to the album-tinted glow in Vinyl Shelf -->
+    <!-- soft burgundy glow, a nod to the album-tinted glow in Vinyl Shelf -->
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-x-0 -top-40 -z-10 mx-auto h-[28rem] max-w-3xl rounded-full bg-primary/20 blur-3xl"
+      class="pointer-events-none absolute inset-x-0 -top-40 -z-10 mx-auto h-112 max-w-4xl rounded-full bg-primary/20 blur-3xl"
     />
 
     <UPageHero
+      orientation="horizontal"
       :headline="site.role"
       :title="`Hi, I'm ${site.name.split(' ')[0]}.`"
       :description="site.intro"
       :links="[
         { label: 'See my work', to: '/#work', trailingIcon: 'i-lucide-arrow-down', size: 'xl' },
         { label: 'GitHub', to: site.github, target: '_blank', icon: 'i-simple-icons-github', size: 'xl', color: 'neutral', variant: 'subtle' },
-        { label: 'Contact', to: '/#contact', icon: 'i-lucide-mail', size: 'xl', color: 'neutral', variant: 'ghost' }
+        { label: 'LinkedIn', to: site.linkedin, target: '_blank', icon: 'i-simple-icons-linkedin', size: 'xl', color: 'neutral', variant: 'subtle' }
       ]"
-    />
+      :ui="{ container: 'lg:items-center', wrapper: 'order-last lg:order-first' }"
+    >
+      <figure class="mx-auto flex flex-col items-center gap-3">
+        <img
+          src="/images/avatar.svg"
+          alt="My cartoon avatar: long silver hair, an eyepatch and a mint T-shirt that says Cumbia!"
+          width="280"
+          height="280"
+          class="size-48 rounded-full ring-4 ring-primary/40 ring-offset-4 ring-offset-default sm:size-64 lg:size-72"
+        >
+        <figcaption class="text-sm text-muted">
+          Made with the avatar customiser I built for
+          <NuxtLink
+            to="/projects/word-guesser"
+            class="text-primary underline-offset-4 hover:underline"
+          >Word Guesser</NuxtLink>
+        </figcaption>
+      </figure>
+    </UPageHero>
   </div>
 </template>

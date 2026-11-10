@@ -38,6 +38,14 @@ useSeoMeta({
           variant="ghost"
         />
         <UButton
+          :to="site.linkedin"
+          target="_blank"
+          icon="i-simple-icons-linkedin"
+          aria-label="LinkedIn"
+          color="neutral"
+          variant="ghost"
+        />
+        <UButton
           :to="site.github"
           target="_blank"
           icon="i-simple-icons-github"

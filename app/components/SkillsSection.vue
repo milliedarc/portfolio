@@ -1,8 +1,17 @@
 <script setup lang="ts">
-const groups = [
-  { title: 'Backend', icon: 'i-lucide-server', skills: ['PHP', 'Laravel', 'MariaDB', 'Pest'] },
-  { title: 'Frontend', icon: 'i-lucide-layout-template', skills: ['Vue 3', 'Svelte 5', 'Inertia', 'TypeScript', 'Tailwind CSS', 'Nuxt UI', 'GSAP'] },
-  { title: 'Tooling', icon: 'i-lucide-wrench', skills: ['Docker', 'Vite', 'Puppeteer', 'Git'] }
+interface SkillGroup {
+  title: string
+  icon: string
+  skills: string[]
+}
+
+const groups: SkillGroup[] = [
+  { title: 'Frontend', icon: 'i-lucide-layout-template', skills: ['TypeScript', 'Vue.js', 'Svelte', 'Inertia.js', 'Tailwind CSS', 'Nuxt UI', 'PrimeVue', 'Chart.js', 'GSAP', 'Figma to code'] },
+  { title: 'Backend', icon: 'i-lucide-server', skills: ['PHP', 'Laravel', 'REST APIs', 'Authentication & authorisation'] },
+  { title: 'Data', icon: 'i-lucide-database', skills: ['MariaDB', 'SQL', 'Database design', 'Data modelling'] },
+  { title: 'Testing & delivery', icon: 'i-lucide-flask-conical', skills: ['PHPUnit', 'Pest', 'Vitest', 'Git', 'CI/CD', 'Jenkins', 'Jira', 'Agile'] },
+  { title: 'Integrations', icon: 'i-lucide-plug', skills: ['Microsoft Entra ID', 'OAuth 2.0', 'Firebase', 'Mailgun', 'Spotify API'] },
+  { title: 'AI', icon: 'i-lucide-sparkles', skills: ['LLM integration', 'AI-powered development', 'Claude Code', 'OpenCode', 'Prompt engineering'] }
 ]
 </script>
 

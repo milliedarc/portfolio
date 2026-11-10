@@ -14,7 +14,7 @@ const rest = computed(() => projects.value?.slice(1) ?? [])
     <UPageSection
       id="work"
       title="Selected work"
-      description="One personal project and three tools I built for the agency I work at."
+      description="Two personal projects and two platforms I designed and built at work."
     >
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <ProjectCard
@@ -30,6 +30,8 @@ const rest = computed(() => projects.value?.slice(1) ?? [])
         />
       </div>
     </UPageSection>
+
+    <ExperienceSection />
 
     <SkillsSection />
 

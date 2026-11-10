@@ -9,7 +9,8 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
-    "generate": "nuxt generate"
+    "generate": "nuxt generate",
+    "avatar": "node scripts/generate-avatar.ts"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.147",
@@ -21,6 +22,8 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
+    "@dicebear/avataaars": "^9.4.2",
+    "@dicebear/core": "^9.4.3",
     "@nuxt/eslint": "^1.17.0",
     "eslint": "^10.13.0",
     "eslint-plugin-better-tailwindcss": "^4.10.0",

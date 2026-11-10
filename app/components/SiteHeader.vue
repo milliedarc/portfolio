@@ -5,6 +5,7 @@ const { site } = useAppConfig()
 
 const items: NavigationMenuItem[] = [
   { label: 'Work', to: '/#work', active: false },
+  { label: 'Experience', to: '/#experience', active: false },
   { label: 'Skills', to: '/#skills', active: false },
   { label: 'Contact', to: '/#contact', active: false }
 ]

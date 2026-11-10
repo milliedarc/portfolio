@@ -1,9 +1,9 @@
 ---
 title: Word Guesser
-tagline: A daily word game for the whole office, with streaks, leaderboards and rewards.
+tagline: A Wordle-style daily word game for the office, with leaderboards, badges, rewards and avatars.
 order: 2
-kind: professional
-stack: [Laravel 13, Inertia v3, Vue 3, TypeScript, Tailwind CSS, Microsoft SSO]
+kind: personal
+stack: [Laravel 13, Inertia v3, Vue 3, TypeScript, Tailwind CSS, Firebase, AI integration, Pest]
 cover: /images/projects/word-guesser/02-mid-game.png
 gallery:
   - { src: /images/projects/word-guesser/01-start.png, alt: "Daily Word Game start screen: today's 5-letter challenge, a hard mode toggle and a Start Game button" }
@@ -19,16 +19,20 @@ The office wanted a small daily ritual everyone could share: one puzzle a day, a
 
 ## What I built
 
-A daily word game for the whole office: one shared word per workday, with leaderboards, streaks, badges and an in-game currency (Word Bucks) for cosmetic rewards. There's also practice mode, hard mode and archive play for catching up on missed days.
+A Wordle-style daily word game built with Laravel 13, Inertia v3 and Vue 3. Every workday everyone gets the same secret word to guess, then competes on leaderboards, earns badges and unlocks cosmetic rewards with an in-game currency (Word Bucks). There's also practice mode, hard mode and archive play for catching up on missed days.
+
+Every player can design their own cartoon avatar in a built-in customiser, choosing hair, eyes, clothes, accessories and colours. Avatars show up across the game, and even react to how your day is going.
 
 Players sign in with their work Microsoft account, so there's nothing new to remember. Streak freezes and daily reminders help people keep their streak going over holidays.
 
 ## Technical highlights
 
 - **Separate services for daily, practice and archive play.** Each mode has its own rules and its own records, so practice games never affect daily stats or leaderboards.
+- **Avatar customiser.** Built on DiceBear's Avataaars style. Options are read from the style's schema, configs are saved as JSON, and the avatar's face changes with the player's result or top spot on the leaderboard.
 - **Microsoft SSO.** Sign-in goes through the company's Microsoft Entra ID, so only staff can play.
-- **Vue 3 + Inertia v3 on Laravel 13.** Server-driven routing with a reactive game board, typed end to end with data objects generated from PHP into TypeScript.
-- **Rewards economy.** Streaks and badges earn Word Bucks, which unlock cosmetic extras without affecting the game itself.
+- **Push reminders with Firebase.** Daily reminders are sent as push notifications through Firebase Cloud Messaging.
+- **AI chat assistant.** Built with Laravel's AI SDK and given tools to look up a player's word stats, badges and the leaderboard, and to update their reminder settings.
+- **Typed end to end and tested with Pest.** Data objects are generated from PHP into TypeScript for the Vue front end.
 
 ## What I'd do next
 

@@ -14,7 +14,7 @@ defineProps<{
     :class="featured ? 'lg:grid-cols-5' : ''"
   >
     <div
-      class="aspect-[16/10] overflow-hidden border-b border-default bg-muted"
+      class="aspect-16/10 overflow-hidden border-b border-default bg-muted"
       :class="featured ? 'lg:col-span-3 lg:border-r lg:border-b-0' : ''"
     >
       <!-- decorative: the link text below already names the project -->

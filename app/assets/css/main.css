@@ -4,6 +4,28 @@
 @theme static {
   --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  /* Burgundy scale built around the CV accent (#8B0D2E ≈ 800) */
+  --color-burgundy-50: #fdf2f4;
+  --color-burgundy-100: #fce7eb;
+  --color-burgundy-200: #f9d0d9;
+  --color-burgundy-300: #f59aa6;
+  --color-burgundy-400: #ef5a6f;
+  --color-burgundy-500: #de3a55;
+  --color-burgundy-600: #c8234f;
+  --color-burgundy-700: #a8173f;
+  --color-burgundy-800: #8b0d2e;
+  --color-burgundy-900: #74102b;
+  --color-burgundy-950: #420617;
+}
+
+/* Deep burgundy on light backgrounds, a lighter rose on dark so text keeps its contrast */
+:root {
+  --ui-primary: var(--ui-color-primary-800);
+}
+
+.dark {
+  --ui-primary: var(--ui-color-primary-400);
 }
 
 html {
