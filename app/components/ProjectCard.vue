@@ -63,7 +63,7 @@ const isFeatured = computed(() => props.featured ?? false)
         class="inline-flex items-center gap-1 pt-2 text-sm font-medium text-primary"
         :class="featured ? '' : 'mt-auto'"
       >
-        Read the case study
+        See project
         <UIcon
           name="i-lucide-arrow-right"
           class="size-4 transition-transform group-hover:translate-x-0.5"
