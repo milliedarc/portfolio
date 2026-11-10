@@ -11,7 +11,16 @@ const facts: Fact[] = [
   { label: 'Based in', value: site.location, icon: 'i-lucide-map-pin' },
   { label: 'Working at', value: 'Havas CX helia', icon: 'i-lucide-briefcase' },
   { label: 'Main stack', value: 'TypeScript, Vue, PHP, and Laravel', icon: 'i-lucide-code' },
-  { label: 'Off the clock', value: 'Piano, guitar, singing, acting', icon: 'i-lucide-music' },
+  {
+    label: 'Learning next',
+    value: 'Go for fast backend services and C# for game development',
+    icon: 'i-lucide-sprout'
+  },
+  {
+    label: 'Off the clock',
+    value: 'Piano, guitar, singing, acting, playing videogames',
+    icon: 'i-lucide-music'
+  },
   { label: 'Favourite animal', value: 'Cats (I have three)', icon: 'i-lucide-cat' }
 ]
 </script>

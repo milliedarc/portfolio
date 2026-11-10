@@ -17,7 +17,7 @@ const items: NavigationMenuItem[] = [
     <UNavigationMenu :items="items" variant="link" :highlight="false" />
 
     <template #right>
-      <UColorModeButton />
+      <UColorModeButton class="cursor-pointer" />
       <UButton
         :to="site.github"
         target="_blank"
