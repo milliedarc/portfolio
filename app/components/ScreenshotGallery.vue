@@ -46,7 +46,11 @@ onKeyStroke(['ArrowLeft', 'ArrowRight'], (e) => {
       loop
       :prev="{ color: 'neutral', variant: 'solid' }"
       :next="{ color: 'neutral', variant: 'solid' }"
-      :ui="{ prev: 'start-3 sm:start-3', next: 'end-3 sm:end-3', dots: '-bottom-8' }"
+      :ui="{
+        prev: 'start-3 sm:start-3 cursor-pointer',
+        next: 'end-3 sm:end-3 cursor-pointer',
+        dots: '-bottom-8'
+      }"
       class="min-w-0"
     >
       <button
