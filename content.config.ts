@@ -1,0 +1,25 @@
+import { defineContentConfig, defineCollection, z } from '@nuxt/content'
+
+export default defineContentConfig({
+  collections: {
+    projects: defineCollection({
+      type: 'page',
+      source: 'projects/*.md',
+      schema: z.object({
+        title: z.string(),
+        tagline: z.string(), // one line for the card
+        order: z.number(), // display order
+        kind: z.enum(['personal', 'professional']),
+        stack: z.array(z.string()),
+        cover: z.string(), // main screenshot path
+        gallery: z.array(z.object({
+          src: z.string(),
+          alt: z.string(),
+          mobile: z.boolean().optional()
+        })),
+        repo: z.string().optional(), // only for personal/public repos
+        demo: z.string().optional()
+      })
+    })
+  }
+})

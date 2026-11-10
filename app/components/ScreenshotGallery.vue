@@ -1,0 +1,111 @@
+<script setup lang="ts">
+interface Shot {
+  src: string
+  alt: string
+  mobile?: boolean
+}
+
+const props = defineProps<{ images: Shot[] }>()
+
+const desktop = computed(() => props.images.filter(i => !i.mobile))
+const mobile = computed(() => props.images.filter(i => i.mobile))
+
+const open = ref(false)
+const active = ref<Shot>()
+
+function enlarge(shot: Shot) {
+  active.value = shot
+  open.value = true
+}
+</script>
+
+<template>
+  <div
+    class="grid items-start gap-12"
+    :class="mobile.length ? 'lg:grid-cols-[minmax(0,1fr)_auto]' : ''"
+  >
+    <UCarousel
+      v-if="desktop.length"
+      v-slot="{ item }"
+      :items="desktop"
+      :arrows="desktop.length > 1"
+      :dots="desktop.length > 1"
+      loop
+      :prev="{ color: 'neutral', variant: 'solid' }"
+      :next="{ color: 'neutral', variant: 'solid' }"
+      :ui="{ prev: 'start-3 sm:start-3', next: 'end-3 sm:end-3', dots: '-bottom-8' }"
+      class="min-w-0"
+    >
+      <button
+        type="button"
+        class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        :aria-label="`Enlarge screenshot: ${item.alt}`"
+        @click="enlarge(item)"
+      >
+        <NuxtImg
+          format="webp"
+          :src="item.src"
+          :alt="item.alt"
+          width="1440"
+          height="900"
+          sizes="100vw lg:900px"
+          class="h-auto w-full"
+        />
+      </button>
+    </UCarousel>
+
+    <div
+      v-if="mobile.length"
+      class="flex flex-wrap justify-center gap-8"
+    >
+      <figure
+        v-for="shot in mobile"
+        :key="shot.src"
+        class="w-56 sm:w-60"
+      >
+        <!-- simple phone frame -->
+        <div class="rounded-[2.25rem] border-[6px] border-neutral-800 bg-black p-1 shadow-2xl shadow-primary/10 ring-1 ring-neutral-700">
+          <button
+            type="button"
+            class="block w-full cursor-zoom-in overflow-hidden rounded-[1.75rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            :aria-label="`Enlarge screenshot: ${shot.alt}`"
+            @click="enlarge(shot)"
+          >
+            <NuxtImg
+              format="webp"
+              :src="shot.src"
+              :alt="shot.alt"
+              width="390"
+              height="844"
+              sizes="240px"
+              loading="lazy"
+              class="h-auto w-full"
+            />
+          </button>
+        </div>
+        <figcaption class="mt-3 text-center text-sm text-muted">
+          On mobile
+        </figcaption>
+      </figure>
+    </div>
+
+    <UModal
+      v-model:open="open"
+      :title="active?.alt ?? 'Screenshot'"
+      :ui="{ content: active?.mobile ? 'max-w-md' : 'max-w-6xl' }"
+    >
+      <template #body>
+        <NuxtImg
+          v-if="active"
+          format="webp"
+          :src="active.src"
+          :alt="active.alt"
+          :width="active.mobile ? 390 : 1440"
+          :height="active.mobile ? 844 : 900"
+          :sizes="active.mobile ? '400px' : '100vw lg:1200px'"
+          class="h-auto w-full rounded-md"
+        />
+      </template>
+    </UModal>
+  </div>
+</template>
