@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const highlights: string[] = [
-  'Build and maintain full-stack web applications with Laravel/PHP, Vue.js/TypeScript and relational databases.',
-  'Own features end to end: requirements and planning, implementation, testing, code review and deployment.',
+  'Build and maintain full-stack web applications with Laravel/PHP, Vue.js/TypeScript, and relational databases.',
+  'Own features end to end: requirements and planning, implementation, testing, code review, and deployment.',
   'Develop customer-facing digital platforms as well as internal tools that support business processes.',
-  'Work with enterprise authentication, third-party integrations and REST APIs across multiple environments.',
+  'Work with enterprise authentication, third-party integrations, and REST APIs across multiple environments.',
   'Write automated tests and contribute to CI/CD workflows with Jenkins.',
   'Turn Figma designs into responsive interfaces and landing pages, within an ISO 9001 and ISO 27001 accredited workflow.'
 ]
@@ -56,7 +56,7 @@ const highlights: string[] = [
         </h3>
         <p class="mt-2 text-muted">
           A competition and giveaway microsite for a major UK railway company, with multi-stage entries and validation
-          throughout the giveaway. I was the sole developer, building it with Svelte 5, Tailwind CSS and custom API
+          throughout the giveaway. I was the sole developer, building it with Svelte 5, Tailwind CSS, and custom API
           endpoints.
         </p>
         <p class="mt-3 text-muted">

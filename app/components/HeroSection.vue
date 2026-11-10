@@ -29,7 +29,7 @@ const { site } = useAppConfig()
         -->
         <img
           src="/images/avatar.svg"
-          alt="My cartoon avatar: long dark brown hair, white-framed glasses and a black hoodie"
+          alt="My cartoon avatar: long dark brown hair, white-framed glasses, and a black hoodie"
           width="280"
           height="280"
           class="size-48 translate-x-[2.857%] sm:size-64 lg:size-72"
