@@ -3,18 +3,59 @@ title: Word Guesser
 tagline: A Wordle-style daily word game for the office, with leaderboards, badges, rewards, and avatars.
 order: 2
 kind: personal
-stack: [Laravel 13, Inertia v3, Vue 3, TypeScript, Tailwind CSS, Firebase, AI integration, Pest]
+stack:
+  [
+    Laravel 13,
+    Inertia v3,
+    Vue 3,
+    TypeScript,
+    Tailwind CSS,
+    Firebase,
+    AI integration,
+    Pest,
+  ]
 cover: /images/projects/word-guesser/02-mid-game.png
 gallery:
-  - { src: /images/projects/word-guesser/01-start.png, alt: "Daily Word Game start screen with Jeanne's avatar in the header: today's 5-letter challenge, a hard mode toggle, and a Start Game button" }
-  - { src: /images/projects/word-guesser/02-mid-game.png, alt: "A game in progress: three guesses with green and yellow tiles and a colour-coded keyboard" }
-  - { src: /images/projects/word-guesser/03-solved.png, alt: "You Won dialog: solved in 4 guesses, +6 Word Bucks earned, and a difficulty rating" }
-  - { src: /images/projects/word-guesser/04-profile.png, alt: "Jeanne's profile page with her custom avatar (curly red hair, round glasses, blue hoodie), member-since date, and invite code" }
-  - { src: /images/projects/word-guesser/07-chatbot.png, alt: "The Wordly AI assistant panel open beside the solved board, with suggested prompts such as Show my stats and Check the leaderboard" }
-  - { src: /images/projects/word-guesser/08-chatbot-chat.png, alt: "A conversation with Wordly: it lists Jeanne's badges, then sets a 9:30 reminder, and the page banner updates to Reminders on" }
-  - { src: /images/projects/word-guesser/06-avatar.png, alt: "The avatar customiser on the Hair/Hat tab, with each style previewed on Jeanne's own face" }
-  - { src: /images/projects/word-guesser/05-mobile.png, alt: "Word Guesser on a phone, mid-game, with the grid and keyboard sized for touch", mobile: true, caption: Game }
-  - { src: /images/projects/word-guesser/09-chatbot-mobile.png, alt: "Wordly chat on a phone: Jeanne asks how her week is going and which badges she has unlocked", mobile: true, caption: Wordly chat }
+  - {
+      src: /images/projects/word-guesser/01-start.png,
+      alt: "Daily Word Game start screen with Jeanne's avatar in the header: today's 5-letter challenge, a hard mode toggle, and a Start Game button",
+    }
+  - {
+      src: /images/projects/word-guesser/02-mid-game.png,
+      alt: "A game in progress: three guesses with green and yellow tiles and a colour-coded keyboard",
+    }
+  - {
+      src: /images/projects/word-guesser/03-solved.png,
+      alt: "You Won dialog: solved in 4 guesses, +6 Word Bucks earned, and a difficulty rating",
+    }
+  - {
+      src: /images/projects/word-guesser/04-profile.png,
+      alt: "Jeanne's profile page with her custom avatar (curly red hair, round glasses, blue hoodie), member-since date, and invite code",
+    }
+  - {
+      src: /images/projects/word-guesser/07-chatbot.png,
+      alt: "The Wordly AI assistant panel open beside the solved board, with suggested prompts such as Show my stats and Check the leaderboard",
+    }
+  - {
+      src: /images/projects/word-guesser/08-chatbot-chat.png,
+      alt: "A conversation with Wordly: it lists Jeanne's badges, then sets a 9:30 reminder, and the page banner updates to Reminders on",
+    }
+  - {
+      src: /images/projects/word-guesser/06-avatar.png,
+      alt: "The avatar customiser on the Hair/Hat tab, with each style previewed on Jeanne's own face",
+    }
+  - {
+      src: /images/projects/word-guesser/05-mobile.png,
+      alt: "Word Guesser on a phone, mid-game, with the grid and keyboard sized for touch",
+      mobile: true,
+      caption: Game,
+    }
+  - {
+      src: /images/projects/word-guesser/09-chatbot-mobile.png,
+      alt: "Wordly chat on a phone: Jeanne asks how her week is going and which badges she has unlocked",
+      mobile: true,
+      caption: Wordly chat,
+    }
 ---
 
 ## The problem
@@ -40,5 +81,4 @@ Players sign in with their work Microsoft account, so there's nothing new to rem
 
 ## What I'd do next
 
-- Short animated previews of the tile flips for this page
 - Team leaderboards for friendly rivalry between departments

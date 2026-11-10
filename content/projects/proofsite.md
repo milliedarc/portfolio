@@ -51,6 +51,4 @@ Admins manage users, roles, and permissions in the app, and every role or permis
 - **Entra ID SSO, typed Wayfinder routing, PHPUnit tests, and PDF export pipelines.**
 
 ## What I'd do next
-
-- Side-by-side comparison of two versions
 - Email digests of unread notifications

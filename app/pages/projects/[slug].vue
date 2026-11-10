@@ -86,7 +86,7 @@ useSeoMeta({
           <ScreenshotGallery :images="project.gallery" />
         </section>
 
-        <div class="mx-auto max-w-3xl">
+        <div class="max-w-3xl">
           <ContentRenderer :value="project" />
         </div>
 
