@@ -10,8 +10,11 @@ gallery:
   - { src: /images/projects/word-guesser/02-mid-game.png, alt: "A game in progress: three guesses with green and yellow tiles and a colour-coded keyboard" }
   - { src: /images/projects/word-guesser/03-solved.png, alt: "You Won dialog: solved in 4 guesses, +6 Word Bucks earned and a difficulty rating" }
   - { src: /images/projects/word-guesser/04-profile.png, alt: "Jeanne's profile page with her custom avatar (curly red hair, round glasses, blue hoodie), member-since date and invite code" }
+  - { src: /images/projects/word-guesser/07-chatbot.png, alt: "The Wordly AI assistant panel open beside the solved board, with suggested prompts such as Show my stats and Check the leaderboard" }
+  - { src: /images/projects/word-guesser/08-chatbot-chat.png, alt: "A conversation with Wordly: it lists Jeanne's badges, then sets a 9:30 reminder, and the page banner updates to Reminders on" }
   - { src: /images/projects/word-guesser/06-avatar.png, alt: "The avatar customiser on the Hair/Hat tab, with each style previewed on Jeanne's own face" }
-  - { src: /images/projects/word-guesser/05-mobile.png, alt: "Word Guesser on a phone, mid-game, with the grid and keyboard sized for touch", mobile: true }
+  - { src: /images/projects/word-guesser/05-mobile.png, alt: "Word Guesser on a phone, mid-game, with the grid and keyboard sized for touch", mobile: true, caption: Game }
+  - { src: /images/projects/word-guesser/09-chatbot-mobile.png, alt: "Wordly chat on a phone: Jeanne asks how her week is going and which badges she has unlocked", mobile: true, caption: Wordly chat }
 ---
 
 ## The problem
@@ -32,7 +35,7 @@ Players sign in with their work Microsoft account, so there's nothing new to rem
 - **Avatar customiser.** Built on DiceBear's Avataaars style. Options are read from the style's schema, configs are saved as JSON, and the avatar's face changes with the player's result or top spot on the leaderboard.
 - **Microsoft SSO.** Sign-in goes through the company's Microsoft Entra ID, so only staff can play.
 - **Push reminders with Firebase.** Daily reminders are sent as push notifications through Firebase Cloud Messaging.
-- **AI chat assistant.** Built with Laravel's AI SDK and given tools to look up a player's word stats, badges and the leaderboard, and to update their reminder settings.
+- **Wordly, an AI chat assistant.** Built with Laravel's AI SDK on Azure OpenAI, with tools that let it look up a player's stats, badges and leaderboard position, and act for them: setting reminders, buying hints or streak freezes, and changing settings. The page updates straight away when a tool changes something.
 - **Typed end to end and tested with Pest.** Data objects are generated from PHP into TypeScript for the Vue front end.
 
 ## What I'd do next

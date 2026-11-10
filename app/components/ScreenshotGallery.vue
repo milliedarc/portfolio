@@ -3,6 +3,7 @@ interface Shot {
   src: string
   alt: string
   mobile?: boolean
+  caption?: string
 }
 
 const props = defineProps<{ images: Shot[] }>()
@@ -61,7 +62,7 @@ function enlarge(shot: Shot) {
       <figure
         v-for="shot in mobile"
         :key="shot.src"
-        class="w-56 sm:w-60"
+        :class="mobile.length > 1 ? 'w-44 sm:w-48' : 'w-56 sm:w-60'"
       >
         <!-- simple phone frame -->
         <div class="rounded-[2.25rem] border-[6px] border-neutral-800 bg-black p-1 shadow-2xl shadow-primary/10 ring-1 ring-neutral-700">
@@ -84,7 +85,7 @@ function enlarge(shot: Shot) {
           </button>
         </div>
         <figcaption class="mt-3 text-center text-sm text-muted">
-          On mobile
+          {{ shot.caption ?? 'On mobile' }}
         </figcaption>
       </figure>
     </div>

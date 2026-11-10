@@ -15,7 +15,8 @@ export default defineContentConfig({
         gallery: z.array(z.object({
           src: z.string(),
           alt: z.string(),
-          mobile: z.boolean().optional()
+          mobile: z.boolean().optional(),
+          caption: z.string().optional() // shown under phone shots
         })),
         repo: z.string().optional(), // only for personal/public repos
         demo: z.string().optional()
