@@ -12,7 +12,7 @@ const highlights: string[] = [
 <template>
   <UPageSection id="experience" title="Experience">
     <div class="grid gap-6 lg:grid-cols-5">
-      <UCard variant="subtle" class="lg:col-span-3">
+      <UCard v-reveal variant="subtle" class="lg:col-span-3">
         <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h3 class="text-lg font-semibold text-highlighted">
             Full Stack Engineer · Havas CX helia
@@ -27,7 +27,7 @@ const highlights: string[] = [
         </ul>
       </UCard>
 
-      <UCard variant="subtle" class="lg:col-span-2">
+      <UCard v-reveal="80" variant="subtle" class="lg:col-span-2">
         <UBadge label="DMA Award nominee" icon="i-lucide-award" variant="subtle" />
         <h3 class="mt-3 text-lg font-semibold text-highlighted">Perks 5th Birthday</h3>
         <p class="mt-2 text-muted">

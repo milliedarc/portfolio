@@ -36,9 +36,18 @@ const { site } = useAppConfig()
           variant: 'subtle'
         }
       ]"
-      :ui="{ container: 'lg:items-center', wrapper: 'order-last lg:order-first' }"
+      :ui="{
+        container: 'lg:items-center',
+        wrapper: 'order-last lg:order-first',
+        headline: 'motion-safe:animate-rise',
+        title: 'motion-safe:animate-rise motion-safe:[animation-delay:80ms]',
+        description: 'motion-safe:animate-rise motion-safe:[animation-delay:160ms]',
+        links: 'motion-safe:animate-rise motion-safe:[animation-delay:240ms]'
+      }"
     >
-      <figure class="mx-auto flex flex-col items-center gap-3">
+      <figure
+        class="mx-auto flex flex-col items-center gap-3 motion-safe:animate-rise motion-safe:[animation-delay:200ms]"
+      >
         <!--
           Avataaars draws its circle off-centre (cx 132 in a 280 box), so shift right by 8/280
           to line the circle up with the caption.

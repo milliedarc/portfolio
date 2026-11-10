@@ -8,13 +8,28 @@ const props = defineProps<{ images: Shot[] }>()
 const desktop = computed(() => props.images.filter((i) => !i.mobile))
 const mobile = computed(() => props.images.filter((i) => i.mobile))
 
+// The enlarged view steps through shots in the order they appear on the page
+const ordered = computed(() => [...desktop.value, ...mobile.value])
+
 const open = ref(false)
-const active = ref<Shot>()
+const activeIndex = ref(0)
+const active = computed<Shot | undefined>(() => ordered.value[activeIndex.value])
 
 function enlarge(shot: Shot) {
-  active.value = shot
+  activeIndex.value = ordered.value.indexOf(shot)
   open.value = true
 }
+
+function step(by: number) {
+  const count = ordered.value.length
+  activeIndex.value = (activeIndex.value + by + count) % count
+}
+
+onKeyStroke(['ArrowLeft', 'ArrowRight'], (e) => {
+  if (!open.value || ordered.value.length < 2) return
+  e.preventDefault()
+  step(e.key === 'ArrowLeft' ? -1 : 1)
+})
 </script>
 
 <template>
@@ -102,6 +117,28 @@ function enlarge(shot: Shot) {
           :sizes="active.mobile ? '400px' : '100vw lg:1200px'"
           class="h-auto w-full rounded-md"
         />
+      </template>
+
+      <template v-if="ordered.length > 1" #footer>
+        <div class="flex w-full items-center justify-between">
+          <UButton
+            icon="i-lucide-arrow-left"
+            color="neutral"
+            variant="subtle"
+            aria-label="Previous screenshot"
+            @click="step(-1)"
+          />
+          <p class="text-sm text-muted tabular-nums" aria-live="polite">
+            {{ activeIndex + 1 }} / {{ ordered.length }}
+          </p>
+          <UButton
+            icon="i-lucide-arrow-right"
+            color="neutral"
+            variant="subtle"
+            aria-label="Next screenshot"
+            @click="step(1)"
+          />
+        </div>
       </template>
     </UModal>
   </div>

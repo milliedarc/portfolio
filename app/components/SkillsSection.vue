@@ -59,7 +59,7 @@ const groups: SkillGroup[] = [
 <template>
   <UPageSection id="skills" title="Skills" description="The tools I reach for most.">
     <UPageGrid>
-      <UCard v-for="group in groups" :key="group.title" variant="subtle">
+      <UCard v-for="(group, i) in groups" :key="group.title" v-reveal="i * 80" variant="subtle">
         <div class="mb-4 flex items-center gap-2">
           <UIcon :name="group.icon" class="size-5 text-primary" />
           <h3 class="font-semibold text-highlighted">

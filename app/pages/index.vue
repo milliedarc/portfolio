@@ -19,11 +19,17 @@ const rest = computed(() => projects.value?.slice(1) ?? [])
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <ProjectCard
           v-if="featured"
+          v-reveal
           :project="featured"
           featured
           class="md:col-span-2 lg:col-span-3"
         />
-        <ProjectCard v-for="project in rest" :key="project.path" :project="project" />
+        <ProjectCard
+          v-for="(project, i) in rest"
+          :key="project.path"
+          v-reveal="i * 80"
+          :project="project"
+        />
       </div>
     </UPageSection>
 
