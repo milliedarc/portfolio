@@ -3,12 +3,22 @@ title: Proofsite
 tagline: A collaborative review platform for emails and designs, with versioning, annotations and guest review links.
 order: 4
 kind: professional
-stack: [Laravel 13, PHP 8.4, Inertia, Vue 3, TypeScript, Tailwind CSS, MariaDB, PHPUnit, Mailgun]
+stack: [Laravel 13, PHP 8.4, Inertia, Vue 3, TypeScript, Tailwind CSS, MariaDB, PHPUnit, Mailgun, Azure OpenAI]
 cover: /images/projects/proofsite/01-preview.png
 gallery:
   - { src: /images/projects/proofsite/01-preview.png, alt: "Previewing a demo email for the fictional Bluefjord Cruises inside Proofsite" }
+  - { src: /images/projects/proofsite/04-comments.png, alt: "A comment thread on version 1: the client asks for a headline change, and two teammates reply with @mentions before it is resolved" }
+  - { src: /images/projects/proofsite/05-versions.png, alt: "The version picker on version 2, listing v2 (latest) with its round 1 amend notes and v1 (initial)" }
+  - { src: /images/projects/proofsite/06-viewport.png, alt: "The same email previewed at mobile width inside Proofsite, with a drag handle to try custom widths" }
+  - { src: /images/projects/proofsite/07-share.png, alt: "The visitor links dialog: a labelled, week-long guest link for the client's marketing team, with 3 views so far" }
+  - { src: /images/projects/proofsite/08-guest.png, alt: "What a guest sees from a visitor link: version 2 of the email, no account needed" }
+  - { src: /images/projects/proofsite/09-analyse.png, alt: "The Analyse page: file metadata, responsiveness, deliverability, security and accessibility scores, and an AI insight summary" }
+  - { src: /images/projects/proofsite/10-notifications.png, alt: "A reviewer's notifications: replies to her thread, resolved threads and a new version being published" }
+  - { src: /images/projects/proofsite/11-roles.png, alt: "The admin roles page, showing which permissions each role has" }
+  - { src: /images/projects/proofsite/12-history.png, alt: "The admin history page, logging a user's role change and a role's permission change, with who made each one" }
   - { src: /images/projects/proofsite/02-project.png, alt: "A project page listing two HTML email files with type, size and last-modified date" }
-  - { src: /images/projects/proofsite/03-mobile.png, alt: "Proofsite on a phone, previewing the Bluefjord Cruises demo email", mobile: true }
+  - { src: /images/projects/proofsite/03-mobile.png, alt: "Proofsite on a phone, previewing the Bluefjord Cruises demo email", mobile: true, caption: Preview }
+  - { src: /images/projects/proofsite/13-mobile-comments.png, alt: "A resolved comment thread with @mentions, on a phone", mobile: true, caption: Comments }
 ---
 
 ## The problem
@@ -17,18 +27,30 @@ Getting sign-off on HTML emails and designs meant sending screenshots and collec
 
 ## What I built
 
-Proofsite is a collaborative client review platform covering file versioning, design annotation, project management and external stakeholder review through shareable links. You upload HTML emails, preview them at different viewport sizes and in different email clients, leave pinned comments, and share with reviewers through time-limited guest links that don't need an account.
+Proofsite is a collaborative client review platform covering file versioning, design annotation, project management and external stakeholder review through shareable links.
+
+A typical round of review looks like this:
+
+1. **Upload and preview.** The team uploads an HTML email and previews it at desktop, tablet and mobile widths, or drags the preview's edge to test any width.
+2. **Comment.** Reviewers click anywhere on the email to pin a comment. Threads support replies and @mentions, and everyone involved gets an in-app notification.
+3. **Publish the next version.** Amends are uploaded to a draft, then published as v2 with notes on what changed. Threads are resolved against the version that fixed them.
+4. **Share with the client.** A visitor link gives anyone outside the business a time-limited view of one version, with no account. Each link has a label, an expiry and a view count, and can be revoked.
+5. **Check before it sends.** The Analyse page checks the email's metadata, responsiveness, deliverability, security, accessibility and readability, and adds an AI-written summary.
+
+Admins manage users, roles and permissions in the app, and every role or permission change is logged with who made it.
 
 ## Technical highlights
 
-- **Versioned storage.** Files move from draft to published, so reviewers always see a stable version while the team keeps working on the next one.
-- **Roles, permissions and policies.** Spatie role and permission management plus Laravel policies control who can see, edit and publish each project.
+- **Versioned storage.** Files move from draft to published, so reviewers always see a stable version while the team keeps working on the next one. Comments remember the version they were left and resolved on.
+- **Roles, permissions and policies.** Spatie role and permission management plus Laravel policies. Admins edit roles in the app, some permissions are locked to admins, and changes are written to an audit log.
+- **Comments with mentions and notifications.** Mentions are stored as user tokens so they stay correct when someone is renamed, and replies, mentions, resolutions and new versions all raise queued notifications.
+- **Sandboxed previews and signed guest links.** Uploaded HTML renders in a locked-down iframe, and guests get time-limited signed URLs that are tracked and can be revoked.
+- **Email analysis with AI insight.** Local checks for accessibility, readability and deliverability, plus an Azure OpenAI summary of the email.
 - **Mailgun delivery and engagement tracking.** Review emails are sent through Mailgun, with delivery and engagement tracked back in the app.
-- **A responsive Vue 3 + Inertia SPA.** TypeScript composables, optimistic updates and deferred and merged data loading keep big projects quick to browse.
-- **Sandboxed previews and signed guest links.** Uploaded HTML renders in a locked-down iframe, and guests get time-limited signed URLs.
+- **A responsive Vue 3 + Inertia SPA.** TypeScript composables, optimistic updates and deferred and merged data loading keep big projects quick to browse, with a guided tour for new users.
 - **Entra ID SSO, typed Wayfinder routing, PHPUnit tests and PDF export pipelines.**
 
 ## What I'd do next
 
 - Side-by-side comparison of two versions
-- Email notifications when a reviewer leaves a comment
+- Email digests of unread notifications
