@@ -25,7 +25,7 @@ const { site } = useAppConfig()
       <figure class="mx-auto flex flex-col items-center gap-3">
         <img
           src="/images/avatar.svg"
-          alt="My cartoon avatar: long silver hair, an eyepatch and a mint T-shirt that says Cumbia!"
+          alt="My cartoon avatar: long dark brown hair, white-framed glasses and a black hoodie"
           width="280"
           height="280"
           class="size-48 rounded-full ring-4 ring-primary/40 ring-offset-4 ring-offset-default sm:size-64 lg:size-72"
