@@ -24,23 +24,16 @@ const { site } = useAppConfig()
     >
       <figure class="mx-auto flex flex-col items-center gap-3">
         <!--
-          Avataaars draws its circle off-centre (cx 132, cy 160, r 120 in a 280 box) so hair can
-          poke out above it. The ring sits on that circle, behind the image, and the whole thing
-          shifts right by 8/280 so the circle lines up with the caption.
+          Avataaars draws its circle off-centre (cx 132 in a 280 box), so shift right by 8/280
+          to line the circle up with the caption.
         -->
-        <div class="relative size-48 translate-x-[2.857%] sm:size-64 lg:size-72">
-          <div
-            aria-hidden="true"
-            class="absolute top-[14.286%] left-[4.286%] size-[85.714%] rounded-full ring-4 ring-primary/40 ring-offset-4 ring-offset-default"
-          />
-          <img
-            src="/images/avatar.svg"
-            alt="My cartoon avatar: long dark brown hair, white-framed glasses and a black hoodie"
-            width="280"
-            height="280"
-            class="relative size-full"
-          >
-        </div>
+        <img
+          src="/images/avatar.svg"
+          alt="My cartoon avatar: long dark brown hair, white-framed glasses and a black hoodie"
+          width="280"
+          height="280"
+          class="size-48 translate-x-[2.857%] sm:size-64 lg:size-72"
+        >
         <figcaption class="text-sm text-muted">
           Made with the avatar customiser I built for
           <NuxtLink
