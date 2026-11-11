@@ -1,9 +1,5 @@
 <script setup lang="ts">
-function fetchProjects() {
-  return queryCollection('projects').order('order', 'ASC').all()
-}
-
-const { data: projects } = await useAsyncData('projects', fetchProjects)
+const { data: projects } = await useProjects()
 
 const featured = computed(() => projects.value?.[0])
 const rest = computed(() => projects.value?.slice(1) ?? [])

@@ -27,7 +27,7 @@ const highlights: string[] = [
         </ul>
       </UCard>
 
-      <UCard v-reveal="80" variant="subtle" class="lg:col-span-2">
+      <UCard id="perks" v-reveal="80" variant="subtle" class="lg:col-span-2">
         <UBadge label="DMA Award nominee" icon="i-lucide-award" variant="subtle" />
         <h3 class="mt-3 text-lg font-semibold text-highlighted">Perks 5th Birthday</h3>
         <p class="mt-2 text-muted">
