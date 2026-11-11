@@ -75,15 +75,7 @@ useSeoMeta({
           />
           <span class="text-dimmed">·</span>
           <span>{{ projectKindMeta[project.kind].label }}</span>
-          <UBadge
-            v-if="project.award"
-            :label="project.award"
-            icon="i-lucide-award"
-            color="primary"
-            variant="subtle"
-            size="sm"
-            class="ms-1"
-          />
+          <AwardBadge v-if="project.award" :award="project.award" class="ms-1" />
         </template>
 
         <TechStack :stack="project.stack" class="mt-6" />

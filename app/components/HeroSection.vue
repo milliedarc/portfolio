@@ -54,11 +54,7 @@ const links: ButtonProps[] = [
         />
         <figcaption class="text-sm text-muted">
           Made with the avatar customiser I built for
-          <NuxtLink
-            to="/projects/word-guesser"
-            class="text-primary underline-offset-4 hover:underline"
-            >Word Guesser</NuxtLink
-          >
+          <NuxtLink to="/projects/word-guesser" class="link">Word Guesser</NuxtLink>
         </figcaption>
       </figure>
     </UPageHero>

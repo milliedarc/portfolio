@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { WorkLinkItemProps } from '~/components/WorkLinkItem.vue'
+
 /** Project pages by slug, plus this website */
 type WorkId =
   'vinyl-shelf' | 'word-guesser' | 'job-tracker' | 'proofsite' | 'lner-perks' | 'portfolio'
@@ -15,14 +17,8 @@ interface SkillGroup {
 }
 
 /** Something a skill links to in its popover */
-interface WorkLink {
+interface WorkLink extends WorkLinkItemProps {
   id: WorkId
-  title: string
-  to: string
-  label: string
-  image?: string
-  icon?: string
-  external?: boolean
 }
 
 /** The Laravel + Inertia apps */
@@ -112,13 +108,14 @@ const groups: SkillGroup[] = [
   }
 ]
 
+const { site } = useAppConfig()
 const { data: projects } = await useProjects()
 
 /** This site has no project page, so it links to its public source */
 const portfolio: WorkLink = {
   id: 'portfolio',
   title: 'This website',
-  to: 'https://github.com/milliedarc/portfolio',
+  to: `${site.github}/portfolio`,
   label: 'Source on GitHub',
   icon: 'i-lucide-globe',
   external: true
@@ -182,41 +179,7 @@ function workFor(skill: Skill) {
                   <p class="px-2 pt-1 pb-2 text-xs text-muted">Used in</p>
                   <ul class="flex flex-col gap-0.5">
                     <li v-for="item in workFor(skill)" :key="item.id">
-                      <NuxtLink
-                        :to="item.to"
-                        :target="item.external ? '_blank' : undefined"
-                        class="group flex items-center gap-3 rounded-md p-2 transition-colors hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary"
-                        @click="close"
-                      >
-                        <NuxtImg
-                          v-if="item.image"
-                          :src="item.image"
-                          alt=""
-                          width="64"
-                          height="40"
-                          format="webp"
-                          class="h-10 w-16 shrink-0 rounded border border-default object-cover object-top"
-                        />
-                        <span
-                          v-else
-                          class="grid h-10 w-16 shrink-0 place-items-center rounded border border-default bg-primary/10"
-                        >
-                          <UIcon
-                            :name="item.icon ?? 'i-lucide-globe'"
-                            class="size-5 text-primary"
-                          />
-                        </span>
-                        <span class="min-w-0">
-                          <span
-                            class="block truncate text-sm font-medium text-highlighted group-hover:text-primary"
-                          >
-                            {{ item.title }}
-                          </span>
-                          <span class="block text-xs text-muted">
-                            {{ item.label }}
-                          </span>
-                        </span>
-                      </NuxtLink>
+                      <WorkLinkItem v-bind="item" @click="close" />
                     </li>
                   </ul>
                 </div>

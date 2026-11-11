@@ -5,6 +5,11 @@ type Shot = ProjectsCollectionItem['gallery'][number]
 
 const props = defineProps<{ images: Shot[] }>()
 
+/** Intrinsic size of each kind of screenshot, for NuxtImg's width and height */
+function sizeOf(shot: Shot) {
+  return shot.mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 }
+}
+
 const desktop = computed(() => props.images.filter((i) => !i.mobile))
 const mobile = computed(() => props.images.filter((i) => i.mobile))
 
@@ -57,7 +62,7 @@ onKeyStroke(['ArrowLeft', 'ArrowRight'], handleKeyStroke)
     >
       <button
         type="button"
-        class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-default focus-ring"
         :aria-label="`Enlarge screenshot: ${item.alt}`"
         @click="enlarge(item)"
       >
@@ -65,8 +70,7 @@ onKeyStroke(['ArrowLeft', 'ArrowRight'], handleKeyStroke)
           format="webp"
           :src="item.src"
           :alt="item.alt"
-          width="1440"
-          height="900"
+          v-bind="sizeOf(item)"
           sizes="100vw lg:900px"
           class="h-auto w-full"
         />
@@ -85,7 +89,7 @@ onKeyStroke(['ArrowLeft', 'ArrowRight'], handleKeyStroke)
         >
           <button
             type="button"
-            class="block w-full cursor-zoom-in overflow-hidden rounded-[1.75rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            class="block w-full cursor-zoom-in overflow-hidden rounded-[1.75rem] focus-ring"
             :aria-label="`Enlarge screenshot: ${shot.alt}`"
             @click="enlarge(shot)"
           >
@@ -93,8 +97,7 @@ onKeyStroke(['ArrowLeft', 'ArrowRight'], handleKeyStroke)
               format="webp"
               :src="shot.src"
               :alt="shot.alt"
-              width="390"
-              height="844"
+              v-bind="sizeOf(shot)"
               sizes="240px"
               loading="lazy"
               class="h-auto w-full"
@@ -118,8 +121,7 @@ onKeyStroke(['ArrowLeft', 'ArrowRight'], handleKeyStroke)
           format="webp"
           :src="active.src"
           :alt="active.alt"
-          :width="active.mobile ? 390 : 1440"
-          :height="active.mobile ? 844 : 900"
+          v-bind="sizeOf(active)"
           :sizes="active.mobile ? '400px' : '100vw lg:1200px'"
           class="h-auto w-full rounded-md"
         />

@@ -32,8 +32,7 @@ const projectItems = computed<PaletteItem[]>(function toItems() {
   return (projects.value ?? []).map((project) => ({
     label: project.title,
     suffix: projectKindMeta[project.kind].label,
-    icon:
-      project.icon ?? (project.kind === 'personal' ? 'i-lucide-sparkles' : 'i-lucide-building-2'),
+    icon: project.icon ?? projectKindMeta[project.kind].icon,
     to: project.path,
     keywords: project.stack
   }))

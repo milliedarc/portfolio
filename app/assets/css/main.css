@@ -60,6 +60,16 @@ html {
   }
 }
 
+/* A link inside running text */
+@utility link {
+  @apply text-primary underline-offset-4 hover:underline;
+}
+
+/* Keyboard focus outline for custom interactive elements (cards, image buttons) */
+@utility focus-ring {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+}
+
 /* Leave room for the sticky header when jumping to #anchors */
 [id] {
   scroll-margin-top: calc(var(--ui-header-height) + 1rem);

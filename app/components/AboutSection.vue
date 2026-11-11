@@ -39,22 +39,14 @@ const facts: Fact[] = [
           Most of my side projects start the same way, with something in my own life that I want to
           work better. I'm a musician too and missing the feel of flicking through a real record
           shelf is how
-          <NuxtLink
-            to="/projects/vinyl-shelf"
-            class="text-primary underline-offset-4 hover:underline"
-            >Vinyl Shelf</NuxtLink
-          >
+          <NuxtLink to="/projects/vinyl-shelf" class="link">Vinyl Shelf</NuxtLink>
           started. I build them with the same care as my work, with types, tests, and attention to
           how they feel to use.
         </p>
         <p>
           I'm also interested in how AI fits into everyday development, from adding an LLM-powered
           helper to
-          <NuxtLink
-            to="/projects/word-guesser"
-            class="text-primary underline-offset-4 hover:underline"
-            >Word Guesser</NuxtLink
-          >
+          <NuxtLink to="/projects/word-guesser" class="link">Word Guesser</NuxtLink>
           to working with tools like Claude Code. I think AI is here to stay, so I value learning to
           work with AI, and also building AI-powered applications to help enhance people's lives
           through tech.

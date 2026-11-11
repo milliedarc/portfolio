@@ -16,7 +16,7 @@ const isHorizontal = computed(() => isFeatured.value || (props.wide ?? false))
 <template>
   <NuxtLink
     :to="props.project.path"
-    class="group grid overflow-hidden rounded-xl border border-default bg-elevated/40 transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    class="group grid overflow-hidden rounded-xl border border-default bg-elevated/40 focus-ring transition-colors hover:border-primary/60"
     :class="isHorizontal ? 'lg:grid-cols-5' : ''"
   >
     <div
@@ -54,14 +54,7 @@ const isHorizontal = computed(() => isFeatured.value || (props.wide ?? false))
           variant="subtle"
           size="sm"
         />
-        <UBadge
-          v-if="props.project.award"
-          :label="props.project.award"
-          icon="i-lucide-award"
-          color="primary"
-          variant="subtle"
-          size="sm"
-        />
+        <AwardBadge v-if="props.project.award" :award="props.project.award" />
       </div>
 
       <h3 class="font-semibold text-highlighted" :class="isFeatured ? 'text-2xl' : 'text-xl'">
