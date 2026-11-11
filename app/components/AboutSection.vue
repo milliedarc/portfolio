@@ -30,7 +30,7 @@ const facts: Fact[] = [
     <div class="grid gap-8 lg:grid-cols-5 lg:gap-12">
       <div v-reveal class="space-y-4 text-lg text-muted lg:col-span-3">
         <p>
-          I'm a self-taught full stack engineer, passionate about tech, science, art, and animal
+          I'm a self-taught full-stack engineer, passionate about tech, science, art, and animal
           welfare. What I enjoy most is finding practical solutions that make people's lives easier
           and better, whether they're family members, a client's customers, or colleagues using a
           tool every day.

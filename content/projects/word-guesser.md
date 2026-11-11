@@ -11,6 +11,7 @@ gallery:
   - { src: /images/projects/word-guesser/02-mid-game.png, alt: "A game in progress: three guesses with green and yellow tiles and a colour-coded keyboard" }
   - { src: /images/projects/word-guesser/03-solved.png, alt: "You Won dialog: solved in 4 guesses, +6 Word Bucks earned, and a difficulty rating" }
   - { src: /images/projects/word-guesser/04-profile.png, alt: "Jeanne's profile page with her custom avatar (curly red hair, round glasses, blue hoodie), member-since date, and invite code" }
+  - { src: /images/projects/word-guesser/10-badges.png, alt: "The Trophy Room on its All tab: earned badges such as Veteran, Style Conscious, and Word Collector with tier dots and progress bars, beside locked ones, each showing the share of players who have it" }
   - { src: /images/projects/word-guesser/07-chatbot.png, alt: "The Wordly AI assistant panel open beside the solved board, with suggested prompts such as Show my stats and Check the leaderboard" }
   - { src: /images/projects/word-guesser/08-chatbot-chat.png, alt: "A conversation with Wordly: it lists Jeanne's badges, then sets a 9:30 reminder, and the page banner updates to Reminders on" }
   - { src: /images/projects/word-guesser/06-avatar.png, alt: "The avatar customiser on the Hair/Hat tab, with each style previewed on Jeanne's own face" }

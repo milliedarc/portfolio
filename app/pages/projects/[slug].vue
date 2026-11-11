@@ -30,17 +30,6 @@ const surroundLinks = computed(() =>
 
 const links = computed(() => {
   const out: ButtonProps[] = []
-  // Projects with an "Under the hood" section get a shortcut to it, so the backend
-  // write-up is visible from the top of the page
-  if (project.value?.body.toc?.links.some((link) => link.id === 'under-the-hood')) {
-    out.push({
-      label: 'Under the hood',
-      to: '#under-the-hood',
-      icon: 'i-lucide-database',
-      color: 'neutral',
-      variant: 'outline'
-    })
-  }
   if (project.value?.demo) {
     out.push({
       label: 'Live demo',
