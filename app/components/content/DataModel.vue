@@ -10,6 +10,21 @@ interface Entity {
   fields?: string[]
   /** Entities this one has many of */
   has?: string[]
+  /** Entities this one has at most one of */
+  hasOne?: string[]
+  /** Entities linked both ways through a pivot table; list the pair on one side only */
+  manyToMany?: string[]
+}
+
+const relations = [
+  { key: 'has', label: 'Has many' },
+  { key: 'hasOne', label: 'Has one' },
+  { key: 'manyToMany', label: 'Many to many' }
+] as const
+
+/** Every entity this one points at, whatever the kind of relationship */
+function linksOf(entity: Entity) {
+  return [...(entity.has ?? []), ...(entity.hasOne ?? []), ...(entity.manyToMany ?? [])]
 }
 
 const props = defineProps<{
@@ -18,13 +33,14 @@ const props = defineProps<{
 
 const active = ref<string | null>(null)
 
-/** Names related to the active entity: what it has, plus what has it */
+/** Names related to the active entity: what it points at, plus what points at it */
 const related = computed(function findRelated() {
   const name = active.value
   if (!name) return new Set<string>()
 
-  const owners = props.entities.filter((entity) => entity.has?.includes(name))
-  const children = props.entities.find((entity) => entity.name === name)?.has ?? []
+  const owners = props.entities.filter((entity) => linksOf(entity).includes(name))
+  const self = props.entities.find((entity) => entity.name === name)
+  const children = self ? linksOf(self) : []
   return new Set([name, ...children, ...owners.map((entity) => entity.name)])
 })
 
@@ -66,18 +82,23 @@ function blur(name: string) {
           <li v-for="field in entity.fields" :key="field">{{ field }}</li>
         </ul>
 
-        <p v-if="entity.has?.length" class="mt-3 flex flex-wrap items-center gap-1 text-xs">
-          <span class="text-dimmed">Has many</span>
-          <UBadge
-            v-for="child in entity.has"
-            :key="child"
-            :label="child"
-            color="neutral"
-            variant="outline"
-            size="sm"
-            class="font-mono"
-          />
-        </p>
+        <template v-for="relation in relations" :key="relation.key">
+          <p
+            v-if="entity[relation.key]?.length"
+            class="mt-3 flex flex-wrap items-center gap-1 text-xs"
+          >
+            <span class="text-dimmed">{{ relation.label }}</span>
+            <UBadge
+              v-for="target in entity[relation.key]"
+              :key="target"
+              :label="target"
+              color="neutral"
+              variant="outline"
+              size="sm"
+              class="font-mono"
+            />
+          </p>
+        </template>
       </li>
     </ul>
     <figcaption class="mt-3 text-sm text-dimmed">

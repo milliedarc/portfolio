@@ -81,7 +81,7 @@ entities:
 - **View counting is safe under concurrency.** Mail clients often prefetch a link as it's opened, so two views can arrive together. The first view is recorded with a single conditional update, so both views are counted and only one of them is treated as the first.
 - **Links resolve their file every time.** A link stores the version and file path it points to, and finds the stored file fresh on each view. An earlier design stamped the storage path on the link when it was created, which could go stale.
 - **The database enforces version numbers.** Two published versions of the same file could once share a number, and because reads take the first match, the second was unreachable while still using disk space. A unique index on parent and version number now prevents it. Drafts have no number yet, and unique indexes treat nulls as distinct, so drafts aren't affected.
-- **Renames don't break history.** Roles were renamed several times as the permission model was overhauled. Each rename came with a migration that rewrote the old name in the audit logs, so the history still matches today's roles.
+- **Renames don't break history.** Roles were renamed several times as the permission model was overhauled. Each rename came with a migration that rewrote the old name in the audit logs and past notifications, so the history still matches today's roles.
 
 ## What I'd do next
 

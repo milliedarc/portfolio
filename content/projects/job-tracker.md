@@ -40,15 +40,16 @@ The interesting part of Job Tracker is the money: a quote changes over a job's l
 ---
 entities:
   - name: Client
-    fields: [Name and slug, Logo]
+    fields: [Name and slug, Contact details, Avatar]
     has: [Project]
   - name: Project
-    fields: [Agreed budget and hours, Final cost and hours, Projected start and end dates, Status]
+    fields: [Job number, Agreed budget and hours, Final cost and hours, Projected start and end dates, Status]
     has: [Job, ChangeRequest, ProjectAudit]
   - name: Job
-    fields: [Agreed rounds of amends, Actual rounds of amends]
+    fields: [Name, Agreed rounds of amends, Actual rounds of amends]
+    has: [ChangeRequest]
   - name: ChangeRequest
-    fields: [Type and reason, Budget and hours adjustment, Paid or unpaid]
+    fields: [Type and reason, Paid or unpaid, 'Budget, hours, and amend round adjustments', Estimated revenue lost]
   - name: ProjectAudit
     fields: [Event, Old values, New values, Who made the change]
   - name: User
@@ -58,9 +59,9 @@ entities:
 ::
 
 - **Derived numbers aren't stored.** A project's revised budget is its agreed budget plus its paid change requests, and its rounds of amends are summed across its jobs each time they're read. Nothing has to be kept in sync, so the totals can't drift.
-- **Status follows the dates.** On every save, a model observer works out whether a project is still to start, in progress, or completed from its projected dates, and sets or clears its completion date to match. Cancelled is the only status anyone sets by hand.
-- **One place records the audit trail.** The same observer writes the old and new value of every changed field on create, update, and delete. Because it lives on the model, no controller can forget to log a change.
-- **Dashboard totals are worked out in SQL.** Budgets, hours, quote accuracy, and status counts are aggregated by the database instead of loading every project into PHP, so the dashboard stays quick as the job list grows.
+- **Status follows the dates.** On every save, a model observer works out whether a project is still to start, in progress, or completed from its projected dates, and sets or clears its completion date to match. A status is only set by hand when a project is cancelled or has no dates yet.
+- **One place records the audit trail.** The same observer writes the old and new value of every changed field when a project is created, updated, or soft deleted. Because it lives on the model, every save is logged without each controller having to remember to do it.
+- **Company-wide totals are worked out in SQL.** On the dashboard, budgets, hours, quote accuracy, and status counts across every client are aggregated by the database instead of loading every project into PHP, so it stays quick as the job list grows.
 - **Safe SSO account linking.** Users are matched on their Entra object ID. An existing user is linked by email only if they haven't been linked yet, so a second Microsoft account with the same email can't take over someone else's user.
 
 **How the model changed.** Splitting a project into several jobs came later, so existing projects were backfilled with a single default job. Hours went the other way: they moved down to jobs, then back up to projects. Each move was a migration that carried the live data across, so nothing was re-entered by hand.
