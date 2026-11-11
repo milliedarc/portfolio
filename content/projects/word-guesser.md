@@ -39,6 +39,41 @@ Players sign in with their work Microsoft account, so there's nothing new to rem
 - **Wordly, an AI chat assistant.** Built with Laravel's AI SDK on Azure OpenAI, with tools that let it look up a player's stats, badges, and leaderboard position, and act for them: setting reminders, buying hints or streak freezes, and changing settings. The page updates straight away when a tool changes something.
 - **Typed end to end and tested with Pest.** Data objects are generated from PHP into TypeScript for the Vue front end.
 
+## Under the hood
+
+A daily game for a whole office means everyone plays at once, it involves a currency, and an AI assistant that must not give the answer away.
+
+::data-model
+---
+entities:
+  - name: Word
+    fields: [The word, Can be a daily answer]
+    has: [DailyWord]
+  - name: DailyWord
+    fields: [Date (one word per day)]
+  - name: User
+    fields: [Word Bucks balance, Reminder times, Hard mode]
+    has: [Score, Guess, Transaction, StreakFreeze, Badge]
+  - name: Score
+    fields: [One per player per day, Guesses and time taken, Hints used, Hard mode, Difficulty rating]
+  - name: Guess
+    fields: [Day and guess number, The guess]
+  - name: Transaction
+    fields: [Amount, Type, Description]
+  - name: StreakFreeze
+    fields: [Frozen workday, Cost]
+  - name: Badge
+    fields: [Earned date, Celebrated yet]
+---
+::
+
+- **Word Bucks are a ledger, not just a number.** Every change writes a transaction row as well as updating the player's balance. Inside a database transaction, the balance row is locked and read again first, and a deduction larger than the balance is capped at the balance, so two purchases at once can never take a player below zero.
+- **The database stops double submissions.** Unique indexes allow one score per player per day and one guess per guess number, so a double click can't create a second game or a duplicate guess. When the indexes were added, existing duplicates were reported, not deleted, because choosing which row to keep would rewrite a player's history.
+- **One event, several rewards.** Finishing the daily game fires a single event, and separate listeners pay out Word Bucks, award streak milestones, and complete referrals. New rewards don't touch the game logic.
+- **The weekly leaderboard is a SQL view.** Weekly totals, win rate, and average guesses are computed by a database view, written once for MariaDB and once for SQLite so the test suite runs against the same view.
+- **The AI's rules are enforced in code.** Wordly's tools decide what it can see. Today's word is only returned once the player has finished, and next-guess ideas come from a dictionary query that applies the player's green, yellow, and grey clues, not from the model's memory.
+- **Streak freezes follow the working calendar.** Freezes cover workdays only, skipping weekends and bank holidays.
+
 ## What I'd do next
 
 - Team leaderboards for friendly rivalry between departments

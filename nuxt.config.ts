@@ -41,7 +41,13 @@ export default defineNuxtConfig({
 
   content: {
     // Node 22.5+ ships SQLite, so no native better-sqlite3 build is needed
-    experimental: { sqliteConnector: 'native' }
+    experimental: { sqliteConnector: 'native' },
+    build: {
+      markdown: {
+        // PHP isn't in the default set, and the "Under the hood" snippets are Laravel code
+        highlight: { langs: ['php', 'ts', 'js', 'vue', 'json', 'bash'] }
+      }
+    }
   },
 
   compatibilityDate: '2026-06-30',

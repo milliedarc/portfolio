@@ -51,6 +51,38 @@ Admins manage users, roles, and permissions in the app, and every role or permis
 - **A responsive Vue 3 + Inertia SPA.** TypeScript composables, optimistic updates, and deferred and merged data loading keep big projects quick to browse, with a guided tour for new users.
 - **Entra ID SSO, typed Wayfinder routing, PHPUnit tests, and PDF export pipelines.**
 
+## Under the hood
+
+Most of the backend work in Proofsite is about access, meaning who can see which version of a file and for how long, without anyone outside the team needing an account.
+
+::data-model
+---
+entities:
+  - name: Client
+    fields: [Name]
+    has: [Project]
+  - name: Project
+    fields: [Name, Job code and type, Owner]
+    has: [Version, Comment, VisitorLink]
+  - name: Version
+    fields: [Version number, Amend notes, Draft or published]
+  - name: Comment
+    fields: [Version left on and resolved on, Pin position on the design, Body with mention tokens]
+    has: [Comment]
+  - name: VisitorLink
+    fields: [Pinned version and file, Label, Expiry, First, last, and total views]
+    has: [PageImpression]
+  - name: PageImpression
+    fields: [Who or which link, Page, When]
+---
+::
+
+- **Guest links are revoked by expiring them.** A guest link is a signed URL whose signature carries the link's expiry, and every view also checks the link's row, which is what lets a link be ended early. Revoking sets the expiry to now instead of deleting the row, so its view history and notifications stay intact.
+- **View counting is safe under concurrency.** Mail clients often prefetch a link as it's opened, so two views can arrive together. The first view is recorded with a single conditional update, so both views are counted and only one of them is treated as the first.
+- **Links resolve their file every time.** A link stores the version and file path it points to, and finds the stored file fresh on each view. An earlier design stamped the storage path on the link when it was created, which could go stale.
+- **The database enforces version numbers.** Two published versions of the same file could once share a number, and because reads take the first match, the second was unreachable while still using disk space. A unique index on parent and version number now prevents it. Drafts have no number yet, and unique indexes treat nulls as distinct, so drafts aren't affected.
+- **Renames don't break history.** Roles were renamed several times as the permission model was overhauled. Each rename came with a migration that rewrote the old name in the audit logs, so the history still matches today's roles.
+
 ## What I'd do next
 
 - Email digests of unread notifications

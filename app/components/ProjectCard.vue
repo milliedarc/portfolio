@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { ProjectsCollectionItem } from '@nuxt/content'
+import type { ProjectSummary } from '~/composables/useProjects'
 
 const props = defineProps<{
-  project: ProjectsCollectionItem
+  project: ProjectSummary
   featured?: boolean
   /** Spans a full grid row on large screens, using the featured side-by-side layout at normal size */
   wide?: boolean

@@ -32,6 +32,67 @@ Shelf tools (search, jump to artist, filters, sort and shelf management) keep a 
 - **Keyboard and touch navigation.** The shelf can be browsed with arrow keys as well as by swiping on a phone.
 - **Two Spotify auth flows.** OAuth for the signed-in user's library and playback, and a client-credentials flow for searching the catalogue when adding albums.
 
+## Under the hood
+
+Behind the shelf is a music catalogue that fills itself from Spotify and MusicBrainz, and the work is in keeping that fast and polite to both APIs.
+
+::data-model
+---
+entities:
+  - name: Artist
+    fields: [Spotify and MusicBrainz IDs, Genres]
+    has: [Album]
+  - name: Album
+    fields: [Spotify ID, Cover, Spine colour and palette]
+    has: [Track, ShelfItem]
+  - name: Track
+    fields: [Disc and track number, Duration]
+  - name: ShelfItem
+    fields: [Position on the shelf, Favourited, Genre]
+  - name: User
+    has: [ShelfItem, ConnectedAccount]
+  - name: ConnectedAccount
+    fields: [Provider, Encrypted tokens, Needs reconnecting]
+---
+::
+
+- **A shared catalogue under a personal shelf.** Artists, albums, and tracks are stored once, keyed by their Spotify IDs, and each user's shelf is a list of shelf items pointing at them. Cover colours are extracted once per album, however many shelves it's on.
+- **Library imports run in the background, one at a time.** Importing a large library means fetching and colour-extracting every cover, so it runs as a queued job that's unique per user. Progress is written to the cache for the shelf to poll, and it expires if the worker goes quiet, so a crashed import never looks stuck.
+- **Polite to MusicBrainz.** Genres come from MusicBrainz, which allows one request per second. A job looks up a small batch of artists, then queues itself again until none are left. Only one chain runs at a time, and it backs off when MusicBrainz asks clients to slow down.
+- **Tokens are encrypted at rest, and lost access is visible.** Spotify tokens are encrypted in the database and refreshed shortly before they expire. If Spotify revokes access, the account is flagged and the app asks the user to reconnect instead of quietly failing.
+
+```php [app/Jobs/ImportSpotifyLibrary.php]
+class ImportSpotifyLibrary implements ShouldBeUnique, ShouldQueue
+{
+    use Queueable;
+
+    // Large libraries fetch and colour-extract every cover,
+    // so allow well beyond the worker's 60 second default
+    public int $timeout = 300;
+
+    // Release the unique lock even if the job never finished
+    public int $uniqueFor = 600;
+
+    public function __construct(public User $user) {}
+
+    // One import per user at a time
+    public function uniqueId(): string
+    {
+        return (string) $this->user->id;
+    }
+
+    public function handle(SpotifyLibraryImporter $importer): void
+    {
+        $importer->import($this->user);
+    }
+
+    public function failed(?Throwable $exception): void
+    {
+        (new ShelfSyncProgress)->markFailed($this->user);
+    }
+}
+```
+
 ## What I'd do next
 
 - Integrate Tidal OAuth for alternative login and album fetching (in progress)

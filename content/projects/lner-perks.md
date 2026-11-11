@@ -35,8 +35,15 @@ LNER Perks 5th Birthday was nominated for a **Data & Marketing Association (DMA)
 
 ## Technical highlights
 
-- **A small state machine over a one-time API.** The page moves through landing, revealing, seen, claimed, and already-claimed states based on the member's API record. The reveal waits for the animation to finish before it records the gift as seen, so a member can't miss their prize by closing the tab mid-reveal.
 - **Transparent video, chosen per browser.** The gift box animations need transparent backgrounds. An ffmpeg script renders each one as both HEVC with alpha and VP9 WebM, served from a CDN, and the page checks whether the browser can play HEVC with alpha (Safari) and falls back to VP9 WebM elsewhere, loading only the videos that member's gift needs.
 - **Preloading for a smooth reveal.** Images and the right videos load into object URLs while a loading screen shows, so nothing pops in mid-animation.
 - **Hand-built celebration effects.** Star confetti with tsParticles, and CSS balloons that each have their own rise speed, sway, and rotation.
 - **Prerendered SvelteKit with Svelte 5 runes and Tailwind CSS 4.** A static, mobile-first build, with campaign close dates handled in UK time through Luxon, shipped as a Docker image through GitLab CI.
+
+## Under the hood
+
+Perks was mostly a front-end build, but everything the page shows depends on one API: each member's gift record, which can only be opened once.
+
+- **A small state machine over a one-time API.** The page moves through landing, revealing, seen, claimed, and already-claimed states based on the member's API record, so a refresh or a second visit always lands on the right screen.
+- **The reveal is recorded only after the animation.** The gift is marked as seen only once the opening animation has finished, so a member can't miss their prize by closing the tab mid-reveal.
+- **Every unhappy path has a page.** Returning members get a reminder of their gift instead of a second reveal, and broken or shared links get a friendly explanation instead of an error.
