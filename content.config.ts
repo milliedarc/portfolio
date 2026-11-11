@@ -10,7 +10,8 @@ export default defineContentConfig({
         tagline: z.string(), // one line for the card
         order: z.number(), // display order
         kind: z.enum(['personal', 'professional']),
-        icon: z.string().optional(), // Iconify name for the command palette, e.g. i-lucide-gift
+        icon: z.string().optional(),
+        award: z.string().optional(), // shown as a badge on the project card, e.g. DMA Award nominee // Iconify name for the command palette, e.g. i-lucide-gift
         stack: z.array(z.string()),
         cover: z.string(), // main screenshot path
         gallery: z.array(

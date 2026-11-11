@@ -75,6 +75,15 @@ useSeoMeta({
           />
           <span class="text-dimmed">·</span>
           <span>{{ projectKindMeta[project.kind].label }}</span>
+          <UBadge
+            v-if="project.award"
+            :label="project.award"
+            icon="i-lucide-award"
+            color="primary"
+            variant="subtle"
+            size="sm"
+            class="ms-1"
+          />
         </template>
 
         <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">

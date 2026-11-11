@@ -47,13 +47,22 @@ const isHorizontal = computed(() => isFeatured.value || (props.wide ?? false))
       class="flex flex-col gap-3 p-5 sm:p-6"
       :class="isHorizontal ? 'lg:col-span-2 lg:justify-center lg:p-8' : ''"
     >
-      <UBadge
-        :label="projectKindMeta[props.project.kind].label"
-        :color="projectKindMeta[props.project.kind].color"
-        variant="subtle"
-        size="sm"
-        class="self-start"
-      />
+      <div class="flex flex-wrap gap-1.5">
+        <UBadge
+          :label="projectKindMeta[props.project.kind].label"
+          :color="projectKindMeta[props.project.kind].color"
+          variant="subtle"
+          size="sm"
+        />
+        <UBadge
+          v-if="props.project.award"
+          :label="props.project.award"
+          icon="i-lucide-award"
+          color="primary"
+          variant="subtle"
+          size="sm"
+        />
+      </div>
 
       <h3 class="font-semibold text-highlighted" :class="isFeatured ? 'text-2xl' : 'text-xl'">
         {{ project.title }}

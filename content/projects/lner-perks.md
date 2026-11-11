@@ -4,6 +4,7 @@ tagline: A gift-reveal microsite for LNER Perks members, with a one-time gift bo
 order: 5
 kind: professional
 icon: i-lucide-gift
+award: DMA Award nominee
 stack: [SvelteKit, Svelte 5, TypeScript, Tailwind CSS 4, tsParticles, Luxon, Vite, ffmpeg, Docker, GitLab CI]
 cover: /images/projects/lner-perks/01-landing.png
 gallery:
