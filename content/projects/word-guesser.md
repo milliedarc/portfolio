@@ -3,6 +3,7 @@ title: Word Guesser
 tagline: A Wordle-style daily word game for the office, with leaderboards, badges, rewards, and avatars.
 order: 2
 kind: personal
+icon: i-lucide-whole-word
 stack: [Laravel 13, Inertia v3, Vue 3, TypeScript, Tailwind CSS, Firebase, AI integration, Pest]
 cover: /images/projects/word-guesser/02-mid-game.png
 gallery:

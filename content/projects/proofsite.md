@@ -3,6 +3,7 @@ title: Proofsite
 tagline: A collaborative review platform for emails and designs, with versioning, annotations, and guest review links.
 order: 4
 kind: professional
+icon: i-lucide-message-square-text
 stack: [Laravel 13, PHP 8.4, Inertia, Vue 3, TypeScript, Tailwind CSS, MariaDB, PHPUnit, Mailgun, Azure OpenAI]
 cover: /images/projects/proofsite/01-preview.png
 gallery:

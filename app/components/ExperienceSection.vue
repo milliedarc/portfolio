@@ -11,40 +11,17 @@ const highlights: string[] = [
 
 <template>
   <UPageSection id="experience" title="Experience">
-    <div class="grid gap-6 lg:grid-cols-5">
-      <UCard v-reveal variant="subtle" class="lg:col-span-3">
-        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 class="text-lg font-semibold text-highlighted">
-            Full Stack Engineer · Havas CX helia
-          </h3>
-          <p class="text-sm text-muted">Cirencester, UK · Current</p>
-        </div>
-        <ul class="mt-4 space-y-2.5">
-          <li v-for="item in highlights" :key="item" class="flex gap-2.5 text-muted">
-            <UIcon name="i-lucide-check" class="mt-1 size-4 shrink-0 text-primary" />
-            <span>{{ item }}</span>
-          </li>
-        </ul>
-      </UCard>
-
-      <UCard id="perks" v-reveal="80" variant="subtle" class="lg:col-span-2">
-        <UBadge label="DMA Award nominee" icon="i-lucide-award" variant="subtle" />
-        <h3 class="mt-3 text-lg font-semibold text-highlighted">Perks 5th Birthday</h3>
-        <p class="mt-2 text-muted">
-          A competition and giveaway microsite for a major UK railway company, with multi-stage
-          entries and validation throughout the giveaway. I was the sole developer, building it with
-          Svelte 5, Tailwind CSS, and custom API endpoints.
-        </p>
-        <p class="mt-3 text-muted">
-          It was nominated for a Data &amp; Marketing Association (DMA) award for its front-end
-          build and user engagement.
-        </p>
-        <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tech stack">
-          <li v-for="tech in ['Svelte 5', 'Tailwind CSS', 'REST APIs', 'confetti.js']" :key="tech">
-            <UBadge :label="tech" color="neutral" variant="outline" size="sm" />
-          </li>
-        </ul>
-      </UCard>
-    </div>
+    <UCard v-reveal variant="subtle">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 class="text-lg font-semibold text-highlighted">Full Stack Engineer · Havas CX helia</h3>
+        <p class="text-sm text-muted">Cirencester, UK · Current</p>
+      </div>
+      <ul class="mt-4 space-y-2.5">
+        <li v-for="item in highlights" :key="item" class="flex gap-2.5 text-muted">
+          <UIcon name="i-lucide-check" class="mt-1 size-4 shrink-0 text-primary" />
+          <span>{{ item }}</span>
+        </li>
+      </ul>
+    </UCard>
   </UPageSection>
 </template>

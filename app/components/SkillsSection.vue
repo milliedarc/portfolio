@@ -1,6 +1,7 @@
 <script setup lang="ts">
-/** Project pages by slug, plus Perks, which lives in the Experience section */
-type WorkId = 'vinyl-shelf' | 'word-guesser' | 'job-tracker' | 'proofsite' | 'perks'
+/** Project pages by slug, plus this website */
+type WorkId =
+  'vinyl-shelf' | 'word-guesser' | 'job-tracker' | 'proofsite' | 'lner-perks' | 'portfolio'
 
 interface Skill {
   name: string
@@ -21,26 +22,34 @@ interface WorkLink {
   label: string
   image?: string
   icon?: string
+  external?: boolean
 }
 
+/** The Laravel + Inertia apps */
 const main: WorkId[] = ['vinyl-shelf', 'word-guesser', 'job-tracker', 'proofsite']
-const everything: WorkId[] = [...main, 'perks']
+const everything: WorkId[] = [...main, 'lner-perks', 'portfolio']
+/** Shipped as Docker images through GitLab CI */
+const containerised: WorkId[] = ['word-guesser', 'job-tracker', 'proofsite', 'lner-perks']
 
 const groups: SkillGroup[] = [
   {
     title: 'Frontend',
     icon: 'i-lucide-layout-template',
     skills: [
-      { name: 'TypeScript', usedIn: main },
-      { name: 'Vue.js', usedIn: main },
-      { name: 'Svelte', usedIn: ['perks'] },
+      { name: 'TypeScript', usedIn: everything },
+      { name: 'Vue.js', usedIn: [...main, 'portfolio'] },
+      { name: 'Nuxt', usedIn: ['portfolio'] },
+      { name: 'Svelte & SvelteKit', usedIn: ['lner-perks'] },
       { name: 'Inertia.js', usedIn: main },
       { name: 'Tailwind CSS', usedIn: everything },
-      { name: 'Nuxt UI', usedIn: ['job-tracker'] },
+      { name: 'Nuxt UI', usedIn: ['job-tracker', 'portfolio'] },
       { name: 'PrimeVue' },
+      { name: 'Vite', usedIn: everything },
       { name: 'Chart.js', usedIn: ['job-tracker'] },
       { name: 'GSAP', usedIn: ['vinyl-shelf'] },
-      { name: 'Figma to code', usedIn: ['perks'] }
+      { name: 'tsParticles', usedIn: ['lner-perks'] },
+      { name: 'ffmpeg video encoding', usedIn: ['lner-perks'] },
+      { name: 'Figma to code', usedIn: ['lner-perks'] }
     ]
   },
   {
@@ -49,7 +58,7 @@ const groups: SkillGroup[] = [
     skills: [
       { name: 'PHP', usedIn: main },
       { name: 'Laravel', usedIn: main },
-      { name: 'REST APIs', usedIn: ['perks'] },
+      { name: 'REST APIs', usedIn: ['lner-perks'] },
       { name: 'Authentication & authorisation', usedIn: main }
     ]
   },
@@ -69,12 +78,14 @@ const groups: SkillGroup[] = [
     skills: [
       { name: 'PHPUnit', usedIn: ['job-tracker', 'proofsite', 'vinyl-shelf'] },
       { name: 'Pest', usedIn: ['word-guesser'] },
-      { name: 'Vitest', usedIn: everything },
+      { name: 'Vitest', usedIn: ['vinyl-shelf', 'word-guesser', 'proofsite'] },
       { name: 'Git', usedIn: everything },
-      { name: 'CI/CD', usedIn: everything },
-      { name: 'Jenkins', usedIn: ['job-tracker', 'word-guesser', 'proofsite'] },
-      { name: 'Jira', usedIn: ['proofsite', 'job-tracker', 'word-guesser', 'perks'] },
-      { name: 'Agile', usedIn: ['proofsite', 'job-tracker', 'word-guesser', 'perks'] }
+      { name: 'CI/CD', usedIn: containerised },
+      { name: 'Docker', usedIn: containerised },
+      { name: 'GitLab CI', usedIn: containerised },
+      { name: 'Jenkins', usedIn: ['job-tracker', 'word-guesser', 'proofsite', 'lner-perks'] },
+      { name: 'Jira', usedIn: ['proofsite', 'job-tracker', 'word-guesser', 'lner-perks'] },
+      { name: 'Agile', usedIn: ['proofsite', 'job-tracker', 'word-guesser', 'lner-perks'] }
     ]
   },
   {
@@ -103,15 +114,17 @@ const groups: SkillGroup[] = [
 
 const { data: projects } = await useProjects()
 
-const perks: WorkLink = {
-  id: 'perks',
-  title: 'Perks 5th Birthday',
-  to: '/#perks',
-  label: 'Built at work',
-  icon: 'i-lucide-party-popper'
+/** This site has no project page, so it links to its public source */
+const portfolio: WorkLink = {
+  id: 'portfolio',
+  title: 'This website',
+  to: 'https://github.com/milliedarc/portfolio',
+  label: 'Source on GitHub',
+  icon: 'i-lucide-globe',
+  external: true
 }
 
-/** Every linkable piece of work, in the same order as the work grid, with Perks last */
+/** Every linkable piece of work, in the same order as the work grid, with this site last */
 const work = computed<WorkLink[]>(function toLinks() {
   const pages = (projects.value ?? []).map((project) => ({
     id: project.stem.split('/').pop() as WorkId,
@@ -120,7 +133,7 @@ const work = computed<WorkLink[]>(function toLinks() {
     label: projectKindMeta[project.kind].label,
     image: project.cover
   }))
-  return [...pages, perks]
+  return [...pages, portfolio]
 })
 
 function workFor(skill: Skill) {
@@ -171,6 +184,7 @@ function workFor(skill: Skill) {
                     <li v-for="item in workFor(skill)" :key="item.id">
                       <NuxtLink
                         :to="item.to"
+                        :target="item.external ? '_blank' : undefined"
                         class="group flex items-center gap-3 rounded-md p-2 transition-colors hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary"
                         @click="close"
                       >
@@ -187,7 +201,10 @@ function workFor(skill: Skill) {
                           v-else
                           class="grid h-10 w-16 shrink-0 place-items-center rounded border border-default bg-primary/10"
                         >
-                          <UIcon :name="item.icon" class="size-5 text-primary" />
+                          <UIcon
+                            :name="item.icon ?? 'i-lucide-globe'"
+                            class="size-5 text-primary"
+                          />
                         </span>
                         <span class="min-w-0">
                           <span

@@ -25,6 +25,20 @@ export default defineNuxtConfig({
     fallback: 'dark'
   },
 
+  icon: {
+    clientBundle: {
+      // Project icons come from content front matter, so the code scan can't see them;
+      // bundle them so the prerendered site never fetches icons at runtime
+      icons: [
+        'lucide:disc-3',
+        'lucide:whole-word',
+        'lucide:clipboard-list',
+        'lucide:message-square-text',
+        'lucide:gift'
+      ]
+    }
+  },
+
   content: {
     // Node 22.5+ ships SQLite, so no native better-sqlite3 build is needed
     experimental: { sqliteConnector: 'native' }

@@ -3,6 +3,7 @@ title: Job Tracker
 tagline: Agency jobs from quote to sign-off, with budgets, hours, amends, and quote accuracy in one place.
 order: 3
 kind: professional
+icon: i-lucide-clipboard-list
 stack: [Laravel 13, PHP 8.4, Inertia v3, Vue 3, TypeScript, Nuxt UI, Chart.js, MariaDB, Entra ID SSO]
 cover: /images/projects/job-tracker/01-dashboard.png
 gallery:

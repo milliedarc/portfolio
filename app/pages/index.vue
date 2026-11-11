@@ -3,6 +3,12 @@ const { data: projects } = await useProjects()
 
 const featured = computed(() => projects.value?.[0])
 const rest = computed(() => projects.value?.slice(1) ?? [])
+
+/** On large screens (3 columns), a card left alone on the last row stretches across it */
+function isWide(i: number) {
+  const count = rest.value.length
+  return count % 3 === 1 && i === count - 1
+}
 </script>
 
 <template>
@@ -12,7 +18,7 @@ const rest = computed(() => projects.value?.slice(1) ?? [])
     <UPageSection
       id="work"
       title="Selected work"
-      description="Two personal projects and two platforms I designed and built at work."
+      description="Two personal projects, plus two platforms and a campaign microsite I built at work."
     >
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <ProjectCard
@@ -27,6 +33,8 @@ const rest = computed(() => projects.value?.slice(1) ?? [])
           :key="project.path"
           v-reveal="i * 80"
           :project="project"
+          :wide="isWide(i)"
+          :class="isWide(i) ? 'lg:col-span-3' : ''"
         />
       </div>
     </UPageSection>
