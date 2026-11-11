@@ -18,7 +18,7 @@ const items: NavigationMenuItem[] = [
 
     <template #right>
       <SiteCommandPalette />
-      <UColorModeButton class="cursor-pointer" />
+      <UColorModeButton />
       <UButton
         :to="site.github"
         target="_blank"

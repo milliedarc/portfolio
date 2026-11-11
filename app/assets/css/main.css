@@ -38,6 +38,18 @@
   --ui-primary: var(--ui-color-primary-400);
 }
 
+/*
+ * Tailwind v4 no longer gives buttons a pointer cursor, so restore it site-wide
+ * (covers Nuxt UI's command palette items, modal close buttons, accordions, etc.)
+ */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='option']:not([aria-disabled='true']):not([data-disabled]) {
+    cursor: pointer;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

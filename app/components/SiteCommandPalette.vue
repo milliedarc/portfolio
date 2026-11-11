@@ -96,7 +96,6 @@ function onSelect() {
       aria-label="Open command palette"
       color="neutral"
       variant="ghost"
-      class="cursor-pointer"
     >
       <template #trailing>
         <span class="hidden items-center gap-0.5 lg:flex">

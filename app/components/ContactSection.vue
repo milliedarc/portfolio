@@ -33,7 +33,6 @@ async function copyEmail() {
               :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
               aria-label="Copy email address"
               variant="outline"
-              class="cursor-pointer"
               @click="copyEmail"
             />
           </UTooltip>

@@ -152,7 +152,7 @@ function workFor(skill: Skill) {
                 color="neutral"
                 variant="soft"
                 size="md"
-                class="cursor-pointer gap-1.5 rounded-md px-2 py-1 hover:text-primary data-[state=open]:bg-primary/15 data-[state=open]:text-primary"
+                class="gap-1.5 rounded-md px-2 py-1 hover:text-primary data-[state=open]:bg-primary/15 data-[state=open]:text-primary"
               >
                 <template #trailing>
                   <span
