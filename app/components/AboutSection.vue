@@ -19,7 +19,7 @@ const facts: Fact[] = [
   {
     label: 'Off the clock',
     value: 'Piano, guitar, singing, acting, playing videogames',
-    icon: 'i-lucide-music'
+    icon: 'i-lucide-headphones'
   },
   { label: 'Favourite animal', value: 'Cats (I have three)', icon: 'i-lucide-cat' }
 ]

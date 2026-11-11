@@ -3,20 +3,24 @@ import type { ButtonProps } from '@nuxt/ui'
 
 const route = useRoute()
 
-const { data: project } = await useAsyncData(route.path, () =>
-  queryCollection('projects').path(route.path).first()
-)
+function fetchProject() {
+  return queryCollection('projects').path(route.path).first()
+}
+
+function fetchSurround() {
+  return queryCollectionItemSurroundings('projects', route.path, { fields: ['tagline'] }).order(
+    'order',
+    'ASC'
+  )
+}
+
+const { data: project } = await useAsyncData(route.path, fetchProject)
 
 if (!project.value) {
   throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
 }
 
-const { data: surround } = await useAsyncData(`${route.path}-surround`, () =>
-  queryCollectionItemSurroundings('projects', route.path, { fields: ['tagline'] }).order(
-    'order',
-    'ASC'
-  )
-)
+const { data: surround } = await useAsyncData(`${route.path}-surround`, fetchSurround)
 
 const surroundLinks = computed(() =>
   (surround.value ?? []).map(

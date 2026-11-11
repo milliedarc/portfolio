@@ -18,15 +18,15 @@ const reveal: Directive<HTMLElement, number | undefined> = {
     el.style.setProperty('--reveal-delay', `${delay}ms`)
     el.dataset.reveal = 'pending'
 
-    const { stop } = useIntersectionObserver(
-      el,
-      ([entry]) => {
-        if (!entry?.isIntersecting) return
-        el.dataset.reveal = 'shown'
-        stop()
-      },
-      { rootMargin: '0px 0px -10% 0px' }
-    )
+    function onIntersect([entry]: IntersectionObserverEntry[]) {
+      if (!entry?.isIntersecting) return
+      el.dataset.reveal = 'shown'
+      stop()
+    }
+
+    const { stop } = useIntersectionObserver(el, onIntersect, {
+      rootMargin: '0px 0px -10% 0px'
+    })
     stops.set(el, stop)
   },
   unmounted(el) {
@@ -35,6 +35,6 @@ const reveal: Directive<HTMLElement, number | undefined> = {
   }
 }
 
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin(function setupReveal(nuxtApp) {
   nuxtApp.vueApp.directive('reveal', reveal)
 })

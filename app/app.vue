@@ -1,8 +1,12 @@
 <script setup lang="ts">
 const { site } = useAppConfig()
 
+function formatTitle(title?: string) {
+  return title && title !== site.name ? `${title} · ${site.name}` : site.name
+}
+
 useHead({
-  titleTemplate: (title) => (title && title !== site.name ? `${title} · ${site.name}` : site.name)
+  titleTemplate: formatTitle
 })
 
 useSeoMeta({

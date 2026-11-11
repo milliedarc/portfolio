@@ -11,8 +11,8 @@ const mobile = computed(() => props.images.filter((i) => i.mobile))
 // The enlarged view steps through shots in the order they appear on the page
 const ordered = computed(() => [...desktop.value, ...mobile.value])
 
-const open = ref(false)
-const activeIndex = ref(0)
+const open = ref<boolean>(false)
+const activeIndex = ref<number>(0)
 const active = computed<Shot | undefined>(() => ordered.value[activeIndex.value])
 
 function enlarge(shot: Shot) {
@@ -25,11 +25,13 @@ function step(by: number) {
   activeIndex.value = (activeIndex.value + by + count) % count
 }
 
-onKeyStroke(['ArrowLeft', 'ArrowRight'], (e) => {
+function handleKeyStroke(e: KeyboardEvent) {
   if (!open.value || ordered.value.length < 2) return
   e.preventDefault()
   step(e.key === 'ArrowLeft' ? -1 : 1)
-})
+}
+
+onKeyStroke(['ArrowLeft', 'ArrowRight'], handleKeyStroke)
 </script>
 
 <template>
