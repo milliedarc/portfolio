@@ -86,11 +86,7 @@ useSeoMeta({
           />
         </template>
 
-        <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
-          <li v-for="tech in project.stack" :key="tech">
-            <UBadge :label="tech" color="neutral" variant="outline" />
-          </li>
-        </ul>
+        <TechStack :stack="project.stack" class="mt-6" />
       </UPageHeader>
 
       <UPageBody>

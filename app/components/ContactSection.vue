@@ -1,14 +1,7 @@
 <script setup lang="ts">
 const { site } = useAppConfig()
-const toast = useToast()
-
-// legacy falls back to execCommand where the async Clipboard API isn't available
-const { copy, copied } = useClipboard({ legacy: true })
-
-async function copyEmail() {
-  await copy(site.email)
-  toast.add({ title: 'Email address copied', icon: 'i-lucide-check', color: 'success' })
-}
+const { email, github, linkedin } = useSocialLinks()
+const { copyEmail, copied } = useCopyEmail()
 </script>
 
 <template>
@@ -22,12 +15,7 @@ async function copyEmail() {
       <template #links>
         <!-- One contact option: the main part opens mail, the attached icon copies the address -->
         <UFieldGroup size="xl">
-          <UButton
-            :label="site.email"
-            :to="`mailto:${site.email}`"
-            icon="i-lucide-mail"
-            variant="outline"
-          />
+          <UButton :label="site.email" :to="email.to" :icon="email.icon" variant="outline" />
           <UTooltip :text="copied ? 'Copied' : 'Copy email'">
             <UButton
               :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
@@ -39,19 +27,9 @@ async function copyEmail() {
         </UFieldGroup>
 
         <UButton
-          label="LinkedIn"
-          :to="site.linkedin"
-          target="_blank"
-          icon="i-simple-icons-linkedin"
-          size="xl"
-          color="neutral"
-          variant="outline"
-        />
-        <UButton
-          label="GitHub"
-          :to="site.github"
-          target="_blank"
-          icon="i-simple-icons-github"
+          v-for="link in [linkedin, github]"
+          :key="link.to"
+          v-bind="link"
           size="xl"
           color="neutral"
           variant="outline"

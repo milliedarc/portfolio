@@ -1,5 +1,18 @@
 <script setup lang="ts">
+import type { ButtonProps } from '@nuxt/ui'
+
 const { site } = useAppConfig()
+const { github, linkedin } = useSocialLinks()
+
+const links: ButtonProps[] = [
+  { label: 'See my work', to: '/#work', trailingIcon: 'i-lucide-arrow-down', size: 'xl' },
+  ...[github, linkedin].map((link) => ({
+    ...link,
+    size: 'xl' as const,
+    color: 'neutral' as const,
+    variant: 'subtle' as const
+  }))
+]
 </script>
 
 <template>
@@ -15,27 +28,7 @@ const { site } = useAppConfig()
       :headline="site.role"
       :title="`Hi, I'm ${site.name.split(' ')[0]}.`"
       :description="site.intro"
-      :links="[
-        { label: 'See my work', to: '/#work', trailingIcon: 'i-lucide-arrow-down', size: 'xl' },
-        {
-          label: 'GitHub',
-          to: site.github,
-          target: '_blank',
-          icon: 'i-simple-icons-github',
-          size: 'xl',
-          color: 'neutral',
-          variant: 'subtle'
-        },
-        {
-          label: 'LinkedIn',
-          to: site.linkedin,
-          target: '_blank',
-          icon: 'i-simple-icons-linkedin',
-          size: 'xl',
-          color: 'neutral',
-          variant: 'subtle'
-        }
-      ]"
+      :links="links"
       :ui="{
         container: 'lg:items-center',
         wrapper: 'order-last lg:order-first',

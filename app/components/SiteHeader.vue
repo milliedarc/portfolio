@@ -2,14 +2,14 @@
 import type { NavigationMenuItem } from '@nuxt/ui'
 
 const { site } = useAppConfig()
+const { github } = useSocialLinks()
 
-const items: NavigationMenuItem[] = [
-  { label: 'Work', to: '/#work', active: false },
-  { label: 'About', to: '/#about', active: false },
-  { label: 'Experience', to: '/#experience', active: false },
-  { label: 'Skills', to: '/#skills', active: false },
-  { label: 'Contact', to: '/#contact', active: false }
-]
+// active: false because every /#anchor link counts as active on the home page
+const items: NavigationMenuItem[] = siteSections.map((section) => ({
+  label: section.navLabel,
+  to: `/#${section.id}`,
+  active: false
+}))
 </script>
 
 <template>
@@ -26,14 +26,7 @@ const items: NavigationMenuItem[] = [
     <template #right>
       <SiteCommandPalette />
       <UColorModeButton />
-      <UButton
-        :to="site.github"
-        target="_blank"
-        icon="i-simple-icons-github"
-        aria-label="GitHub"
-        color="neutral"
-        variant="ghost"
-      />
+      <SocialButtons :links="[github]" />
     </template>
 
     <template #body>

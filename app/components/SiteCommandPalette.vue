@@ -6,10 +6,9 @@ interface PaletteItem extends CommandPaletteItem {
   keywords?: string[]
 }
 
-const { site } = useAppConfig()
 const colorMode = useColorMode()
-const toast = useToast()
-const { copy } = useClipboard({ legacy: true })
+const { email, github, linkedin } = useSocialLinks()
+const { copyEmail } = useCopyEmail()
 const { data: projects } = await useProjects()
 
 const open = ref<boolean>(false)
@@ -22,13 +21,12 @@ defineShortcuts({
 })
 
 // active: false because every /#anchor link counts as active on the home page
-const sections: PaletteItem[] = [
-  { label: 'Selected work', icon: 'i-lucide-briefcase', to: '/#work', active: false },
-  { label: 'About me', icon: 'i-lucide-user-round', to: '/#about', active: false },
-  { label: 'Experience', icon: 'i-lucide-history', to: '/#experience', active: false },
-  { label: 'Skills', icon: 'i-lucide-wrench', to: '/#skills', active: false },
-  { label: 'Contact', icon: 'i-lucide-send', to: '/#contact', active: false }
-]
+const sections: PaletteItem[] = siteSections.map((section) => ({
+  label: section.label,
+  icon: section.icon,
+  to: `/#${section.id}`,
+  active: false
+}))
 
 const projectItems = computed<PaletteItem[]>(function toItems() {
   return (projects.value ?? []).map((project) => ({
@@ -41,26 +39,21 @@ const projectItems = computed<PaletteItem[]>(function toItems() {
   }))
 })
 
-async function copyEmail() {
-  await copy(site.email)
-  toast.add({ title: 'Email address copied', icon: 'i-lucide-check', color: 'success' })
-}
-
 function toggleTheme() {
   colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
 }
 
 const actions = computed<PaletteItem[]>(() => [
   { label: 'Copy email address', icon: 'i-lucide-copy', onSelect: copyEmail },
-  { label: 'Send me an email', icon: 'i-lucide-mail', to: `mailto:${site.email}` },
+  { ...email, label: 'Send me an email' },
   {
     label: colorMode.value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
     icon: colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon',
     keywords: ['theme', 'colour', 'color'],
     onSelect: toggleTheme
   },
-  { label: 'GitHub', icon: 'i-simple-icons-github', to: site.github, target: '_blank' },
-  { label: 'LinkedIn', icon: 'i-simple-icons-linkedin', to: site.linkedin, target: '_blank' }
+  github,
+  linkedin
 ])
 
 const groups = computed<CommandPaletteGroup<PaletteItem>[]>(() => [

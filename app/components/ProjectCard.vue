@@ -72,11 +72,7 @@ const isHorizontal = computed(() => isFeatured.value || (props.wide ?? false))
         {{ project.tagline }}
       </p>
 
-      <ul class="flex flex-wrap gap-1.5" aria-label="Tech stack">
-        <li v-for="tech in project.stack" :key="tech">
-          <UBadge :label="tech" color="neutral" variant="outline" size="sm" />
-        </li>
-      </ul>
+      <TechStack :stack="project.stack" size="sm" />
 
       <span
         class="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-primary"
