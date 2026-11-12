@@ -34,8 +34,26 @@ function tick() {
   if (!done.value) timer = setTimeout(tick, nextDelay(chars.value[typed.value - 1]))
 }
 
+const root = useTemplateRef<HTMLElement>('root')
+
+/**
+ * Only worth typing if the visitor is starting at the top. Landing on a #section, or reloading
+ * part-way down (Vue Router keeps the scroll position in history.state and restores it after
+ * mount, so scrollY is still 0 here), means it would play off-screen.
+ */
+function startsOffScreen() {
+  const savedTop = (history.state as { scroll?: { top?: number } } | null)?.scroll?.top ?? 0
+  const rect = root.value?.getBoundingClientRect()
+  return (
+    !!location.hash ||
+    savedTop > 0 ||
+    window.scrollY > 0 ||
+    (!!rect && (rect.bottom < 0 || rect.top > window.innerHeight))
+  )
+}
+
 onMounted(() => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || startsOffScreen()) {
     typed.value = chars.value.length
     return
   }
@@ -46,7 +64,7 @@ onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>
-  <span>
+  <span ref="root">
     <span class="sr-only">{{ text }}</span>
     <span aria-hidden="true">
       <span>{{ chars.slice(0, typed).join('') }}</span>
