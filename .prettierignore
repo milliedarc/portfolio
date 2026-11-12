@@ -5,3 +5,6 @@ dist
 node_modules
 package-lock.json
 public
+
+# Prettier re-indents the YAML inside MDC blocks (::data-model, ::project-stack) and breaks them
+content

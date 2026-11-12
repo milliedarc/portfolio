@@ -34,7 +34,7 @@ const projectItems = computed<PaletteItem[]>(function toItems() {
     suffix: projectKindMeta[project.kind].label,
     icon: project.icon ?? projectKindMeta[project.kind].icon,
     to: project.path,
-    keywords: project.stack
+    keywords: flattenStack(project.stack)
   }))
 })
 

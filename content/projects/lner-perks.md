@@ -5,7 +5,9 @@ order: 5
 kind: professional
 icon: i-lucide-gift
 award: DMA Award nominee
-stack: [SvelteKit, Svelte 5, TypeScript, Tailwind CSS 4, tsParticles, Luxon, Vite, ffmpeg, Docker, GitLab CI]
+stack:
+  frontend: [SvelteKit, Svelte 5, TypeScript, Tailwind CSS 4, tsParticles, Luxon]
+  delivery: [Vite, ffmpeg, Docker, GitLab CI]
 cover: /images/projects/lner-perks/01-landing.png
 gallery:
   - { src: /images/projects/lner-perks/01-landing.png, alt: "The landing page: a wrapped LNER Perks gift box under the 'All credit to you' birthday banner, with a Claim your gift button" }
@@ -32,6 +34,11 @@ A campaign microsite, the reveal sequence, the celebration effects, the video pi
 4. **Coming back.** The page remembers what has happened. Returning members get a reminder of their gift instead of a second reveal, and broken or shared links get a friendly explanation.
 
 LNER Perks 5th Birthday was nominated for a **Data & Marketing Association (DMA)** award for its front-end build and user engagement.
+
+## Tech stack
+
+::project-stack
+::
 
 ## Technical highlights
 

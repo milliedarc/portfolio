@@ -51,6 +51,8 @@ const links = computed(() => {
   return out
 })
 
+provide(projectStackKey, project.value.stack)
+
 useSeoMeta({
   title: project.value.title,
   description: project.value.tagline,

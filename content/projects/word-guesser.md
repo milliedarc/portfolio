@@ -4,7 +4,13 @@ tagline: A Wordle-style daily word game for the office, with leaderboards, badge
 order: 2
 kind: personal
 icon: i-lucide-whole-word
-stack: [Laravel 13, Inertia v3, Vue 3, TypeScript, Tailwind CSS, Firebase, AI integration, Pest]
+stack:
+  frontend: [Vue 3, TypeScript, Inertia v3, Tailwind CSS]
+  backend: [Laravel 13]
+  data: [MariaDB]
+  testing: [Pest, Vitest]
+  integrations: [Firebase, Jira]
+  ai: [AI integration]
 cover: /images/projects/word-guesser/02-mid-game.png
 gallery:
   - { src: /images/projects/word-guesser/01-start.png, alt: "Daily Word Game start screen with Jeanne's avatar in the header: today's 5-letter challenge, a hard mode toggle, and a Start Game button" }
@@ -33,9 +39,10 @@ Players sign in with their work Microsoft account, so there's nothing new to rem
 
 Players can invite colleagues by email, by searching for them by name, or by sharing a QR code. Every player also has their own referral code, which new players enter when they sign up, so both of them earn Word Bucks.
 
-## Gamified data gathering (a proposal)
+## Tech stack
 
-The last two rows of the grid start locked. If you haven't solved the word after four guesses, a short question appears, and answering it unlocks rows five and six and pays a few Word Bucks. The questions are sample market research for brands, such as which rail networks you've travelled on or which memberships you hold. This was a proposal to show how a game people already play every day could help brands gather customer insight, with a reward instead of a survey form.
+::project-stack
+::
 
 ## Technical highlights
 
@@ -45,6 +52,7 @@ The last two rows of the grid start locked. If you haven't solved the word after
 - **Push reminders with Firebase.** Daily reminders are sent as push notifications through Firebase Cloud Messaging.
 - **Bug reports straight into Jira.** Players can report a bug from inside the game, and it's created as an issue in Jira through the Jira API.
 - **Wordly, an AI chat assistant.** Built with Laravel's AI SDK on Azure OpenAI, with tools that let it look up a player's stats, badges, and leaderboard position, and act for them: setting reminders, buying hints or streak freezes, and changing settings. The page updates straight away when a tool changes something.
+- **Gamified data gathering (a proposal).** The last two rows of the grid start locked. If you haven't solved the word after four guesses, a short question appears, and answering it unlocks rows five and six and pays a few Word Bucks. The questions are sample market research for brands, such as which rail networks you've travelled on or which memberships you hold. It shows how a game people already play every day could help brands gather customer insight, with a reward instead of a survey form.
 - **Typed end to end and tested with Pest.** Data objects are generated from PHP into TypeScript for the Vue front end.
 
 ## Under the hood

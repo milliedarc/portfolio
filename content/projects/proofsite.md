@@ -4,7 +4,13 @@ tagline: A collaborative review platform for emails and designs, with versioning
 order: 4
 kind: professional
 icon: i-lucide-message-square-text
-stack: [Laravel 13, PHP 8.4, Inertia, Vue 3, TypeScript, Tailwind CSS, MariaDB, PHPUnit, Mailgun, Azure OpenAI]
+stack:
+  frontend: [Vue 3, TypeScript, Inertia, Tailwind CSS]
+  backend: [Laravel 13, PHP 8.4]
+  data: [MariaDB]
+  testing: [PHPUnit, Vitest]
+  integrations: [Mailgun]
+  ai: [Azure OpenAI]
 cover: /images/projects/proofsite/01-preview.png
 gallery:
   - { src: /images/projects/proofsite/01-preview.png, alt: "Previewing a demo email for the fictional Bluefjord Cruises inside Proofsite" }
@@ -39,6 +45,11 @@ A typical round of review looks like this:
 5. **Check before it sends.** The Analyse page checks the email's metadata, responsiveness, deliverability, security, accessibility, and readability, and adds an AI-written summary.
 
 Admins manage users, roles, and permissions in the app, and every role or permission change is logged with who made it.
+
+## Tech stack
+
+::project-stack
+::
 
 ## Technical highlights
 

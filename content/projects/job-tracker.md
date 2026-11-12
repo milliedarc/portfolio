@@ -4,7 +4,12 @@ tagline: Agency jobs from quote to sign-off, with budgets, hours, amends, and qu
 order: 3
 kind: professional
 icon: i-lucide-clipboard-list
-stack: [Laravel 13, PHP 8.4, Inertia v3, Vue 3, TypeScript, Nuxt UI, Chart.js, MariaDB, Entra ID SSO]
+stack:
+  frontend: [Vue 3, TypeScript, Inertia v3, Nuxt UI, Chart.js]
+  backend: [Laravel 13, PHP 8.4]
+  data: [MariaDB]
+  testing: [PHPUnit]
+  integrations: [Entra ID SSO]
 cover: /images/projects/job-tracker/01-dashboard.png
 gallery:
   - { src: /images/projects/job-tracker/01-dashboard.png, alt: "Dashboard overview with a clients sidebar and totals for budget, hours, and jobs" }
@@ -23,6 +28,11 @@ Job details lived across spreadsheets and inboxes, which made it hard to answer 
 Job Tracker is a job and client management platform for digital agencies and production teams, giving visibility from quote to sign-off. It covers project lifecycles, budgets, quoted vs actual hours, automated change-request and amend workflows, variance analytics, and a full audit trail.
 
 Dashboards summarise everything across all clients or for one client, and an "Action required" panel flags completed jobs that are still missing timesheet costs or hours, so the numbers stay trustworthy.
+
+## Tech stack
+
+::project-stack
+::
 
 ## Technical highlights
 

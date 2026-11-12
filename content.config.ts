@@ -12,7 +12,16 @@ export default defineContentConfig({
         kind: z.enum(['personal', 'professional']),
         icon: z.string().optional(),
         award: z.string().optional(), // shown as a badge on the project card, e.g. DMA Award nominee // Iconify name for the command palette, e.g. i-lucide-gift
-        stack: z.array(z.string()),
+        // Grouped by purpose; display order and labels live in app/utils/stackCategories.ts
+        stack: z.object({
+          frontend: z.array(z.string()).optional(),
+          backend: z.array(z.string()).optional(),
+          data: z.array(z.string()).optional(),
+          testing: z.array(z.string()).optional(),
+          delivery: z.array(z.string()).optional(),
+          integrations: z.array(z.string()).optional(),
+          ai: z.array(z.string()).optional()
+        }),
         cover: z.string(), // main screenshot path
         gallery: z.array(
           z.object({

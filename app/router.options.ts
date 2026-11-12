@@ -25,14 +25,19 @@ export default <RouterConfig>{
     return new Promise((resolve) => {
       nuxtApp.hooks.hookOnce('page:loading:end', () => {
         requestAnimationFrame(() => {
-          resolve(router.currentRoute.value.fullPath === to.fullPath ? position(to, savedPosition) : false)
+          resolve(
+            router.currentRoute.value.fullPath === to.fullPath ? position(to, savedPosition) : false
+          )
         })
       })
     })
   }
 }
 
-function position(to: RouteLocationNormalized, savedPosition: { left: number; top: number } | null) {
+function position(
+  to: RouteLocationNormalized,
+  savedPosition: { left: number; top: number } | null
+) {
   if (savedPosition) return { ...savedPosition, behavior: 'instant' as const }
   if (to.hash) return { el: to.hash, top: hashMarginTop(to.hash), behavior: 'instant' as const }
   return { left: 0, top: 0, behavior: 'instant' as const }

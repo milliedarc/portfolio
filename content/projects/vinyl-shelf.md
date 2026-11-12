@@ -4,7 +4,11 @@ tagline: My Spotify library as a tactile 3D record shelf.
 order: 1
 kind: personal
 icon: i-lucide-disc-3
-stack: [Laravel, Inertia, Vue 3, TypeScript, Tailwind CSS, GSAP, Spotify API]
+stack:
+  frontend: [Vue 3, TypeScript, Inertia, Tailwind CSS, GSAP]
+  backend: [Laravel]
+  data: [MariaDB]
+  integrations: [Spotify API]
 cover: /images/projects/vinyl-shelf/01-shelf.png
 gallery:
   - { src: /images/projects/vinyl-shelf/01-shelf.png, alt: "Record shelf with Back to Black by Amy Winehouse pulled forward, its blue artwork casting a matching glow" }
@@ -24,6 +28,11 @@ Streaming apps can be quite underwhelming for an audiophile. I missed browsing a
 Vinyl Shelf turns a Spotify album library into a virtual record shelf. You can keep it in sync with your Spotify library in real time, and albums stand as spines whose colours come from their artwork. You can pull one out, slide the disc from its sleeve, flip it for the tracklist and start playback on any of your Spotify devices.
 
 Shelf tools (search, jump to artist, filters, sort and shelf management) keep a big library easy to get around.
+
+## Tech stack
+
+::project-stack
+::
 
 ## Technical highlights
 
