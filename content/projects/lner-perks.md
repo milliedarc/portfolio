@@ -27,7 +27,7 @@ LNER wanted to thank Perks members for the scheme's fifth birthday with a person
 
 ## What I built
 
-A campaign microsite, the reveal sequence, the celebration effects, the video pipeline, and deployment.
+I built the microsite, the reveal sequence, the celebration effects, the video pipeline, and deployment.
 
 1. **Landing.** A member arrives from their email link and sees a wrapped gift box gently wiggling, with a prompt to claim it.
 2. **Reveal.** Tapping the box plays an opening animation for their gift, either £5 or £10 Perks credit or 10 competition entries. Then star balloons float up and star confetti falls.
@@ -43,7 +43,7 @@ LNER Perks 5th Birthday was nominated for a **Data & Marketing Association (DMA)
 
 ## Technical highlights
 
-- **Transparent video, chosen per browser.** The gift box animations need transparent backgrounds. An ffmpeg script renders each one as both HEVC with alpha and VP9 WebM, served from a CDN, and the page checks whether the browser can play HEVC with alpha (Safari) and falls back to VP9 WebM elsewhere, loading only the videos that member's gift needs.
+- **Transparent video, chosen per browser.** An ffmpeg script renders each animation as HEVC with alpha for Safari and VP9 WebM for other browsers, served from a CDN. The page loads only the videos that member's gift needs.
 - **Preloading for a smooth reveal.** Images and the right videos load into object URLs while a loading screen shows, so nothing pops in mid-animation.
 - **Hand-built celebration effects.** Star confetti with tsParticles, and CSS balloons that each have their own rise speed, sway, and rotation.
 - **Prerendered SvelteKit with Svelte 5 runes and Tailwind CSS 4.** A static, mobile-first build, with campaign close dates handled in UK time through Luxon, shipped as a Docker image through GitLab CI.
@@ -54,4 +54,3 @@ Perks was mostly a front-end build, but everything the page shows depends on one
 
 - **A small state machine over a one-time API.** The page moves through landing, revealing, seen, claimed, and already-claimed states based on the member's API record, so a refresh or a second visit always lands on the right screen.
 - **The reveal is recorded only after the animation.** The gift is marked as seen only once the opening animation has finished, so a member can't miss their prize by closing the tab mid-reveal.
-- **Every unhappy path has a page.** Returning members get a reminder of their gift instead of a second reveal, and broken or shared links get a friendly explanation instead of an error.

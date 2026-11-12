@@ -34,7 +34,6 @@ const groups: SkillGroup[] = [
     skills: [
       { name: 'TypeScript', usedIn: everything },
       { name: 'Vue.js', usedIn: [...main, 'portfolio'] },
-      { name: 'VueUse', usedIn: [...main, 'portfolio'] },
       { name: 'Nuxt', usedIn: ['portfolio'] },
       { name: 'Svelte & SvelteKit', usedIn: ['lner-perks'] },
       { name: 'Inertia.js', usedIn: main },
@@ -44,7 +43,6 @@ const groups: SkillGroup[] = [
       { name: 'Vite', usedIn: everything },
       { name: 'Chart.js', usedIn: ['job-tracker'] },
       { name: 'GSAP', usedIn: ['vinyl-shelf'] },
-      { name: 'tsParticles', usedIn: ['lner-perks'] },
       { name: 'Figma to code', usedIn: ['lner-perks'] }
     ]
   },
@@ -64,8 +62,7 @@ const groups: SkillGroup[] = [
     skills: [
       { name: 'MariaDB', usedIn: main },
       { name: 'SQL', usedIn: main },
-      { name: 'Database design', usedIn: main },
-      { name: 'Data modelling', usedIn: main }
+      { name: 'Database design & modelling', usedIn: main }
     ]
   },
   {
@@ -75,16 +72,13 @@ const groups: SkillGroup[] = [
       { name: 'PHPUnit', usedIn: ['job-tracker', 'proofsite', 'vinyl-shelf'] },
       { name: 'Pest', usedIn: ['word-guesser'] },
       { name: 'Vitest', usedIn: ['vinyl-shelf', 'word-guesser', 'proofsite'] },
-      { name: 'ESLint', usedIn: everything },
-      { name: 'Prettier', usedIn: everything },
-      { name: 'Laravel Pint', usedIn: main },
+      { name: 'Linting & formatting (ESLint, Prettier, Pint)', usedIn: everything },
       { name: 'Git', usedIn: everything },
       { name: 'CI/CD', usedIn: containerised },
       { name: 'Docker', usedIn: containerised },
       { name: 'GitLab CI', usedIn: containerised },
       { name: 'Jenkins', usedIn: ['job-tracker', 'word-guesser', 'proofsite', 'lner-perks'] },
-      { name: 'Jira', usedIn: ['proofsite', 'job-tracker', 'word-guesser', 'lner-perks'] },
-      { name: 'Agile', usedIn: ['proofsite', 'job-tracker', 'word-guesser', 'lner-perks'] }
+      { name: 'Agile & Jira', usedIn: ['proofsite', 'job-tracker', 'word-guesser', 'lner-perks'] }
     ]
   },
   {
@@ -104,12 +98,10 @@ const groups: SkillGroup[] = [
     icon: 'i-lucide-sparkles',
     skills: [
       { name: 'LLM integration', usedIn: ['word-guesser', 'proofsite'] },
-      { name: 'AI-powered development' },
       { name: 'Claude Code' },
       { name: 'OpenCode' },
       { name: 'Laravel Boost', usedIn: main },
-      { name: 'Agent skills', usedIn: main },
-      { name: 'Prompt engineering' }
+      { name: 'Agent skills', usedIn: main }
     ]
   }
 ]

@@ -31,31 +31,22 @@ const facts: Fact[] = [
       <div v-reveal class="space-y-4 text-lg text-muted lg:col-span-3">
         <p>
           I'm a self-taught full-stack engineer, passionate about tech, science, art, and animal
-          welfare. What I enjoy most is finding practical solutions that make people's lives easier
-          and better, whether they're family members, a client's customers, or colleagues using a
-          tool every day.
+          welfare. I enjoy finding practical solutions that make people's lives easier, whether
+          that's family, a client's customers, or colleagues using a tool every day.
         </p>
         <p>
-          Most of my side projects start the same way, with something in my own life that I want to
-          work better. My
-          <NuxtLink to="/projects/vinyl-shelf" class="link">Vinyl Shelf</NuxtLink> project started
-          for this reason — as a music lover, missing the feel of flicking through a real record
-          made me want to replicate that experience.
+          Most of my side projects start with something in my own life that I want to work better.
+          As a music lover, I missed flicking through real records, so I built
+          <NuxtLink to="/projects/vinyl-shelf" class="link">Vinyl Shelf</NuxtLink>.
         </p>
         <p>
-          I try to build applications with a lot of care, with types, tests, proper file
-          organisation, and linting (such as ESLint, Prettier, or Pint), following best code
-          practices. However, I also want to give attention to how they feel to use. I want users to
-          not only have a seamless experience but also have a sense of satisfaction while using
-          them.
+          I build with care, using types, tests, and clean structure, but I care just as much about
+          how an app feels. I want people to enjoy using it, not just get through it.
         </p>
         <p>
-          I'm also interested in how AI fits into everyday development, from adding an LLM-powered
-          helper to
+          I'm also interested in how AI fits into development, from adding an AI assistant to
           <NuxtLink to="/projects/word-guesser" class="link">Word Guesser</NuxtLink>
-          to working with tools like Claude Code. I think AI is here to stay, so I value learning to
-          work with it, and also see the value in building AI-powered applications to help enhance
-          people's lives through tech.
+          to working day to day with Claude Code.
         </p>
       </div>
 

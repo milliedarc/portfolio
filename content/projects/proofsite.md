@@ -34,17 +34,15 @@ Getting sign-off on HTML emails and designs meant sending screenshots and collec
 
 ## What I built
 
-Proofsite is a collaborative client review platform covering file versioning, design annotation, project management, and external stakeholder review through shareable links.
+Proofsite is a review platform for HTML emails and designs, with versioning, pinned comments, and guest review links. A typical round of review looks like this:
 
-A typical round of review looks like this:
+1. **Upload and preview** an HTML email at desktop, tablet, or mobile width, or any custom width.
+2. **Comment** by clicking anywhere on the email to pin a thread, with replies, @mentions, and notifications.
+3. **Publish the next version** with notes on what changed, and resolve threads against the version that fixed them.
+4. **Share with the client** through a time-limited visitor link that needs no account and can be revoked.
+5. **Check before it sends.** The Analyse page checks accessibility, deliverability, readability, and more, and adds an AI-written summary.
 
-1. **Upload and preview.** The team uploads an HTML email and previews it at desktop, tablet, and mobile widths, or drags the preview's edge to test any width.
-2. **Comment.** Reviewers click anywhere on the email to pin a comment. Threads support replies and @mentions, and everyone involved gets an in-app notification.
-3. **Publish the next version.** Amends are uploaded to a draft, then published as v2 with notes on what changed. Threads are resolved against the version that fixed them.
-4. **Share with the client.** A visitor link gives anyone outside the business a time-limited view of one version, with no account. Each link has a label, an expiry, and a view count, and it can be revoked.
-5. **Check before it sends.** The Analyse page checks the email's metadata, responsiveness, deliverability, security, accessibility, and readability, and adds an AI-written summary.
-
-Admins manage users, roles, and permissions in the app, and every role or permission change is logged with who made it.
+Admins manage roles and permissions in the app, and every change is logged.
 
 ## Tech stack
 
@@ -53,14 +51,13 @@ Admins manage users, roles, and permissions in the app, and every role or permis
 
 ## Technical highlights
 
-- **Versioned storage.** Files move from draft to published, so reviewers always see a stable version while the team keeps working on the next one. Comments remember the version they were left and resolved on.
-- **Roles, permissions, and policies.** Spatie role and permission management plus Laravel policies. Admins edit roles in the app, some permissions are locked to admins, and changes are written to an audit log.
-- **Comments with mentions and notifications.** Mentions are stored as user tokens so they stay correct when someone is renamed, and replies, mentions, resolutions, and new versions all raise queued notifications.
-- **Sandboxed previews and signed guest links.** Uploaded HTML renders in a locked-down iframe, and guests get time-limited signed URLs that are tracked and can be revoked.
-- **Email analysis with AI insight.** Local checks for accessibility, readability, and deliverability, plus an Azure OpenAI summary of the email.
-- **Mailgun delivery and engagement tracking.** Review emails are sent through Mailgun, with delivery and engagement tracked back in the app.
-- **A responsive Vue 3 + Inertia SPA.** TypeScript composables, optimistic updates, and deferred and merged data loading keep big projects quick to browse, with a guided tour for new users.
-- **Entra ID SSO, typed Wayfinder routing, PHPUnit tests, and PDF export pipelines.**
+- **Versioned storage.** Files move from draft to published, so reviewers always see a stable version while the team works on the next one.
+- **Roles, permissions, and policies.** Spatie permissions plus Laravel policies. Admins edit roles in the app, and changes go to an audit log.
+- **Mentions that survive renames.** Mentions are stored as user tokens, and replies, mentions, and new versions raise queued notifications.
+- **Sandboxed previews.** Uploaded HTML renders in a locked-down iframe.
+- **Email analysis and delivery.** Local accessibility, readability, and deliverability checks, an Azure OpenAI summary, and Mailgun sending with engagement tracking.
+- **A fast Vue 3 + Inertia front end.** Optimistic updates and deferred data loading keep big projects quick to browse.
+- **Also:** Entra ID SSO, typed Wayfinder routes, PHPUnit tests, and PDF export.
 
 ## Under the hood
 
@@ -91,11 +88,11 @@ entities:
 ---
 ::
 
-- **Guest links are revoked by expiring them.** A guest link is a signed URL whose signature carries the link's expiry, and every view also checks the link's row, which is what lets a link be ended early. Revoking sets the expiry to now instead of deleting the row, so its view history and notifications stay intact.
-- **View counting is safe under concurrency.** Mail clients often prefetch a link as it's opened, so two views can arrive together. The first view is recorded with a single conditional update, so both views are counted and only one of them is treated as the first.
-- **Links resolve their file every time.** A link stores the version and file path it points to, and finds the stored file fresh on each view. An earlier design stamped the storage path on the link when it was created, which could go stale.
-- **The database enforces version numbers.** Two published versions of the same file could once share a number, and because reads take the first match, the second was unreachable while still using disk space. A unique index on parent and version number now prevents it. Drafts have no number yet, and unique indexes treat nulls as distinct, so drafts aren't affected.
-- **Renames don't break history.** Roles were renamed several times as the permission model was overhauled. Each rename came with a migration that rewrote the old name in the audit logs and past notifications, so the history still matches today's roles.
+- **Guest links are revoked by expiring them.** Each view checks both the signed URL and the link's database row. Revoking sets the expiry to now instead of deleting the row, so the view history stays intact.
+- **View counting is safe under concurrency.** Mail clients often prefetch links, so two views can arrive together. A single conditional update records the first view, so both views are counted but only one is treated as the first.
+- **Links resolve their file every time.** A link stores the version and file path, and finds the stored file fresh on each view. An earlier design stored the full storage path, which could go stale.
+- **The database enforces version numbers.** A unique index on parent and version number stops two published versions from sharing a number, which used to leave one unreachable. Drafts have no number yet, and unique indexes treat nulls as distinct, so drafts aren't affected.
+- **Renames don't break history.** Each role rename came with a migration that rewrote the old name in audit logs and past notifications.
 
 ## What I'd do next
 

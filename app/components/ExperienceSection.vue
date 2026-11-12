@@ -73,11 +73,9 @@ function keyOf(parts: Part[]) {
           <p class="text-sm text-muted">Malmesbury, UK</p>
         </div>
         <p class="mt-4 text-muted">
-          Before my software engineering career I worked as a veterinary receptionist. Seeing how a
-          practice runs from the front desk and how a good Practice Management Software makes this
-          easier inspired my first personal project, PetsForVets. This was a web app thought for
-          veterinary practices to manage their clients, pets, and appointments, and it was my first
-          experience building a full-stack application.
+          Before moving into software, I worked at the front desk of a vet practice. Seeing how much
+          good practice management software helps inspired my first full-stack project, PetsForVets,
+          a web app for managing clients, pets, and appointments.
         </p>
       </UCard>
     </div>

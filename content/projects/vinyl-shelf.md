@@ -22,7 +22,7 @@ repo: https://github.com/milliedarc/vinyl-shelf
 
 ## The problem
 
-Streaming apps can be quite underwhelming for an audiophile. I missed browsing a physical shelf/book: spotting a spine, pulling a record out and turning it over to read the tracklist. I wanted to replicate this nostalgic feeling and mix it with modern tech!
+Streaming apps can be quite underwhelming for an audiophile. I missed browsing a physical shelf: spotting a spine, pulling a record out and turning it over to read the tracklist. I wanted to replicate this nostalgic feeling and mix it with modern tech!
 
 ## What I built
 
@@ -67,11 +67,11 @@ entities:
 ---
 ::
 
-- **A shared catalogue under a personal shelf.** Artists, albums, and tracks are stored once, and each user's shelf is a join table that adds the album's position, favourite, and genre. Albums are matched on their Spotify ID, then on artist and title, because Spotify sometimes lists the same release under several IDs for regional variants and reissues.
-- **Colour work happens once per album.** A spine colour is taken from the cover the first time an album is imported, and a fuller palette is backfilled by a console command. Both are stored on the album, so the work is never repeated however many shelves it's on, and until they exist the shelf uses a curated placeholder colour.
-- **Library imports run in the background, one at a time.** Importing a large library means fetching and colour-extracting every cover, so it runs as a queued job that's unique per user. Progress is written to the cache for the shelf to poll, and it expires if the worker goes quiet, so a crashed import never looks stuck.
-- **Polite to MusicBrainz.** Genres come from MusicBrainz, which allows about one request per second. A job looks up 20 artists, pausing just over a second between each, then queues itself again until none are left. Only one batch can wait in the queue at a time, and if MusicBrainz errors or is unreachable, the job tries again a minute later.
-- **Tokens are encrypted at rest, and lost access is visible.** Spotify tokens are encrypted in the database and refreshed shortly before they expire. If Spotify revokes access, the account is flagged and the app asks the user to reconnect instead of quietly failing.
+- **A shared catalogue under a personal shelf.** Artists, albums, and tracks are stored once, and each shelf is a join table holding position, favourite, and genre. Albums match on Spotify ID, then on artist and title, because Spotify lists some releases under several IDs.
+- **Colour work happens once per album.** The spine colour and palette are extracted on first import and stored on the album, so the work is never repeated, however many shelves it's on.
+- **Library imports run in the background, one at a time.** A queued job, unique per user, writes progress to the cache for the shelf to poll. Progress expires if the worker goes quiet, so a crashed import never looks stuck.
+- **Polite to MusicBrainz.** Genres come from MusicBrainz, which allows about one request per second. A job looks up 20 artists at a time with a pause between each, queues itself again until none are left, and retries a minute later on errors.
+- **Lost access is visible.** Spotify tokens are encrypted and refreshed before they expire. If Spotify revokes access, the app asks the user to reconnect instead of quietly failing.
 
 Here's the import job, with its doc comments shortened:
 

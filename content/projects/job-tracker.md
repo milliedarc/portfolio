@@ -36,7 +36,6 @@ Dashboards summarise everything across all clients or for one client, and an "Ac
 
 ## Technical highlights
 
-- **Laravel 13 / PHP 8.4 with an Inertia v3 + Vue 3 front end.** Composition API and TypeScript throughout, with a Tailwind CSS and Nuxt UI interface.
 - **End-to-end typed routing with Laravel Wayfinder.** Routes and controller actions are generated as TypeScript, so a renamed route breaks the build instead of a page.
 - **Chart.js reporting.** Charts for amends, budget use, and quote accuracy, filterable by date range.
 - **Enterprise SSO.** Sign-in through Microsoft Entra ID (OAuth 2.0) using Laravel Socialite.
@@ -68,13 +67,13 @@ entities:
 ---
 ::
 
-- **Derived numbers aren't stored.** A project's revised budget is its agreed budget plus its paid change requests, and its rounds of amends are summed across its jobs each time they're read. Nothing has to be kept in sync, so the totals can't drift.
-- **Status follows the dates.** On every save, a model observer works out whether a project is still to start, in progress, or completed from its projected dates, and sets or clears its completion date to match. A status is only set by hand when a project is cancelled or has no dates yet.
-- **One place records the audit trail.** The same observer writes the old and new value of every changed field when a project is created, updated, or soft deleted. Because it lives on the model, every save is logged without each controller having to remember to do it.
-- **Company-wide totals are worked out in SQL.** On the dashboard, budgets, hours, quote accuracy, and status counts across every client are aggregated by the database instead of loading every project into PHP, so it stays quick as the job list grows.
-- **Safe SSO account linking.** Users are matched on their Entra object ID. An existing user is linked by email only if they haven't been linked yet, so a second Microsoft account with the same email can't take over someone else's user.
+- **Derived numbers aren't stored.** Revised budgets and amend rounds are calculated when they're read, from paid change requests and jobs, so the totals can't drift.
+- **Status follows the dates.** On every save, a model observer sets each project's status and completion date from its projected dates. Status is only set by hand for cancelled or undated projects.
+- **One place records the audit trail.** The same observer logs the old and new value of every changed field, so no controller has to remember to.
+- **Company-wide totals are worked out in SQL.** The database aggregates the dashboard totals instead of PHP, so they stay quick as the job list grows.
+- **Safe SSO account linking.** Users are matched on their Entra object ID, and linking by email only happens once, so a second Microsoft account with the same email can't take over someone else's user.
 
-**How the model changed.** Splitting a project into several jobs came later, so existing projects were backfilled with a single default job. Hours went the other way: they moved down to jobs, then back up to projects. Each move was a migration that carried the live data across, so nothing was re-entered by hand.
+**How the model changed.** Jobs and hours moved between levels as the app grew. Each move was a migration that carried the live data across, so nothing was re-entered by hand.
 
 ## What I'd do next
 
