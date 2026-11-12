@@ -94,6 +94,21 @@ useSeoMeta({
 
         <UContentSurround :surround="surroundLinks" />
       </UPageBody>
+
+      <template v-if="project.body?.toc?.links?.length" #right>
+        <UContentToc
+          :links="project.body.toc.links"
+          highlight
+          :ui="{
+            root: 'bg-elevated/80 lg:bg-[initial] lg:py-8',
+            container:
+              'border-solid lg:rounded-xl lg:border lg:border-default lg:bg-elevated/40 lg:p-5',
+            // Indent matches the list's ms-2.5 so the title lines up with the progress line
+            trigger: 'ms-2.5',
+            linkText: 'whitespace-normal text-clip'
+          }"
+        />
+      </template>
     </UPage>
   </UContainer>
 </template>
