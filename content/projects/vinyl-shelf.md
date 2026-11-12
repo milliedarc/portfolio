@@ -50,6 +50,7 @@ entities:
   - name: ShelfItem
     fields: [Joins a user to an album, Position on the shelf, Favourited, Genre]
   - name: User
+    fields: [Email, Spotify ID]
     has: [ShelfItem, ConnectedAccount]
   - name: ConnectedAccount
     fields: [Provider, Encrypted tokens, Needs reconnecting]

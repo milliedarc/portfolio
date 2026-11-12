@@ -55,7 +55,7 @@ entities:
     fields: [Date (one word per day), Each word is used once]
     has: [ArchivePlay]
   - name: User
-    fields: [Word Bucks balance, Reminder times, Hard mode, Current practice word]
+    fields: [Email, Word Bucks balance, Reminder times, Hard mode, Current practice word]
     has: [Score, Guess, ArchivePlay, Transaction, StreakFreeze]
     manyToMany: [Badge]
   - name: Score

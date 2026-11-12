@@ -62,7 +62,7 @@ entities:
     fields: [Name]
     has: [Project]
   - name: Project
-    fields: [Name, Job code and type, Owner]
+    fields: [Name, Job code and type]
     has: [Version, Comment, VisitorLink]
   - name: Version
     fields: [Version number, Amend notes, Draft or published]
@@ -74,6 +74,9 @@ entities:
     has: [PageImpression]
   - name: PageImpression
     fields: [Who or which link, Page, When]
+  - name: User
+    fields: [Email, Extra send-to addresses, Roles and permissions]
+    has: [Project, Comment, VisitorLink]
 ---
 ::
 

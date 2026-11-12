@@ -53,7 +53,7 @@ entities:
   - name: ProjectAudit
     fields: [Event, Old values, New values, Who made the change]
   - name: User
-    fields: [Role, Entra ID]
+    fields: [Email, Role, Entra ID]
     has: [Project]
 ---
 ::
