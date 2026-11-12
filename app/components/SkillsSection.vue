@@ -34,6 +34,7 @@ const groups: SkillGroup[] = [
     skills: [
       { name: 'TypeScript', usedIn: everything },
       { name: 'Vue.js', usedIn: [...main, 'portfolio'] },
+      { name: 'VueUse', usedIn: [...main, 'portfolio'] },
       { name: 'Nuxt', usedIn: ['portfolio'] },
       { name: 'Svelte & SvelteKit', usedIn: ['lner-perks'] },
       { name: 'Inertia.js', usedIn: main },
@@ -74,6 +75,9 @@ const groups: SkillGroup[] = [
       { name: 'PHPUnit', usedIn: ['job-tracker', 'proofsite', 'vinyl-shelf'] },
       { name: 'Pest', usedIn: ['word-guesser'] },
       { name: 'Vitest', usedIn: ['vinyl-shelf', 'word-guesser', 'proofsite'] },
+      { name: 'ESLint', usedIn: everything },
+      { name: 'Prettier', usedIn: everything },
+      { name: 'Laravel Pint', usedIn: main },
       { name: 'Git', usedIn: everything },
       { name: 'CI/CD', usedIn: containerised },
       { name: 'Docker', usedIn: containerised },
@@ -103,6 +107,8 @@ const groups: SkillGroup[] = [
       { name: 'AI-powered development' },
       { name: 'Claude Code' },
       { name: 'OpenCode' },
+      { name: 'Laravel Boost', usedIn: main },
+      { name: 'Agent skills', usedIn: main },
       { name: 'Prompt engineering' }
     ]
   }

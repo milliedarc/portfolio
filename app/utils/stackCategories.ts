@@ -19,7 +19,7 @@ export const stackCategoryMeta: Record<StackCategory, StackCategoryMeta> = {
   frontend: { label: 'Frontend', icon: 'i-lucide-layout-template' },
   backend: { label: 'Backend', icon: 'i-lucide-server' },
   data: { label: 'Data', icon: 'i-lucide-database' },
-  testing: { label: 'Testing', icon: 'i-lucide-flask-conical' },
+  testing: { label: 'Testing & quality', icon: 'i-lucide-shield-check' },
   delivery: { label: 'Build & delivery', icon: 'i-lucide-rocket' },
   integrations: { label: 'Integrations', icon: 'i-lucide-plug' },
   ai: { label: 'AI', icon: 'i-lucide-sparkles' }

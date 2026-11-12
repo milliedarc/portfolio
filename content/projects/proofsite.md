@@ -8,7 +8,7 @@ stack:
   frontend: [Vue 3, TypeScript, Inertia, Tailwind CSS]
   backend: [Laravel 13, PHP 8.4]
   data: [MariaDB]
-  testing: [PHPUnit, Vitest]
+  testing: [PHPUnit, Vitest, ESLint, Prettier, Laravel Pint]
   integrations: [Mailgun]
   ai: [Azure OpenAI]
 cover: /images/projects/proofsite/01-preview.png

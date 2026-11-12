@@ -8,7 +8,7 @@ stack:
   frontend: [Vue 3, TypeScript, Inertia v3, Nuxt UI, Chart.js]
   backend: [Laravel 13, PHP 8.4]
   data: [MariaDB]
-  testing: [PHPUnit]
+  testing: [PHPUnit, ESLint, Prettier, Laravel Pint]
   integrations: [Entra ID SSO]
 cover: /images/projects/job-tracker/01-dashboard.png
 gallery:

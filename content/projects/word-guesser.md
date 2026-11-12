@@ -8,7 +8,7 @@ stack:
   frontend: [Vue 3, TypeScript, Inertia v3, Tailwind CSS]
   backend: [Laravel 13]
   data: [MariaDB]
-  testing: [Pest, Vitest]
+  testing: [Pest, Vitest, ESLint, Prettier, Laravel Pint]
   integrations: [Firebase, Jira]
   ai: [AI integration]
 cover: /images/projects/word-guesser/02-mid-game.png

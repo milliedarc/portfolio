@@ -8,6 +8,7 @@ stack:
   frontend: [Vue 3, TypeScript, Inertia, Tailwind CSS, GSAP]
   backend: [Laravel]
   data: [MariaDB]
+  testing: [ESLint, Prettier, Laravel Pint]
   integrations: [Spotify API]
 cover: /images/projects/vinyl-shelf/01-shelf.png
 gallery:

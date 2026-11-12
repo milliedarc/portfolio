@@ -7,6 +7,7 @@ icon: i-lucide-gift
 award: DMA Award nominee
 stack:
   frontend: [SvelteKit, Svelte 5, TypeScript, Tailwind CSS 4, tsParticles, Luxon]
+  testing: [ESLint, Prettier]
   delivery: [Vite, ffmpeg, Docker, GitLab CI]
 cover: /images/projects/lner-perks/01-landing.png
 gallery:
