@@ -19,9 +19,10 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
-  // Screenshots are mostly dark, so the site defaults to dark too
+  // Follow the visitor's OS light/dark setting; fall back to dark (most screenshots are dark)
+  // when the browser doesn't report one. The header toggle still overrides it.
   colorMode: {
-    preference: 'dark',
+    preference: 'system',
     fallback: 'dark'
   },
 
