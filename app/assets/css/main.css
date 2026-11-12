@@ -27,6 +27,15 @@
       translate: 0 1.5rem;
     }
   }
+
+  /* Blinking text caret for TypewriterText */
+  --animate-caret: caret 1.1s steps(1) infinite;
+
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
 }
 
 /* Deep burgundy on light backgrounds, a brighter red on dark so text keeps its contrast */

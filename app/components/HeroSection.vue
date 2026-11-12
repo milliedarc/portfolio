@@ -26,7 +26,6 @@ const links: ButtonProps[] = [
     <UPageHero
       orientation="horizontal"
       :headline="site.role"
-      :title="`Hi, I'm ${site.name.split(' ')[0]}.`"
       :description="site.intro"
       :links="links"
       :ui="{
@@ -38,6 +37,10 @@ const links: ButtonProps[] = [
         links: 'motion-safe:animate-rise motion-safe:[animation-delay:240ms]'
       }"
     >
+      <template #title>
+        <TypewriterText :text="`Hi, I'm ${site.name.split(' ')[0]}.`" />
+      </template>
+
       <figure
         class="mx-auto flex flex-col items-center gap-3 motion-safe:animate-rise motion-safe:[animation-delay:200ms]"
       >
