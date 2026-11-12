@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .head { fill: #8b0d2e; stroke: #8b0d2e; }
+    @media (prefers-color-scheme: dark) { .head { fill: #ef6950; stroke: #ef6950; } }
+  </style>
+  <path class="head" d="M5 27V13L8 4l6 5.5h4L24 4l3 9v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M9.2 15.64l3.2 2.56-3.2 2.56M21.6 15.64l-3.2 2.56 3.2 2.56" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

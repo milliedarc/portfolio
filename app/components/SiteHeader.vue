@@ -15,7 +15,7 @@ const items: NavigationMenuItem[] = siteSections.map((section) => ({
 <template>
   <UHeader :title="site.name" to="/">
     <template #title>
-      <span class="flex items-center gap-2">
+      <span class="group/cat flex items-center gap-2">
         <SiteLogo class="size-7 shrink-0" />
         {{ site.name }}
       </span>
