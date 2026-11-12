@@ -31,6 +31,12 @@ Every player can design their own cartoon avatar in a built-in customiser, choos
 
 Players sign in with their work Microsoft account, so there's nothing new to remember. Streak freezes and daily reminders help people keep their streak going over holidays.
 
+Players can invite colleagues by email, by searching for them by name, or by sharing a QR code. Every player also has their own referral code, which new players enter when they sign up, so both of them earn Word Bucks.
+
+## Gamified data gathering (a proposal)
+
+The last two rows of the grid start locked. If you haven't solved the word after four guesses, a short question appears, and answering it unlocks rows five and six and pays a few Word Bucks. The questions are sample market research for brands, such as which rail networks you've travelled on or which memberships you hold. This was a proposal to show how a game people already play every day could help brands gather customer insight, with a reward instead of a survey form.
+
 ## Technical highlights
 
 - **Separate services for daily, practice, and archive play.** Each mode has its own rules and its own records, so practice games never affect daily stats or leaderboards.
@@ -81,6 +87,8 @@ entities:
 - **The weekly leaderboard is a SQL view.** Weekly totals, win rate, and average guesses are computed by a database view, written once for MariaDB and once for SQLite so the test suite runs against the same view.
 - **The AI's rules are enforced in code.** Wordly's tools decide what it can see. Today's word is only returned once the player has finished, and next-guess ideas come from a dictionary query that applies the player's green, yellow, and grey clues, not from the model's memory.
 - **Streak freezes follow the working calendar.** Freezes cover workdays only, skipping weekends and bank holidays.
+- **Questions only appear when they're needed.** A question is only shown to players who are still guessing after four tries, at most once a day, and never one they've answered before. Questions can be multiple choice, pick several, or free text, and each answer is stored against the player so the responses can be reported on.
+- **Invites and referrals are built to resist farming.** You can only invite people after finishing today's game, up to five a day, and nobody can receive more than three invites a day. QR codes carry the player's referral code in the link, which is saved in the session until the new player finishes signing up. Rewards for sending invites are capped each day, and a unique index allows one referral per player, so a second submit fails before anyone is paid twice. Players can change their code once, and new codes are checked for profanity.
 
 ## What I'd do next
 
