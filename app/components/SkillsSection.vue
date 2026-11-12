@@ -44,7 +44,6 @@ const groups: SkillGroup[] = [
       { name: 'Chart.js', usedIn: ['job-tracker'] },
       { name: 'GSAP', usedIn: ['vinyl-shelf'] },
       { name: 'tsParticles', usedIn: ['lner-perks'] },
-      { name: 'ffmpeg video encoding', usedIn: ['lner-perks'] },
       { name: 'Figma to code', usedIn: ['lner-perks'] }
     ]
   },
@@ -91,6 +90,7 @@ const groups: SkillGroup[] = [
       { name: 'Microsoft Entra ID', usedIn: ['job-tracker', 'proofsite', 'word-guesser'] },
       { name: 'OAuth 2.0', usedIn: main },
       { name: 'Firebase', usedIn: ['word-guesser'] },
+      { name: 'Jira API', usedIn: ['word-guesser'] },
       { name: 'Mailgun', usedIn: ['proofsite'] },
       { name: 'Spotify API', usedIn: ['vinyl-shelf'] }
     ]

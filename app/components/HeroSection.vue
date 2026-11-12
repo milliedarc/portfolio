@@ -13,6 +13,13 @@ const links: ButtonProps[] = [
     variant: 'subtle' as const
   }))
 ]
+
+// The intro is also the plain-text meta description, so bold the role here rather than in config.
+// If the phrase is ever reworded out of the intro, the whole intro just renders unbolded.
+const role = 'full-stack engineer'
+const [beforeRole, afterRole] = site.intro.includes(role)
+  ? site.intro.split(role, 2)
+  : [site.intro, undefined]
 </script>
 
 <template>
@@ -25,20 +32,26 @@ const links: ButtonProps[] = [
 
     <UPageHero
       orientation="horizontal"
-      :headline="site.role"
       :description="site.intro"
       :links="links"
       :ui="{
         container: 'lg:items-center',
         wrapper: 'order-last lg:order-first',
-        headline: 'motion-safe:animate-rise',
         title: 'motion-safe:animate-rise motion-safe:[animation-delay:80ms]',
         description: 'motion-safe:animate-rise motion-safe:[animation-delay:160ms]',
         links: 'motion-safe:animate-rise motion-safe:[animation-delay:240ms]'
       }"
     >
       <template #title>
-        <TypewriterText :text="`Hi, I'm ${site.name.split(' ')[0]}.`" />
+        <TypewriterText :text="`Hi, I’m ${site.name.split(' ')[0]}.`" />
+      </template>
+
+      <template #description>
+        {{ beforeRole
+        }}<template v-if="afterRole !== undefined"
+          ><strong class="font-semibold text-highlighted">{{ role }}</strong
+          >{{ afterRole }}</template
+        >
       </template>
 
       <figure

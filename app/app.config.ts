@@ -1,9 +1,8 @@
 export default defineAppConfig({
   site: {
-    name: "Millie D'Arcangelo",
-    role: 'Full-stack engineer',
+    name: 'Millie D’Arcangelo',
     intro:
-      'I build web apps end to end, from Laravel back ends, APIs, and data models to Vue and TypeScript interfaces that are maintainable, well tested, and enjoyable to use.',
+      'I’m a full-stack engineer who builds web apps end to end, from Laravel back ends, APIs, and data models to Vue and TypeScript interfaces that are maintainable, well tested, and enjoyable to use.',
     location: 'Malmesbury, UK',
     email: 'milliedarc@gmail.com',
     github: 'https://github.com/milliedarc',
@@ -14,6 +13,11 @@ export default defineAppConfig({
       primary: 'burgundy',
       secondary: 'red',
       neutral: 'stone'
-    }
+    },
+    // Headings in the Fraunces serif; semibold reads better than bold for a serif at display sizes
+    pageHero: { slots: { title: 'font-serif font-semibold' } },
+    pageSection: { slots: { title: 'font-serif font-semibold' } },
+    pageHeader: { slots: { title: 'font-serif font-semibold' } },
+    pageCTA: { slots: { title: 'font-serif font-semibold' } }
   }
 })

@@ -37,6 +37,7 @@ Players sign in with their work Microsoft account, so there's nothing new to rem
 - **Avatar customiser.** Built on DiceBear's Avataaars style. Options are read from the style's schema, configs are saved as JSON, and the avatar's face changes with the player's result or top spot on the leaderboard.
 - **Microsoft SSO.** Sign-in goes through the company's Microsoft Entra ID, so only staff can play.
 - **Push reminders with Firebase.** Daily reminders are sent as push notifications through Firebase Cloud Messaging.
+- **Bug reports straight into Jira.** Players can report a bug from inside the game, and it's created as an issue in Jira through the Jira API.
 - **Wordly, an AI chat assistant.** Built with Laravel's AI SDK on Azure OpenAI, with tools that let it look up a player's stats, badges, and leaderboard position, and act for them: setting reminders, buying hints or streak freezes, and changing settings. The page updates straight away when a tool changes something.
 - **Typed end to end and tested with Pest.** Data objects are generated from PHP into TypeScript for the Vue front end.
 

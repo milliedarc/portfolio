@@ -4,6 +4,8 @@
 @theme static {
   --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, monospace;
+  /* Display serif for headings only; body and UI stay in Geist. Loaded by @nuxt/fonts */
+  --font-serif: 'Fraunces', ui-serif, Georgia, serif;
 
   /* Burgundy scale built around the CV accent (#8B0D2E ≈ 800) */
   --color-burgundy-50: #fdf2f4;
@@ -65,7 +67,11 @@
    * beige, so darken them. Both now clear 4.5:1 on every surface up to bg-accented.
    */
   --ui-text-muted: var(--ui-color-neutral-600);
-  --ui-text-dimmed: color-mix(in oklch, var(--ui-color-neutral-500) 35%, var(--ui-color-neutral-600));
+  --ui-text-dimmed: color-mix(
+    in oklch,
+    var(--ui-color-neutral-500) 35%,
+    var(--ui-color-neutral-600)
+  );
 }
 
 /*
@@ -77,8 +83,16 @@
  */
 .dark {
   --ui-primary: oklch(0.68 0.17 32);
-  --ui-text-muted: color-mix(in oklch, var(--ui-color-neutral-400) 30%, var(--ui-color-neutral-300));
-  --ui-text-dimmed: color-mix(in oklch, var(--ui-color-neutral-400) 60%, var(--ui-color-neutral-300));
+  --ui-text-muted: color-mix(
+    in oklch,
+    var(--ui-color-neutral-400) 30%,
+    var(--ui-color-neutral-300)
+  );
+  --ui-text-dimmed: color-mix(
+    in oklch,
+    var(--ui-color-neutral-400) 60%,
+    var(--ui-color-neutral-300)
+  );
 }
 
 /*
