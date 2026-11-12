@@ -1,0 +1,10 @@
+# Pages may be indexed, but keep screenshots out of image search
+User-agent: Googlebot-Image
+Disallow: /
+
+User-agent: msnbot-media
+Disallow: /
+
+User-agent: *
+Disallow: /images/
+Disallow: /_ipx/

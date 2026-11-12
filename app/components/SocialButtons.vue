@@ -8,7 +8,7 @@ const props = defineProps<{ links: SocialLink[] }>()
 <template>
   <UButton
     v-for="link in props.links"
-    :key="link.to"
+    :key="link.label"
     :to="link.to"
     :target="link.target"
     :icon="link.icon"

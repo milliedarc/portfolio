@@ -11,6 +11,8 @@ useHead({
 })
 
 useSeoMeta({
+  // Pages can be indexed, but their screenshots should stay out of image search (see robots.txt)
+  robots: 'noimageindex',
   title: site.name,
   description: site.intro,
   ogTitle: site.name,

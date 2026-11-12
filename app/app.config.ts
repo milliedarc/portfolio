@@ -3,8 +3,9 @@ export default defineAppConfig({
     name: 'Millie D’Arcangelo',
     intro:
       'I’m a full-stack engineer who builds web apps end to end, from Laravel back ends, APIs, and data models to Vue and TypeScript interfaces that are maintainable, well tested, and enjoyable to use.',
-    location: 'Malmesbury, UK',
-    email: 'milliedarc@gmail.com',
+    location: 'Wiltshire, UK',
+    // Kept in two parts so the full address never appears in the built HTML or JS; see useEmailAddress
+    email: { user: 'milliedarc', domain: 'gmail.com' },
     github: 'https://github.com/milliedarc',
     linkedin: 'https://www.linkedin.com/in/millie-d-arcangelo-65b172123'
   },

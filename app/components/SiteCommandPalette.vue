@@ -44,7 +44,7 @@ function toggleTheme() {
 
 const actions = computed<PaletteItem[]>(() => [
   { label: 'Copy email address', icon: 'i-lucide-copy', onSelect: copyEmail },
-  { ...email, label: 'Send me an email' },
+  { ...email.value, label: 'Send me an email' },
   {
     label: colorMode.value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
     icon: colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon',

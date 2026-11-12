@@ -2,6 +2,7 @@
 const { site } = useAppConfig()
 const { email, github, linkedin } = useSocialLinks()
 const { copyEmail, copied } = useCopyEmail()
+const address = useEmailAddress()
 </script>
 
 <template>
@@ -15,7 +16,7 @@ const { copyEmail, copied } = useCopyEmail()
       <template #links>
         <!-- One contact option: the main part opens mail, the attached icon copies the address -->
         <UFieldGroup size="xl">
-          <UButton :label="site.email" :to="email.to" :icon="email.icon" variant="outline" />
+          <UButton :label="address || 'Email me'" :to="email.to" :icon="email.icon" variant="outline" />
           <UTooltip :text="copied ? 'Copied' : 'Copy email'">
             <UButton
               :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"

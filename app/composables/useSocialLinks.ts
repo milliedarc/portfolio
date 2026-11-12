@@ -1,7 +1,8 @@
 export interface SocialLink {
   label: string
   icon: string
-  to: string
+  /** Missing only for email before the page mounts (see useEmailAddress) */
+  to?: string
   target?: '_blank'
 }
 
@@ -11,8 +12,13 @@ export interface SocialLink {
  */
 export function useSocialLinks() {
   const { site } = useAppConfig()
+  const address = useEmailAddress()
 
-  const email: SocialLink = { label: 'Email', icon: 'i-lucide-mail', to: `mailto:${site.email}` }
+  const email = computed<SocialLink>(() => ({
+    label: 'Email',
+    icon: 'i-lucide-mail',
+    to: address.value ? `mailto:${address.value}` : undefined
+  }))
   const github: SocialLink = {
     label: 'GitHub',
     icon: 'i-simple-icons-github',
