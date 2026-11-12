@@ -18,6 +18,13 @@
   --color-burgundy-900: #74102b;
   --color-burgundy-950: #420617;
 
+  /* Warm beige surfaces for light mode, so the page sits well with the burgundy */
+  --color-sand-50: #fbf8f3;
+  --color-sand-100: #f5efe5;
+  --color-sand-200: #ede4d5;
+  --color-sand-300: #e2d5c1;
+  --color-sand-400: #cdbb9f;
+
   /* One-off entrance used by the hero on page load */
   --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 
@@ -43,8 +50,35 @@
   --ui-primary: var(--ui-color-primary-800);
 }
 
+/* Light mode surfaces and borders: beige instead of Nuxt UI's white/stone greys */
+:root:not(.dark) {
+  --ui-bg: var(--color-sand-50);
+  --ui-bg-muted: var(--color-sand-100);
+  --ui-bg-elevated: var(--color-sand-200);
+  --ui-bg-accented: var(--color-sand-300);
+  --ui-border: var(--color-sand-300);
+  --ui-border-muted: var(--color-sand-200);
+  --ui-border-accented: var(--color-sand-400);
+
+  /*
+   * Nuxt UI's muted (stone-500) and dimmed (stone-400) text fall below WCAG AA 4.5:1 on
+   * beige, so darken them. Both now clear 4.5:1 on every surface up to bg-accented.
+   */
+  --ui-text-muted: var(--ui-color-neutral-600);
+  --ui-text-dimmed: color-mix(in oklch, var(--ui-color-neutral-500) 35%, var(--ui-color-neutral-600));
+}
+
+/*
+ * Dark mode: Nuxt UI's defaults miss WCAG AA 4.5:1 on the raised surfaces, so lighten them.
+ * Primary is a warm terracotta-red rather than a lighter burgundy, which turns pink at this
+ * lightness. It clears 4.5:1 on bg, bg-muted and bg-elevated (text never sits on bg-accented),
+ * and the dark label on solid primary buttons gets 5.7:1. Muted and dimmed text clear 4.5:1
+ * on every surface.
+ */
 .dark {
-  --ui-primary: var(--ui-color-primary-400);
+  --ui-primary: oklch(0.68 0.17 32);
+  --ui-text-muted: color-mix(in oklch, var(--ui-color-neutral-400) 30%, var(--ui-color-neutral-300));
+  --ui-text-dimmed: color-mix(in oklch, var(--ui-color-neutral-400) 60%, var(--ui-color-neutral-300));
 }
 
 /*
