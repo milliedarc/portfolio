@@ -46,22 +46,37 @@ function keyOf(parts: Part[]) {
 
 <template>
   <UPageSection id="experience" title="Experience">
-    <UCard v-reveal variant="subtle">
-      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 class="text-lg font-semibold text-highlighted">Full-Stack Engineer · Havas CX helia</h3>
-        <p class="text-sm text-muted">Cirencester, UK · Current</p>
-      </div>
-      <ul class="mt-4 space-y-2.5">
-        <li v-for="parts in highlights" :key="keyOf(parts)" class="flex gap-2.5 text-muted">
-          <UIcon name="i-lucide-check" class="mt-1 size-4 shrink-0 text-primary" />
-          <span>
-            <template v-for="(part, i) in parts" :key="i">
-              <template v-if="typeof part === 'string'">{{ part }}</template>
-              <strong v-else class="font-semibold text-highlighted">{{ part.bold }}</strong>
-            </template>
-          </span>
-        </li>
-      </ul>
-    </UCard>
+    <div class="space-y-6">
+      <UCard v-reveal variant="subtle">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h3 class="text-lg font-semibold text-highlighted">
+            Full-Stack Engineer · Havas CX helia
+          </h3>
+          <p class="text-sm text-muted">Cirencester, UK · Current</p>
+        </div>
+        <ul class="mt-4 space-y-2.5">
+          <li v-for="parts in highlights" :key="keyOf(parts)" class="flex gap-2.5 text-muted">
+            <UIcon name="i-lucide-check" class="mt-1 size-4 shrink-0 text-primary" />
+            <span>
+              <template v-for="(part, i) in parts" :key="i">
+                <template v-if="typeof part === 'string'">{{ part }}</template>
+                <strong v-else class="font-semibold text-highlighted">{{ part.bold }}</strong>
+              </template>
+            </span>
+          </li>
+        </ul>
+      </UCard>
+
+      <UCard v-reveal variant="subtle">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h3 class="text-lg font-semibold text-highlighted">Veterinary Receptionist</h3>
+          <p class="text-sm text-muted">Malmesbury, UK</p>
+        </div>
+        <p class="mt-4 text-muted">
+          Before my software engineering career I worked as a veterinary receptionist. Seeing how a
+          practice runs from the front desk inspired my first project, PetsForVets.
+        </p>
+      </UCard>
+    </div>
   </UPageSection>
 </template>

@@ -37,19 +37,25 @@ const facts: Fact[] = [
         </p>
         <p>
           Most of my side projects start the same way, with something in my own life that I want to
-          work better. I'm a musician too and missing the feel of flicking through a real record
-          shelf is how
-          <NuxtLink to="/projects/vinyl-shelf" class="link">Vinyl Shelf</NuxtLink>
-          started. I build them with the same care as my work, with types, tests, and attention to
-          how they feel to use.
+          work better. My
+          <NuxtLink to="/projects/vinyl-shelf" class="link">Vinyl Shelf</NuxtLink> project started
+          for this reason — as a music lover, missing the feel of flicking through a real record
+          made me want to replicate that experience.
+        </p>
+        <p>
+          I try to build applications with a lot of care, with types, tests, proper file
+          organisation, and linting (such as ESLint, Prettier, or Pint), following best code
+          practices. However, I also want to give attention to how they feel to use. I want users to
+          not only have a seamless experience but also have a sense of satisfaction while using
+          them.
         </p>
         <p>
           I'm also interested in how AI fits into everyday development, from adding an LLM-powered
           helper to
           <NuxtLink to="/projects/word-guesser" class="link">Word Guesser</NuxtLink>
           to working with tools like Claude Code. I think AI is here to stay, so I value learning to
-          work with AI, and also building AI-powered applications to help enhance people's lives
-          through tech.
+          work with it, and also see the value in building AI-powered applications to help enhance
+          people's lives through tech.
         </p>
       </div>
 
