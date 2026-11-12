@@ -77,12 +77,21 @@ onKeyStroke(['ArrowLeft', 'ArrowRight'], handleKeyStroke)
       </button>
     </UCarousel>
 
-    <div v-if="mobile.length" class="flex flex-wrap justify-center gap-8">
-      <figure
-        v-for="shot in mobile"
-        :key="shot.src"
-        :class="mobile.length > 1 ? 'w-44 sm:w-48' : 'w-56 sm:w-60'"
-      >
+    <UCarousel
+      v-if="mobile.length"
+      v-slot="{ item: shot }"
+      :items="mobile"
+      :dots="mobile.length > 1"
+      loop
+      :ui="{
+        // Each slide is padded so the phone's glow isn't clipped by the viewport's overflow
+        container: 'ms-0',
+        item: 'px-6 pb-6',
+        dots: '-bottom-2'
+      }"
+      class="mx-auto w-68 sm:w-72"
+    >
+      <figure>
         <!-- simple phone frame -->
         <div
           class="rounded-[2.25rem] border-[6px] border-neutral-800 bg-black p-1 shadow-2xl ring-1 shadow-primary/10 ring-neutral-700"
@@ -108,7 +117,7 @@ onKeyStroke(['ArrowLeft', 'ArrowRight'], handleKeyStroke)
           {{ shot.caption ?? 'On mobile' }}
         </figcaption>
       </figure>
-    </div>
+    </UCarousel>
 
     <UModal
       v-model:open="open"

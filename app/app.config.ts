@@ -18,6 +18,11 @@ export default defineAppConfig({
     pageHero: { slots: { title: 'font-serif font-semibold' } },
     pageSection: { slots: { title: 'font-serif font-semibold' } },
     pageHeader: { slots: { title: 'font-serif font-semibold' } },
-    pageCTA: { slots: { title: 'font-serif font-semibold' } }
+    pageCTA: { slots: { title: 'font-serif font-semibold' } },
+    // Subheadings inside project write-ups match the page title's serif
+    prose: {
+      h2: { slots: { base: 'font-serif font-semibold' } },
+      h3: { slots: { base: 'font-serif font-semibold' } }
+    }
   }
 })
