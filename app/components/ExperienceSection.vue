@@ -74,7 +74,10 @@ function keyOf(parts: Part[]) {
         </div>
         <p class="mt-4 text-muted">
           Before my software engineering career I worked as a veterinary receptionist. Seeing how a
-          practice runs from the front desk inspired my first project, PetsForVets.
+          practice runs from the front desk and how a good Practice Management Software makes this
+          easier inspired my first personal project, PetsForVets. This was a web app thought for
+          veterinary practices to manage their clients, pets, and appointments, and it was my first
+          experience building a full-stack application.
         </p>
       </UCard>
     </div>
