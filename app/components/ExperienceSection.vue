@@ -52,7 +52,7 @@ function keyOf(parts: Part[]) {
           <h3 class="text-lg font-semibold text-highlighted">
             Full-Stack Engineer · Havas CX helia
           </h3>
-          <p class="text-sm text-muted">Cirencester, UK · Current</p>
+          <p class="text-sm text-muted">Gloucestershire, UK · Current</p>
         </div>
         <ul class="mt-4 space-y-2.5">
           <li v-for="parts in highlights" :key="keyOf(parts)" class="flex gap-2.5 text-muted">
@@ -70,7 +70,7 @@ function keyOf(parts: Part[]) {
       <UCard v-reveal variant="subtle">
         <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h3 class="text-lg font-semibold text-highlighted">Veterinary Receptionist</h3>
-          <p class="text-sm text-muted">Malmesbury, UK</p>
+          <p class="text-sm text-muted">Wiltshire, UK</p>
         </div>
         <p class="mt-4 text-muted">
           Before moving into software, I worked at the front desk of a vet practice. Seeing how much
