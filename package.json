@@ -31,6 +31,7 @@
     "@dicebear/avataaars": "^9.4.2",
     "@dicebear/core": "^9.4.3",
     "@nuxt/eslint": "^1.17.0",
+    "@types/node": "^26.6.6",
     "eslint": "^10.13.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-better-tailwindcss": "^4.10.0",
