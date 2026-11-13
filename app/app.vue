@@ -2,8 +2,10 @@
 const { site } = useAppConfig()
 const { email, github, linkedin } = useSocialLinks()
 
+const siteTitle = 'Millie D - Portfolio'
+
 function formatTitle(title?: string) {
-  return title && title !== site.name ? `${title} · ${site.name}` : site.name
+  return title && title !== siteTitle ? `${title} · ${siteTitle}` : siteTitle
 }
 
 useHead({
@@ -13,9 +15,9 @@ useHead({
 useSeoMeta({
   // Pages can be indexed, but their screenshots should stay out of image search (see robots.txt)
   robots: 'noimageindex',
-  title: site.name,
+  title: siteTitle,
   description: site.intro,
-  ogTitle: site.name,
+  ogTitle: siteTitle,
   ogDescription: site.intro,
   twitterCard: 'summary_large_image'
 })

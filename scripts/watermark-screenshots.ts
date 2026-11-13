@@ -19,7 +19,7 @@ const sourceDir = join(root, 'screenshots')
 const outputDir = join(root, 'public/images/projects')
 
 const MARK = '© Millie D'
-const OWNER = 'Millie D’Arcangelo'
+const OWNER = 'Millie D'
 /** Wide enough for a sharp enlarged view, small enough that a copy isn't print quality */
 const MAX_WIDTH = 1920
 const QUALITY = 82
