@@ -9,16 +9,16 @@ stack:
   frontend: [SvelteKit, Svelte 5, TypeScript, Tailwind CSS 4, tsParticles, Luxon]
   testing: [ESLint, Prettier]
   delivery: [Vite, ffmpeg, Docker, GitLab CI]
-cover: /images/projects/lner-perks/01-landing.png
+cover: /images/projects/lner-perks/01-landing.webp
 gallery:
-  - { src: /images/projects/lner-perks/01-landing.png, alt: "The landing page: a wrapped LNER Perks gift box under the 'All credit to you' birthday banner, with a Claim your gift button" }
-  - { src: /images/projects/lner-perks/02-perks-reveal.png, alt: "The opened box revealing £10 Perks credit, with silver star balloons rising and star confetti falling" }
-  - { src: /images/projects/lner-perks/03-competition.png, alt: "The competition prize: the box opens on 10 bonus entries into the Perks 5th Birthday competition" }
-  - { src: /images/projects/lner-perks/04-entered.png, alt: "Eleanor, the LNER mascot, in a party hat holding a star balloon above a 'Yay! You're in' competition confirmation" }
-  - { src: /images/projects/lner-perks/05-already-opened.png, alt: "What a returning member sees after opening their gift: a reminder to plan a trip, a Get inspired button, and a note about the LNER App" }
-  - { src: /images/projects/lner-perks/06-invalid.png, alt: "The invalid link page: Eleanor holding her phone above an 'Oops, that didn't work' message" }
-  - { src: /images/projects/lner-perks/07-mobile-landing.png, alt: "The wrapped gift box and Claim your gift button on a phone", mobile: true, caption: Landing }
-  - { src: /images/projects/lner-perks/08-mobile-reveal.png, alt: "£5 Perks credit revealed on a phone, followed by partner offers", mobile: true, caption: Reveal }
+  - { src: /images/projects/lner-perks/01-landing.webp, alt: "The landing page: a wrapped LNER Perks gift box under the 'All credit to you' birthday banner, with a Claim your gift button" }
+  - { src: /images/projects/lner-perks/02-perks-reveal.webp, alt: "The opened box revealing £10 Perks credit, with silver star balloons rising and star confetti falling" }
+  - { src: /images/projects/lner-perks/03-competition.webp, alt: "The competition prize: the box opens on 10 bonus entries into the Perks 5th Birthday competition" }
+  - { src: /images/projects/lner-perks/04-entered.webp, alt: "Eleanor, the LNER mascot, in a party hat holding a star balloon above a 'Yay! You're in' competition confirmation" }
+  - { src: /images/projects/lner-perks/05-already-opened.webp, alt: "What a returning member sees after opening their gift: a reminder to plan a trip, a Get inspired button, and a note about the LNER App" }
+  - { src: /images/projects/lner-perks/06-invalid.webp, alt: "The invalid link page: Eleanor holding her phone above an 'Oops, that didn't work' message" }
+  - { src: /images/projects/lner-perks/07-mobile-landing.webp, alt: "The wrapped gift box and Claim your gift button on a phone", mobile: true, caption: Landing }
+  - { src: /images/projects/lner-perks/08-mobile-reveal.webp, alt: "£5 Perks credit revealed on a phone, followed by partner offers", mobile: true, caption: Reveal }
 ---
 
 ## The problem

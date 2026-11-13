@@ -10,13 +10,13 @@ stack:
   data: [MariaDB]
   testing: [ESLint, Prettier, Laravel Pint]
   integrations: [Spotify API]
-cover: /images/projects/vinyl-shelf/01-shelf.png
+cover: /images/projects/vinyl-shelf/01-shelf.webp
 gallery:
-  - { src: /images/projects/vinyl-shelf/01-shelf.png, alt: "Record shelf with Back to Black by Amy Winehouse pulled forward, its blue artwork casting a matching glow" }
-  - { src: /images/projects/vinyl-shelf/02-pulled.png, alt: "channel ORANGE by Frank Ocean pulled from the shelf, with an orange glow taken from its cover" }
-  - { src: /images/projects/vinyl-shelf/03-mobile.png, alt: "Vinyl Shelf on a phone, with channel ORANGE selected above the shelf", mobile: true }
-  - { src: /images/projects/vinyl-shelf/04-tracklist.png, alt: "Rumours by Fleetwood Mac flipped over to show its tracklist on the back of the sleeve" }
-  - { src: /images/projects/vinyl-shelf/05-add-record.png, alt: "Add a record dialog searching Spotify for Hounds of Love, listing matching albums with their artwork" }
+  - { src: /images/projects/vinyl-shelf/01-shelf.webp, alt: "Record shelf with Back to Black by Amy Winehouse pulled forward, its blue artwork casting a matching glow" }
+  - { src: /images/projects/vinyl-shelf/02-pulled.webp, alt: "channel ORANGE by Frank Ocean pulled from the shelf, with an orange glow taken from its cover" }
+  - { src: /images/projects/vinyl-shelf/03-mobile.webp, alt: "Vinyl Shelf on a phone, with channel ORANGE selected above the shelf", mobile: true }
+  - { src: /images/projects/vinyl-shelf/04-tracklist.webp, alt: "Rumours by Fleetwood Mac flipped over to show its tracklist on the back of the sleeve" }
+  - { src: /images/projects/vinyl-shelf/05-add-record.webp, alt: "Add a record dialog searching Spotify for Hounds of Love, listing matching albums with their artwork" }
 repo: https://github.com/milliedarc/vinyl-shelf
 ---
 

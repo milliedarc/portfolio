@@ -10,13 +10,13 @@ stack:
   data: [MariaDB]
   testing: [PHPUnit, ESLint, Prettier, Laravel Pint]
   integrations: [Entra ID SSO]
-cover: /images/projects/job-tracker/01-dashboard.png
+cover: /images/projects/job-tracker/01-dashboard.webp
 gallery:
-  - { src: /images/projects/job-tracker/01-dashboard.png, alt: "Dashboard overview with a clients sidebar and totals for budget, hours, and jobs" }
-  - { src: /images/projects/job-tracker/02-analytics.png, alt: "Graphs and Analytics tab with donut charts of jobs by budget, hours, and rounds of amends" }
-  - { src: /images/projects/job-tracker/03-workload.png, alt: "Your Workload tab listing assigned projects with status badges and clients" }
-  - { src: /images/projects/job-tracker/04-client.png, alt: "A client page for the fictional Northline, with its projects and financial summary" }
-  - { src: /images/projects/job-tracker/05-mobile.png, alt: "Job Tracker dashboard on a phone, with summary cards stacked in one column", mobile: true }
+  - { src: /images/projects/job-tracker/01-dashboard.webp, alt: "Dashboard overview with a clients sidebar and totals for budget, hours, and jobs" }
+  - { src: /images/projects/job-tracker/02-analytics.webp, alt: "Graphs and Analytics tab with donut charts of jobs by budget, hours, and rounds of amends" }
+  - { src: /images/projects/job-tracker/03-workload.webp, alt: "Your Workload tab listing assigned projects with status badges and clients" }
+  - { src: /images/projects/job-tracker/04-client.webp, alt: "A client page for the fictional Northline, with its projects and financial summary" }
+  - { src: /images/projects/job-tracker/05-mobile.webp, alt: "Job Tracker dashboard on a phone, with summary cards stacked in one column", mobile: true }
 ---
 
 ## The problem

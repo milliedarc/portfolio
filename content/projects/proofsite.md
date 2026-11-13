@@ -11,21 +11,21 @@ stack:
   testing: [PHPUnit, Vitest, ESLint, Prettier, Laravel Pint]
   integrations: [Mailgun]
   ai: [Azure OpenAI]
-cover: /images/projects/proofsite/01-preview.png
+cover: /images/projects/proofsite/01-preview.webp
 gallery:
-  - { src: /images/projects/proofsite/01-preview.png, alt: "Previewing a demo email for the fictional Bluefjord Cruises inside Proofsite" }
-  - { src: /images/projects/proofsite/04-comments.png, alt: "A comment thread on version 1: the client asks for a headline change, and two teammates reply with @mentions before it is resolved" }
-  - { src: /images/projects/proofsite/05-versions.png, alt: "The version picker on version 2, listing v2 (latest) with its round 1 amend notes and v1 (initial)" }
-  - { src: /images/projects/proofsite/06-viewport.png, alt: "The same email previewed at mobile width inside Proofsite, with a drag handle to try custom widths" }
-  - { src: /images/projects/proofsite/07-share.png, alt: "The visitor links dialog: a labelled, week-long guest link for the client's marketing team, with 3 views so far" }
-  - { src: /images/projects/proofsite/08-guest.png, alt: "What a guest sees from a visitor link: version 2 of the email, no account needed" }
-  - { src: /images/projects/proofsite/09-analyse.png, alt: "The Analyse page: file metadata; responsiveness, deliverability, security, and accessibility scores; and an AI insight summary" }
-  - { src: /images/projects/proofsite/10-notifications.png, alt: "A reviewer's notifications: replies to her thread, resolved threads, and a new version being published" }
-  - { src: /images/projects/proofsite/11-roles.png, alt: "The admin roles page, showing which permissions each role has" }
-  - { src: /images/projects/proofsite/12-history.png, alt: "The admin history page, logging a user's role change and a role's permission change, with who made each one" }
-  - { src: /images/projects/proofsite/02-project.png, alt: "A project page listing two HTML email files with type, size, and last-modified date" }
-  - { src: /images/projects/proofsite/03-mobile.png, alt: "Proofsite on a phone, previewing the Bluefjord Cruises demo email", mobile: true, caption: Preview }
-  - { src: /images/projects/proofsite/13-mobile-comments.png, alt: "A resolved comment thread with @mentions, on a phone", mobile: true, caption: Comments }
+  - { src: /images/projects/proofsite/01-preview.webp, alt: "Previewing a demo email for the fictional Bluefjord Cruises inside Proofsite" }
+  - { src: /images/projects/proofsite/04-comments.webp, alt: "A comment thread on version 1: the client asks for a headline change, and two teammates reply with @mentions before it is resolved" }
+  - { src: /images/projects/proofsite/05-versions.webp, alt: "The version picker on version 2, listing v2 (latest) with its round 1 amend notes and v1 (initial)" }
+  - { src: /images/projects/proofsite/06-viewport.webp, alt: "The same email previewed at mobile width inside Proofsite, with a drag handle to try custom widths" }
+  - { src: /images/projects/proofsite/07-share.webp, alt: "The visitor links dialog: a labelled, week-long guest link for the client's marketing team, with 3 views so far" }
+  - { src: /images/projects/proofsite/08-guest.webp, alt: "What a guest sees from a visitor link: version 2 of the email, no account needed" }
+  - { src: /images/projects/proofsite/09-analyse.webp, alt: "The Analyse page: file metadata; responsiveness, deliverability, security, and accessibility scores; and an AI insight summary" }
+  - { src: /images/projects/proofsite/10-notifications.webp, alt: "A reviewer's notifications: replies to her thread, resolved threads, and a new version being published" }
+  - { src: /images/projects/proofsite/11-roles.webp, alt: "The admin roles page, showing which permissions each role has" }
+  - { src: /images/projects/proofsite/12-history.webp, alt: "The admin history page, logging a user's role change and a role's permission change, with who made each one" }
+  - { src: /images/projects/proofsite/02-project.webp, alt: "A project page listing two HTML email files with type, size, and last-modified date" }
+  - { src: /images/projects/proofsite/03-mobile.webp, alt: "Proofsite on a phone, previewing the Bluefjord Cruises demo email", mobile: true, caption: Preview }
+  - { src: /images/projects/proofsite/13-mobile-comments.webp, alt: "A resolved comment thread with @mentions, on a phone", mobile: true, caption: Comments }
 ---
 
 ## The problem

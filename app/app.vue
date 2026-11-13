@@ -31,9 +31,12 @@ useSeoMeta({
 
     <UFooter>
       <template #left>
-        <p class="text-sm text-muted">
-          © {{ new Date().getFullYear() }} {{ site.name }} · Built with Nuxt &amp; Nuxt UI
-        </p>
+        <div class="space-y-1 text-sm text-muted">
+          <p>© {{ new Date().getFullYear() }} {{ site.name }} · Built with Nuxt &amp; Nuxt UI</p>
+          <p class="text-xs text-dimmed">
+            Screenshots are my own work and may not be reused without permission.
+          </p>
+        </div>
       </template>
 
       <template #right>

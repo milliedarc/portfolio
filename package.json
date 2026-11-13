@@ -13,7 +13,8 @@
     "format:check": "prettier --check .",
     "typecheck": "nuxt typecheck",
     "generate": "nuxt generate",
-    "avatar": "node scripts/generate-avatar.ts"
+    "avatar": "node scripts/generate-avatar.ts",
+    "screenshots": "node scripts/watermark-screenshots.ts"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.147",
@@ -35,6 +36,7 @@
     "eslint-plugin-better-tailwindcss": "^4.10.0",
     "prettier": "^3.9.10",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.5",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.13"
   }
