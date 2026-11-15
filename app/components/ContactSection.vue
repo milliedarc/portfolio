@@ -2,7 +2,6 @@
 const { site } = useAppConfig()
 const { email, github, linkedin } = useSocialLinks()
 const { copyEmail, copied } = useCopyEmail()
-const address = useEmailAddress()
 </script>
 
 <template>
@@ -14,9 +13,10 @@ const address = useEmailAddress()
       variant="subtle"
     >
       <template #links>
-        <!-- One contact option: the main part opens mail, the attached icon copies the address -->
+        <!-- One contact option: the main part opens mail, the attached icon copies the address.
+             The address itself isn't shown, so it never sits on the page as visible text. -->
         <UFieldGroup size="xl">
-          <UButton :label="address || 'Email me'" :to="email.to" :icon="email.icon" variant="outline" />
+          <UButton :label="email.label" :to="email.to" :icon="email.icon" variant="outline" />
           <UTooltip :text="copied ? 'Copied' : 'Copy email'">
             <UButton
               :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
