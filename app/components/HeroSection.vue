@@ -43,7 +43,7 @@ const [beforeRole, afterRole] = site.intro.includes(role)
       }"
     >
       <template #title>
-        <TypewriterText :text="`Hi, I’m ${site.name.split(' ')[0]}.`" />
+        <TypewriterText :text="`Hi, I’m ${site.firstName}.`" />
       </template>
 
       <template #description>
