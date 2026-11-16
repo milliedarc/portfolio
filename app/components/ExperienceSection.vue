@@ -67,6 +67,7 @@ function keyOf(parts: Part[]) {
         </ul>
       </UCard>
 
+      <!-- Hidden for now: Veterinary Receptionist
       <UCard v-reveal variant="subtle">
         <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h3 class="text-lg font-semibold text-highlighted">Veterinary Receptionist</h3>
@@ -78,6 +79,7 @@ function keyOf(parts: Part[]) {
           a web app for managing clients, pets, and appointments.
         </p>
       </UCard>
+      -->
     </div>
   </UPageSection>
 </template>
