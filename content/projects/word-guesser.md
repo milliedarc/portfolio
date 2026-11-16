@@ -31,7 +31,7 @@ The office wanted a small daily ritual everyone could share: one puzzle a day, a
 
 ## How it started
 
-Word Guesser was my first project. I built the first version without any AI help, because I was using it to learn. Since then it has grown one feature at a time into the game it is today.
+Word Guesser was my first project. I built the first version *without* any AI help, because I was using it to learn. Since then it has grown one feature at a time into the game it is today.
 
 ## What I built
 
