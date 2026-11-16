@@ -2,7 +2,7 @@
 const { site } = useAppConfig()
 const { email, github, linkedin } = useSocialLinks()
 
-const siteTitle = 'Millie D - Portfolio'
+const siteTitle = `${site.name} - Portfolio`
 
 function formatTitle(title?: string) {
   return title && title !== siteTitle ? `${title} · ${siteTitle}` : siteTitle

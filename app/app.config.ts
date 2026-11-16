@@ -1,5 +1,6 @@
 export default defineAppConfig({
   site: {
+    name: 'mdarc',
     intro:
       'I’m a full-stack engineer who builds web apps end to end, from Laravel back ends, APIs, and data models to Vue and TypeScript interfaces that are maintainable, well tested, and enjoyable to use.',
     location: 'Wiltshire, UK',
