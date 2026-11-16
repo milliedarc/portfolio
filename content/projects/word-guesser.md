@@ -29,6 +29,10 @@ gallery:
 
 The office wanted a small daily ritual everyone could share: one puzzle a day, a bit of friendly competition, and a reason to chat about it.
 
+## How it started
+
+Word Guesser was my first project. I built the first version without any AI help, because I was using it to learn. Since then it has grown one feature at a time into the game it is today.
+
 ## What I built
 
 A Wordle-style daily word game built with Laravel 13, Inertia v3, and Vue 3. Every workday, everyone guesses the same word, then competes on leaderboards, earns badges, and spends Word Bucks, the in-game currency, on cosmetic rewards. Practice, hard mode, and an archive of missed days give people more to play.
