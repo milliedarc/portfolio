@@ -53,12 +53,21 @@ const links = computed(() => {
 
 provide(projectStackKey, project.value.stack)
 
+const { site } = useAppConfig()
+// Social crawlers need an absolute URL. Covers aren't 1200×630, so drop the generic size tags
+const cover = `${site.url}${project.value.cover}`
+
 useSeoMeta({
   title: project.value.title,
   description: project.value.tagline,
   ogTitle: project.value.title,
   ogDescription: project.value.tagline,
-  ogImage: project.value.cover
+  ogImage: cover,
+  ogImageWidth: null,
+  ogImageHeight: null,
+  ogImageAlt: `${project.value.title} screenshot`,
+  twitterImage: cover,
+  twitterImageAlt: `${project.value.title} screenshot`
 })
 </script>
 

@@ -3,8 +3,15 @@ export default defineAppConfig({
     name: 'mdarc',
     // Used in the hero greeting; name is the handle shown in the header, footer, and page title
     firstName: 'Millie',
+    // Production origin, no trailing slash. Social cards need absolute URLs for og:image and og:url
+    url: 'https://portfolio.mdarc.dev',
+    // Home page <title>; 50–60 characters fills the search result line without truncating
+    title: 'Millie (mdarc) · Full-Stack PHP/Laravel and Vue.js Engineer',
     intro:
       'I’m a full-stack engineer who builds web apps end to end, from Laravel back ends, APIs, and data models to Vue and TypeScript interfaces that are maintainable, well tested, and enjoyable to use.',
+    // Meta and social description. Kept under ~125 characters so link previews don't truncate it
+    description:
+      'Full-stack engineer building web apps end to end, from Laravel back ends and APIs to tested Vue and TypeScript interfaces.',
     location: 'Wiltshire, UK',
     // Kept in two parts so the full address never appears in the built HTML or JS; see useEmailAddress
     email: { user: 'milliedarc', domain: 'gmail.com' },

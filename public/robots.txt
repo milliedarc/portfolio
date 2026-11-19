@@ -5,6 +5,15 @@ Disallow: /
 User-agent: msnbot-media
 Disallow: /
 
+# Link-preview bots may fetch images, so project pages get their cover in social cards.
+# A bot named here skips the * group below.
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: LinkedInBot
+User-agent: Slackbot
+User-agent: Discordbot
+Allow: /
+
 User-agent: *
 Disallow: /images/
 Disallow: /_ipx/

@@ -14,7 +14,8 @@
     "typecheck": "nuxt typecheck",
     "generate": "nuxt generate",
     "avatar": "node scripts/generate-avatar.ts",
-    "screenshots": "node scripts/watermark-screenshots.ts"
+    "screenshots": "node scripts/watermark-screenshots.ts",
+    "og-image": "node scripts/generate-og-image.ts"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.147",

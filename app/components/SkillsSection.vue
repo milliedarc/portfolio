@@ -141,7 +141,7 @@ function workFor(skill: Skill) {
   <UPageSection
     id="skills"
     title="Skills"
-    description="The tools I reach for most. Numbered ones link to the projects that use them."
+    description="The tools I reach for most. The folder count shows how many of my projects use each one. Click it to see which."
   >
     <UPageGrid>
       <UCard v-for="(group, i) in groups" :key="group.title" v-reveal="i * 80" variant="subtle">
@@ -164,9 +164,10 @@ function workFor(skill: Skill) {
               >
                 <template #trailing>
                   <span
-                    class="grid size-4 place-items-center rounded-full bg-primary/20 text-[0.625rem] font-semibold text-primary tabular-nums"
+                    class="inline-flex h-4 items-center gap-0.5 rounded-full bg-primary/15 px-1.5 text-[0.625rem] font-semibold text-primary tabular-nums"
                     aria-hidden="true"
                   >
+                    <UIcon name="i-lucide-folder" class="size-2.5" />
                     {{ workFor(skill).length }}
                   </span>
                 </template>

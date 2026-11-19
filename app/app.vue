@@ -2,10 +2,14 @@
 const { site } = useAppConfig()
 const { email, github, linkedin } = useSocialLinks()
 
-const siteTitle = `${site.name} - Portfolio`
+const route = useRoute()
+
+// Sub-pages get a short suffix; the home page uses the full site.title on its own
+const titleSuffix = `${site.name} - Portfolio`
+const ogImage = `${site.url}/og-image.png`
 
 function formatTitle(title?: string) {
-  return title && title !== siteTitle ? `${title} · ${siteTitle}` : siteTitle
+  return title && title !== site.title ? `${title} · ${titleSuffix}` : site.title
 }
 
 useHead({
@@ -15,11 +19,20 @@ useHead({
 useSeoMeta({
   // Pages can be indexed, but their screenshots should stay out of image search (see robots.txt)
   robots: 'noimageindex',
-  title: siteTitle,
-  description: site.intro,
-  ogTitle: siteTitle,
-  ogDescription: site.intro,
-  twitterCard: 'summary_large_image'
+  title: site.title,
+  description: site.description,
+  ogTitle: site.title,
+  ogDescription: site.description,
+  ogSiteName: site.name,
+  ogType: 'website',
+  ogUrl: () => `${site.url}${route.path}`,
+  ogImage,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: `${site.firstName}, full-stack engineer`,
+  twitterCard: 'summary_large_image',
+  twitterImage: ogImage,
+  twitterImageAlt: `${site.firstName}, full-stack engineer`
 })
 </script>
 
