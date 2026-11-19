@@ -1,4 +1,22 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { readdirSync, readFileSync } from 'node:fs'
+
+/**
+ * IPX URLs for the cover thumbnails in the skills popovers (WorkLinkItem, 64×40 at 1x and 2x).
+ * Popover content only renders on click, so the prerender crawler never sees these sizes and
+ * the static site would serve its HTML fallback in their place. Keep in step with WorkLinkItem.
+ */
+function coverThumbnailRoutes(): string[] {
+  const dir = 'content/projects'
+  const covers = readdirSync(dir)
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => readFileSync(`${dir}/${file}`, 'utf8').match(/^cover:\s*(\S+)/m)?.[1])
+    .filter((cover): cover is string => Boolean(cover))
+  return covers.flatMap((cover) =>
+    ['64x40', '128x80'].map((size) => `/_ipx/f_webp&q_80&s_${size}${cover}`)
+  )
+}
+
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxt/content', '@nuxt/image', '@vueuse/nuxt'],
 
@@ -56,7 +74,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/']
+      routes: ['/', ...coverThumbnailRoutes()]
     }
   },
 
