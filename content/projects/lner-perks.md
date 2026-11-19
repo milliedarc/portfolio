@@ -36,6 +36,12 @@ I built the microsite, the reveal sequence, the celebration effects, the video p
 
 LNER Perks 5th Birthday was nominated for a **Data & Marketing Association (DMA)** award for its front-end build and user engagement.
 
+## The award film
+
+::project-video{src="/videos/lner-perks/award-film.mp4" poster="/images/projects/lner-perks/award-film-poster.webp" label="LNER Perks 5th Birthday DMA award film"}
+The campaign film entered for the DMA awards, covering the idea, the gift reveal, and how members responded.
+::
+
 ## Tech stack
 
 ::project-stack
