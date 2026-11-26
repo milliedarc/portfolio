@@ -141,7 +141,7 @@ function workFor(skill: Skill) {
   <UPageSection
     id="skills"
     title="Skills"
-    description="The tools I reach for most. The folder count shows how many of my projects use each one. Click it to see which."
+    description="The tools I reach for most. The folder count shows how many of my projects use each one — click it to see which."
   >
     <UPageGrid>
       <UCard v-for="(group, i) in groups" :key="group.title" v-reveal="i * 80" variant="subtle">
