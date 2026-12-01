@@ -21,7 +21,7 @@ gallery:
 
 ## The problem
 
-Job details were scattered across spreadsheets and Teams messages, so money was lost when records went missing or out of date. It was also hard to answer simple questions: how much of a budget has gone, how many rounds of amends a job has had, and whether our quotes are accurate.
+Job details were scattered across spreadsheets and Teams messages, so hours and costs could slip through when records went missing or out of date. It was also hard to answer simple questions: how much of a budget has gone, how many rounds of amends a job has had, and whether our quotes are accurate.
 
 ## What I built
 
