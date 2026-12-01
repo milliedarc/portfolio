@@ -38,7 +38,7 @@ LNER Perks 5th Birthday was nominated for a **Data & Marketing Association (DMA)
 
 ## The award film
 
-::project-video{src="/videos/lner-perks/award-film.mp4" poster="/images/projects/lner-perks/award-film-poster.webp" label="LNER Perks 5th Birthday DMA award film"}
+::project-video{src="/videos/lner-perks/award-film.mp4" poster="/videos/lner-perks/award-film-poster.webp" label="LNER Perks 5th Birthday DMA award film"}
 The campaign film entered for the DMA awards, covering the idea, the gift reveal, and how members responded.
 ::
 

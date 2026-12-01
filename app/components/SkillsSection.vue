@@ -3,7 +3,13 @@ import type { WorkLinkItemProps } from '~/components/WorkLinkItem.vue'
 
 /** Project pages by slug, plus this website */
 type WorkId =
-  'vinyl-shelf' | 'word-guesser' | 'job-tracker' | 'proofsite' | 'lner-perks' | 'portfolio'
+  | 'vinyl-shelf'
+  | 'word-guesser'
+  | 'job-tracker'
+  | 'proofsite'
+  | 'lner-perks'
+  | 'pets-for-vets'
+  | 'portfolio'
 
 interface Skill {
   name: string
@@ -24,6 +30,8 @@ interface WorkLink extends WorkLinkItemProps {
 /** The Laravel + Inertia apps */
 const main: WorkId[] = ['vinyl-shelf', 'word-guesser', 'job-tracker', 'proofsite']
 const everything: WorkId[] = [...main, 'lner-perks', 'portfolio']
+/** Vue on a Go API, so it shares the frontend and data skills but not Laravel */
+const petsForVets: WorkId = 'pets-for-vets'
 /** Shipped as Docker images through GitLab CI */
 const containerised: WorkId[] = ['word-guesser', 'job-tracker', 'proofsite', 'lner-perks']
 
@@ -32,15 +40,15 @@ const groups: SkillGroup[] = [
     title: 'Frontend',
     icon: 'i-lucide-layout-template',
     skills: [
-      { name: 'TypeScript', usedIn: everything },
-      { name: 'Vue.js', usedIn: [...main, 'portfolio'] },
+      { name: 'TypeScript', usedIn: [...everything, petsForVets] },
+      { name: 'Vue.js', usedIn: [...main, petsForVets, 'portfolio'] },
       { name: 'Nuxt', usedIn: ['portfolio'] },
       { name: 'Svelte & SvelteKit', usedIn: ['lner-perks'] },
       { name: 'Inertia.js', usedIn: main },
       { name: 'Tailwind CSS', usedIn: everything },
       { name: 'Nuxt UI', usedIn: ['job-tracker', 'portfolio'] },
-      { name: 'PrimeVue' },
-      { name: 'Vite', usedIn: everything },
+      { name: 'PrimeVue', usedIn: [petsForVets] },
+      { name: 'Vite', usedIn: [...everything, petsForVets] },
       { name: 'Chart.js', usedIn: ['job-tracker'] },
       { name: 'GSAP', usedIn: ['vinyl-shelf'] },
       { name: 'Figma to code', usedIn: ['lner-perks'] }
@@ -52,8 +60,8 @@ const groups: SkillGroup[] = [
     skills: [
       { name: 'PHP', usedIn: main },
       { name: 'Laravel', usedIn: main },
-      { name: 'REST APIs', usedIn: ['lner-perks'] },
-      { name: 'Authentication & authorisation', usedIn: main }
+      { name: 'REST APIs', usedIn: ['lner-perks', petsForVets] },
+      { name: 'Authentication & authorisation', usedIn: [...main, petsForVets] }
     ]
   },
   {
@@ -61,8 +69,8 @@ const groups: SkillGroup[] = [
     icon: 'i-lucide-database',
     skills: [
       { name: 'MariaDB', usedIn: main },
-      { name: 'SQL', usedIn: main },
-      { name: 'Database design & modelling', usedIn: main }
+      { name: 'SQL', usedIn: [...main, petsForVets] },
+      { name: 'Database design & modelling', usedIn: [...main, petsForVets] }
     ]
   },
   {

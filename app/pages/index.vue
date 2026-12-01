@@ -17,11 +17,15 @@ function isFeatured(groupIndex: number, i: number) {
   return groupIndex === 0 && i === 0
 }
 
-/** On md+ (2 columns), a card left alone on the last row stretches across it */
+/**
+ * On md+ (2 columns), each later group leads with a full-width card, and a card
+ * left alone on a group's last row stretches across it
+ */
 function isWide(groupIndex: number, i: number) {
-  const offset = groupIndex === 0 ? 1 : 0
-  const count = groups.value[groupIndex]!.projects.length - offset
-  return i >= offset && count % 2 === 1 && i === count + offset - 1
+  if (isFeatured(groupIndex, i)) return false
+  if (i === 0) return true
+  const rest = groups.value[groupIndex]!.projects.length - 1
+  return rest % 2 === 1 && i === rest
 }
 </script>
 
@@ -32,7 +36,7 @@ function isWide(groupIndex: number, i: number) {
     <UPageSection
       id="work"
       title="Selected work"
-      description="Two platforms and a campaign microsite I built at work, plus two personal projects."
+      description="Two platforms and a campaign microsite I built at work, plus three personal projects."
     >
       <div class="space-y-14">
         <section

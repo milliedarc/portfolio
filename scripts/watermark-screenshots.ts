@@ -67,7 +67,9 @@ if (!sources.length) {
   process.exit(1)
 }
 
-// Rebuild from scratch so deleted or renamed originals don't linger in public/
+// Rebuild from scratch so deleted or renamed originals don't linger in public/.
+// This deletes everything in public/images/projects/, so only generated screenshots
+// belong there: keep hand-made images elsewhere (the award film poster lives in public/videos/).
 rmSync(outputDir, { recursive: true, force: true })
 
 const year = new Date().getFullYear()
