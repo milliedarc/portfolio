@@ -21,13 +21,15 @@ gallery:
 
 ## The problem
 
-Job details lived across spreadsheets and inboxes, which made it hard to answer simple questions: how much of a budget has gone, how many rounds of amends a job has had, and whether our quotes are accurate.
+Job details were scattered across spreadsheets and Teams messages, so money was lost when records went missing or out of date. It was also hard to answer simple questions: how much of a budget has gone, how many rounds of amends a job has had, and whether our quotes are accurate.
 
 ## What I built
 
 Job Tracker is a job and client management platform for digital agencies and production teams, giving visibility from quote to sign-off. It covers project lifecycles, budgets, quoted vs actual hours, automated change-request and amend workflows, variance analytics, and a full audit trail.
 
 Dashboards summarise everything across all clients or for one client, and an "Action required" panel flags completed jobs that are still missing timesheet costs or hours, so the numbers stay trustworthy.
+
+Job Tracker is in production and has replaced those spreadsheets. It's used by 10+ producers, project managers, and resource managers across the company.
 
 ## Tech stack
 

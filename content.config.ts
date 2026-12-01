@@ -10,6 +10,7 @@ export default defineContentConfig({
         tagline: z.string(), // one line for the card
         order: z.number(), // display order
         kind: z.enum(['personal', 'professional']),
+        label: z.string().optional(), // replaces the kind's label, e.g. Adopted company-wide
         icon: z.string().optional(),
         award: z.string().optional(), // shown as a badge on the project card, e.g. DMA Award nominee // Iconify name for the command palette, e.g. i-lucide-gift
         // Grouped by purpose; display order and labels live in app/utils/stackCategories.ts

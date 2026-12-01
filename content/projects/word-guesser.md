@@ -3,6 +3,7 @@ title: Word Guesser
 tagline: A Wordle-style daily word game for the office, with leaderboards, badges, rewards, and avatars.
 order: 5
 kind: personal
+label: Adopted company-wide
 icon: i-lucide-whole-word
 stack:
   frontend: [Vue 3, TypeScript, Inertia v3, Tailwind CSS]
@@ -32,6 +33,8 @@ The office wanted a small daily ritual everyone could share: one puzzle a day, a
 ## How it started
 
 Word Guesser was one of my first projects. I built the first version *without* any AI help, because I was using it to learn. Since then it has grown one feature at a time into the game it is today.
+
+It started as a side project, and the company adopted it as an official internal site. Now 10+ people play it every day across the Cirencester and London offices.
 
 ## What I built
 

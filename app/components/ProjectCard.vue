@@ -47,8 +47,17 @@ const isHorizontal = computed(() => isFeatured.value || (props.wide ?? false))
       class="flex flex-col gap-3 p-5 sm:p-6"
       :class="isHorizontal ? 'lg:col-span-2 lg:justify-center lg:p-8' : ''"
     >
-      <div v-if="props.project.award" class="flex flex-wrap gap-1.5">
-        <AwardBadge :award="props.project.award" />
+      <!-- The kind is shown by the group heading, so only a project's own label is worth a badge -->
+      <div v-if="props.project.award || props.project.label" class="flex flex-wrap gap-1.5">
+        <AwardBadge v-if="props.project.award" :award="props.project.award" />
+        <UBadge
+          v-if="props.project.label"
+          :label="props.project.label"
+          icon="i-lucide-users"
+          color="primary"
+          variant="subtle"
+          size="sm"
+        />
       </div>
 
       <h4 class="font-semibold text-highlighted" :class="isFeatured ? 'text-2xl' : 'text-xl'">

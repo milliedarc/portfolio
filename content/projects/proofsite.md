@@ -30,7 +30,9 @@ gallery:
 
 ## The problem
 
-Getting sign-off on HTML emails and designs meant sending screenshots and collecting feedback across long email threads. It was hard to tell which version people had seen, and external reviewers needed accounts just to leave a comment.
+Getting sign-off on HTML emails and designs meant Teams threads full of screenshots, where it was never quite clear which part of the email a comment was about. Desktop and mobile previews went out as two separate links, it was hard to tell which version people had seen, and external reviewers needed accounts just to leave a comment.
+
+The agency had started a review platform, but it was unfinished, so I rebuilt it from scratch.
 
 ## What I built
 
@@ -43,6 +45,8 @@ Proofsite is a review platform for HTML emails and designs, with versioning, pin
 5. **Check before it sends.** The Analyse page checks accessibility, deliverability, readability, and more, and adds an AI-written summary.
 
 Admins manage roles and permissions in the app, and every change is logged.
+
+Proofsite is in production and is now the client's first view of each project, with 50+ projects shared with clients so far.
 
 ## Tech stack
 

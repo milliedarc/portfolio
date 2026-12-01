@@ -27,7 +27,7 @@ LNER wanted to thank Perks members for the scheme's fifth birthday with a person
 
 ## What I built
 
-I built the microsite, the reveal sequence, the celebration effects, the video pipeline, and deployment.
+I was the sole developer: I built the microsite, the reveal sequence, the celebration effects, the video pipeline, and deployment.
 
 1. **Landing.** A member arrives from their email link and sees a wrapped gift box gently wiggling, with a prompt to claim it.
 2. **Reveal.** Tapping the box plays an opening animation for their gift, either £5 or £10 Perks credit or 10 competition entries. Then star balloons float up and star confetti falls.

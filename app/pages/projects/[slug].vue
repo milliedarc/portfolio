@@ -85,7 +85,7 @@ useSeoMeta({
             class="-ms-2.5"
           />
           <span class="text-dimmed">·</span>
-          <span>{{ projectKindMeta[project.kind].label }}</span>
+          <span>{{ projectLabel(project) }}</span>
           <AwardBadge v-if="project.award" :award="project.award" class="ms-1" />
         </template>
 

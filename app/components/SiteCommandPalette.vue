@@ -31,7 +31,7 @@ const sections: PaletteItem[] = siteSections.map((section) => ({
 const projectItems = computed<PaletteItem[]>(function toItems() {
   return (projects.value ?? []).map((project) => ({
     label: project.title,
-    suffix: projectKindMeta[project.kind].label,
+    suffix: projectLabel(project),
     icon: project.icon ?? projectKindMeta[project.kind].icon,
     to: project.path,
     keywords: flattenStack(project.stack)

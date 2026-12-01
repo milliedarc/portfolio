@@ -36,6 +36,13 @@ const highlights: Part[][] = [
     ' with Jenkins.'
   ],
   ['Turn ', { bold: 'Figma designs' }, ' into responsive interfaces and landing pages.'],
+  [
+    'Contribute to the ',
+    { bold: 'VWFS Fleet WordPress site' },
+    ' (Volkswagen Financial Services), and build ',
+    { bold: 'Pardot landing pages' },
+    ' in HTML and Tailwind CSS.'
+  ],
   ['Work within an ', { bold: 'ISO 9001 and ISO 27001' }, ' accredited workflow.']
 ]
 
@@ -52,7 +59,7 @@ function keyOf(parts: Part[]) {
           <h3 class="text-lg font-semibold text-highlighted">
             Full-Stack Engineer · Havas CX helia
           </h3>
-          <p class="text-sm text-muted">Gloucestershire, UK · Current</p>
+          <p class="text-sm text-muted">Cirencester · Sep 2025 – Present</p>
         </div>
         <ul class="mt-4 space-y-2.5">
           <li v-for="parts in highlights" :key="keyOf(parts)" class="flex gap-2.5 text-muted">

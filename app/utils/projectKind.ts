@@ -24,5 +24,10 @@ export const projectKindMeta: Record<ProjectKind, ProjectKindMeta> = {
   }
 }
 
+/** A project's own label if it has one (e.g. Adopted company-wide), otherwise its kind's */
+export function projectLabel(project: Pick<ProjectsCollectionItem, 'kind' | 'label'>) {
+  return project.label ?? projectKindMeta[project.kind].label
+}
+
 /** The order the kinds' groups appear in on the home page */
 export const projectKindOrder: ProjectKind[] = ['professional', 'personal']

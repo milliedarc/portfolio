@@ -5,7 +5,19 @@
  */
 function fetchProjects() {
   return queryCollection('projects')
-    .select('path', 'stem', 'title', 'tagline', 'order', 'kind', 'icon', 'award', 'stack', 'cover')
+    .select(
+      'path',
+      'stem',
+      'title',
+      'tagline',
+      'order',
+      'kind',
+      'label',
+      'icon',
+      'award',
+      'stack',
+      'cover'
+    )
     .order('order', 'ASC')
     .all()
 }

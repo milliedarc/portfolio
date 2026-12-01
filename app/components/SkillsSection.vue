@@ -61,6 +61,9 @@ const groups: SkillGroup[] = [
       { name: 'PHP', usedIn: main },
       { name: 'Laravel', usedIn: main },
       { name: 'REST APIs', usedIn: ['lner-perks', petsForVets] },
+      { name: 'Queues & jobs', usedIn: ['vinyl-shelf', 'proofsite'] },
+      { name: 'Spatie Permission', usedIn: ['proofsite'] },
+      { name: 'WordPress' },
       { name: 'Authentication & authorisation', usedIn: [...main, petsForVets] }
     ]
   },
@@ -98,7 +101,8 @@ const groups: SkillGroup[] = [
       { name: 'Firebase', usedIn: ['word-guesser'] },
       { name: 'Jira API', usedIn: ['word-guesser'] },
       { name: 'Mailgun', usedIn: ['proofsite'] },
-      { name: 'Spotify API', usedIn: ['vinyl-shelf'] }
+      { name: 'Spotify API', usedIn: ['vinyl-shelf'] },
+      { name: 'Pardot' }
     ]
   },
   {
@@ -106,6 +110,8 @@ const groups: SkillGroup[] = [
     icon: 'i-lucide-sparkles',
     skills: [
       { name: 'LLM integration', usedIn: ['word-guesser', 'proofsite'] },
+      { name: 'Azure OpenAI', usedIn: ['word-guesser', 'proofsite'] },
+      { name: 'Laravel AI SDK', usedIn: ['word-guesser'] },
       { name: 'Claude Code' },
       { name: 'OpenCode' },
       { name: 'Laravel Boost', usedIn: main },
@@ -133,7 +139,7 @@ const work = computed<WorkLink[]>(function toLinks() {
     id: project.stem.split('/').pop() as WorkId,
     title: project.title,
     to: project.path,
-    label: projectKindMeta[project.kind].label,
+    label: projectLabel(project),
     image: project.cover
   }))
   return [...pages, portfolio]
