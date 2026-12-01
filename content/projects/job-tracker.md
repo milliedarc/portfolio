@@ -1,7 +1,7 @@
 ---
 title: Job Tracker
 tagline: Agency jobs from quote to sign-off, with budgets, hours, amends, and quote accuracy in one place.
-order: 3
+order: 2
 kind: professional
 icon: i-lucide-clipboard-list
 stack:

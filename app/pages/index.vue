@@ -1,13 +1,27 @@
 <script setup lang="ts">
 const { data: projects } = await useProjects()
 
-const featured = computed(() => projects.value?.[0])
-const rest = computed(() => projects.value?.slice(1) ?? [])
+/** Projects split by kind, in `projectKindOrder`, skipping kinds with none */
+const groups = computed(() =>
+  projectKindOrder
+    .map((kind) => ({
+      kind,
+      ...projectKindMeta[kind],
+      projects: projects.value?.filter((project) => project.kind === kind) ?? []
+    }))
+    .filter((group) => group.projects.length > 0)
+)
 
-/** On large screens (3 columns), a card left alone on the last row stretches across it */
-function isWide(i: number) {
-  const count = rest.value.length
-  return count % 3 === 1 && i === count - 1
+/** The first project on the page gets the large featured card */
+function isFeatured(groupIndex: number, i: number) {
+  return groupIndex === 0 && i === 0
+}
+
+/** On md+ (2 columns), a card left alone on the last row stretches across it */
+function isWide(groupIndex: number, i: number) {
+  const offset = groupIndex === 0 ? 1 : 0
+  const count = groups.value[groupIndex]!.projects.length - offset
+  return i >= offset && count % 2 === 1 && i === count + offset - 1
 }
 </script>
 
@@ -18,24 +32,36 @@ function isWide(i: number) {
     <UPageSection
       id="work"
       title="Selected work"
-      description="Two personal projects, plus two platforms and a campaign microsite I built at work."
+      description="Two platforms and a campaign microsite I built at work, plus two personal projects."
     >
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <ProjectCard
-          v-if="featured"
-          v-reveal
-          :project="featured"
-          featured
-          class="md:col-span-2 lg:col-span-3"
-        />
-        <ProjectCard
-          v-for="(project, i) in rest"
-          :key="project.path"
-          v-reveal="i * 80"
-          :project="project"
-          :wide="isWide(i)"
-          :class="isWide(i) ? 'lg:col-span-3' : ''"
-        />
+      <div class="space-y-14">
+        <section
+          v-for="(group, g) in groups"
+          :key="group.kind"
+          :aria-labelledby="`work-${group.kind}`"
+        >
+          <USeparator v-reveal class="mb-8">
+            <h3
+              :id="`work-${group.kind}`"
+              class="flex items-center gap-2 text-lg font-semibold text-highlighted"
+            >
+              <UIcon :name="group.icon" class="size-5 text-primary" />
+              {{ group.groupTitle }}
+            </h3>
+          </USeparator>
+
+          <div class="grid gap-6 md:grid-cols-2">
+            <ProjectCard
+              v-for="(project, i) in group.projects"
+              :key="project.path"
+              v-reveal="i * 80"
+              :project="project"
+              :featured="isFeatured(g, i)"
+              :wide="isWide(g, i)"
+              :class="isFeatured(g, i) || isWide(g, i) ? 'md:col-span-2' : ''"
+            />
+          </div>
+        </section>
       </div>
     </UPageSection>
 

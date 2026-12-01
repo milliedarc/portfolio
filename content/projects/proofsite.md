@@ -1,7 +1,7 @@
 ---
 title: Proofsite
 tagline: A collaborative review platform for emails and designs, with versioning, annotations, and guest review links.
-order: 4
+order: 3
 kind: professional
 icon: i-lucide-message-square-text
 stack:

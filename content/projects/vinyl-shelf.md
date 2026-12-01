@@ -1,7 +1,7 @@
 ---
 title: Vinyl Shelf
 tagline: My Spotify library as a tactile 3D record shelf.
-order: 1
+order: 4
 kind: personal
 icon: i-lucide-disc-3
 stack:
