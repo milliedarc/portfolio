@@ -30,9 +30,9 @@ gallery:
 
 ## The problem
 
-Getting sign-off on HTML emails and designs meant Teams threads full of screenshots, where it was never quite clear which part of the email a comment was about. Desktop and mobile previews went out as two separate links, it was hard to tell which version people had seen, and external reviewers needed accounts just to leave a comment.
+The agency already had a Proofsite for sharing HTML emails and designs with clients, but it was old and unfinished. Some features didn't work reliably, and others it needed were missing. Feedback on a specific part of an email still ended up as screenshots in Teams threads, because there was no way to say exactly where a comment applied. Desktop and mobile previews went out as two separate links, and it was hard to tell which version people had seen.
 
-The agency had started a review platform, but it was unfinished, so I rebuilt it from scratch.
+Rather than patch it, I rebuilt it from scratch: everything the old one did, working properly, plus the features it was missing.
 
 ## What I built
 
