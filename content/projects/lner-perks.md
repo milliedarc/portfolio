@@ -21,6 +21,10 @@ gallery:
   - { src: /images/projects/lner-perks/08-mobile-reveal.webp, alt: "£5 Perks credit revealed on a phone, followed by partner offers", mobile: true, caption: Reveal }
 ---
 
+::project-award{src="/images/projects/lner-perks/dma-silver-award.webp" alt="DMA Awards artwork reading 'Silver Winner 2026', between two red glass trophies"}
+LNER Perks 5th Birthday won a **Silver Data & Marketing Association (DMA) Award** for its front-end build and user engagement.
+::
+
 ## The problem
 
 LNER wanted to thank Perks members for the scheme's fifth birthday with a personal gift: Perks credit for some members, and bonus competition entries for others. Each member's gift had to come from a unique email link, open only once, and still make sense when they came back to the page later.
@@ -33,10 +37,6 @@ I was the sole developer: I built the microsite, the reveal sequence, the celebr
 2. **Reveal.** Tapping the box plays an opening animation for their gift, either £5 or £10 Perks credit or 10 competition entries. Then star balloons float up and star confetti falls.
 3. **Claim.** Perks credit is recorded as claimed straight away. Competition winners confirm their entry, and Eleanor, the LNER mascot, celebrates with them.
 4. **Coming back.** The page remembers what has happened. Returning members get a reminder of their gift instead of a second reveal, and broken or shared links get a friendly explanation.
-
-::project-award{src="/images/projects/lner-perks/dma-silver-award.webp" alt="DMA Awards artwork reading 'Silver Winner 2026', between two red glass trophies"}
-LNER Perks 5th Birthday won a **Silver Data & Marketing Association (DMA) Award** for its front-end build and user engagement.
-::
 
 ## The award film
 
