@@ -4,7 +4,7 @@ tagline: A gift-reveal microsite for LNER Perks members, with a one-time gift bo
 order: 1
 kind: professional
 icon: i-lucide-gift
-award: DMA Award nominee
+award: DMA Silver Award
 stack:
   frontend: [SvelteKit, Svelte 5, TypeScript, Tailwind CSS 4, tsParticles, Luxon]
   testing: [ESLint, Prettier]
@@ -34,7 +34,7 @@ I was the sole developer: I built the microsite, the reveal sequence, the celebr
 3. **Claim.** Perks credit is recorded as claimed straight away. Competition winners confirm their entry, and Eleanor, the LNER mascot, celebrates with them.
 4. **Coming back.** The page remembers what has happened. Returning members get a reminder of their gift instead of a second reveal, and broken or shared links get a friendly explanation.
 
-LNER Perks 5th Birthday was nominated for a **Data & Marketing Association (DMA)** award for its front-end build and user engagement.
+LNER Perks 5th Birthday won a **Silver Data & Marketing Association (DMA) Award** for its front-end build and user engagement.
 
 ## The award film
 
