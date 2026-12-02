@@ -34,7 +34,9 @@ I was the sole developer: I built the microsite, the reveal sequence, the celebr
 3. **Claim.** Perks credit is recorded as claimed straight away. Competition winners confirm their entry, and Eleanor, the LNER mascot, celebrates with them.
 4. **Coming back.** The page remembers what has happened. Returning members get a reminder of their gift instead of a second reveal, and broken or shared links get a friendly explanation.
 
+::project-award{src="/images/projects/lner-perks/dma-silver-award.webp" alt="DMA Awards artwork reading 'Silver Winner 2026', between two red glass trophies"}
 LNER Perks 5th Birthday won a **Silver Data & Marketing Association (DMA) Award** for its front-end build and user engagement.
+::
 
 ## The award film
 
