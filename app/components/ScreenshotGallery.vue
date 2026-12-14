@@ -125,15 +125,18 @@ onKeyStroke(['ArrowLeft', 'ArrowRight'], handleKeyStroke)
       :ui="{ content: active?.mobile ? 'max-w-md' : 'max-w-6xl' }"
     >
       <template #body>
-        <NuxtImg
+        <!--
+          The original file, not NuxtImg: modal content only renders on click, so the prerender
+          crawler never requests resized IPX variants for it and the static site would 404 them.
+          The originals are already compact WebPs.
+        -->
+        <img
           v-if="active"
-          format="webp"
           :src="active.src"
           :alt="active.alt"
           v-bind="sizeOf(active)"
-          :sizes="active.mobile ? '400px' : '100vw lg:1200px'"
           class="h-auto w-full rounded-md"
-        />
+        >
       </template>
 
       <template v-if="ordered.length > 1" #footer>
